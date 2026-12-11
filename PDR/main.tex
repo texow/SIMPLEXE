@@ -1,0 +1,341 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english, french]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{float}
+
+\definecolor{primarynavy}{HTML}{1B365D}
+\definecolor{accentblue}{HTML}{2B6CB0}
+\definecolor{lightgray}{HTML}{F4F6F9}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{primarynavy}\textbf{[NOM DU PROJET]} -- Preliminary Design Review (PDR)}
+\fancyhead[R]{\small\color{primarynavy}PS/OR Date : [Date]}
+\fancyfoot[L]{\small Data Management \& System Architecture}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.5pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primarynavy,
+    urlcolor=accentblue
+}
+
+\begin{document}
+
+% --- PAGE DE TITRE / EN-TÊTE ---
+\begin{center}
+    \vspace*{0.5cm}
+    {\Large\color{accentblue}\textbf{DOSSIER DE REVUE PRÉLIMINAIRE DE CONCEPTION (PDR)}}\\[0.4cm]
+    {\Huge\color{primarynavy}\textbf{[NOM DE LA MISSION / DU SATELLITE]}}\\[0.3cm]
+    {\large\textit{Architecture Système, Analyse de Mission \& Plan de Gestion des Données (DMP V1)}}\\[1.0cm]
+\end{center}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\bfseries\columncolor{lightgray}}p{4.5cm}|X|}
+\hline
+Référence du document & [PDR-DOC-001 -- Version 1.0] \\
+\hline
+Date de revue (PS/OR) & [16 Décembre 2026] \\
+\hline
+Auteurs / Équipe & [Noms et rôles des membres de l'équipe] \\
+\hline
+Statut de maturité & Baseline PDR -- Choix définitifs d'architecture \& V1/V2 Livrables \\
+\hline
+\end{tabularx}
+\end{table}
+
+\vspace{0.5cm}
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Synthèse des Choix Définitifs (PS/OR Baseline)}
+% ==============================================================================
+
+Cette section formalise les décisions d'architecture arrêtées pour la revue PDR, conformément aux exigences du tableau de suivi PS/OR.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\bfseries\columncolor{lightgray}}p{5.2cm}|X|}
+\hline
+Paramètre d'architecture & Choix définitif retenu et justification synthétique \\
+\hline
+Structure du satellite & \textit{[Insérer ici le choix définitif : ex. CubeSat 6U/12U, châssis aluminium, matériaux et contraintes mécaniques]} \\
+\hline
+Sous-systèmes du satellite & \textit{[Insérer ici la liste définitive : OBC, ADCS, EPS, TTC/Comms, Propulsion/Laser, Femtosat, Charge utile optique/Lidar]} \\
+\hline
+Type de trajectoire et d'orbite & \textit{[Insérer ici le choix définitif : ex. Orbite LEO héliosynchrone (SSO), altitude, inclinaison, excentricité]} \\
+\hline
+Méta-phases de la mission & \textit{[Insérer ici le découpage : Lancement \& LEOP, Détection \& Poursuite, Ablation Laser, Mesure Post-Ablation, Désorbitation/Fin de vie]} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Contexte et objectifs de la revue}
+\textit{[Insérer ici un paragraphe d'introduction présentant les objectifs principaux de la mission (ex. détection active de débris spatiaux, caractérisation optique/Lidar, déviation par ablation laser, déploiement femtosat) et le périmètre validé lors de cette PDR.]}
+
+% ==============================================================================
+\section{Analyse de Mission et Modèle Système}
+% ==============================================================================
+
+\subsection{Analyse de Mission V2 (Orbite et Phases Opérationnelles)}
+
+\paragraph{Stratégie de lancement et calendrier prévisionnel (T--18 mois)}
+La campagne de lancement du nanosatellite \textbf{ARGUS} est planifiée sur un horizon de \textbf{18 mois} :
+\begin{itemize}
+    \item \textbf{Mois 1 à 2 (Recherche de créneau) :} Identification d'un créneau d'acheminement vers la Station spatiale internationale (\textbf{ISS}), sur une orbite basse (LEO) à environ \textbf{400 km} d'altitude et \textbf{51,6$^\circ$} d'inclinaison. Ce passage par l'ISS permet de réduire les coûts de lancement, d'exploiter une orbite basse pertinente pour la détection des débris spatiaux et de conserver une marge opérationnelle (recharge batterie ou intervention encadrée avant déploiement).
+    \item \textbf{Mois 1 à 11 (Validation et intégration) :} Obtention des accords et validations des parties prenantes concernées notamment \textbf{SpaceX} (acheminement via le véhicule cargo \textbf{Dragon}), l'\textbf{ESA} et les organismes responsables de la sécurité et de la conformité (\textbf{LOS}).
+    \item \textbf{Mois suivants jusqu'au lancement (Qualification et documentation) :} Réalisation des essais fonctionnels et de sécurité, préparation de la documentation de vol (plans de vol, procédures d'urgence), passage obligatoire aux \textbf{tests vibratoires} et \textbf{calibration des instruments optiques}. Des \textbf{essais de communication avec l'ISS} ainsi qu'un \textbf{test d'éjection du femtosat en salle blanche} sont également menés pour sécuriser la mission.
+\end{itemize}
+
+\paragraph{Déploiement et opérations en orbite}
+\begin{itemize}
+    \item \textbf{Séjour à bord de l'ISS ($\sim$1 mois) :} Après l'arrivée à bord de la station, une période d'attente d'environ un mois précède le déploiement, mise à profit pour les vérifications finales et la préparation du satellite.
+    \item \textbf{Mission nominale (4 phases) :} Une fois déployé, ARGUS opère selon quatre phases : (1) éjection du débris, (2) fusion des données et poursuite, (3) ablation laser et mesure de déviation, et (4) transmission des données vers le segment sol pour analyse scientifique.
+    \item \textbf{Suivi orbital et fin de vie ($\sim$1,5 an) :} Tout au long de la mission, ARGUS et le \textbf{femtosat} maintiennent une liaison de suivi et de télécommunication avec le segment sol afin d'assurer la connaissance permanente de leur trajectoire. À l'issue de sa durée de vie nominale d'environ \textbf{1,5 an}, ARGUS est désorbitée et effectue une rentrée atmosphérique destructive.
+\end{itemize}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|c|c|X|}
+\hline
+\rowcolor{primarynavy}
+\textcolor{white}{Paramètre orbital / Mission} & \textcolor{white}{Valeur nominale} & \textcolor{white}{Unité} & \textcolor{white}{Contrainte / Remarque} \\
+\hline
+Altitude orbitale ($h$) & \textit{[Ex. 550]} & km & \textit{[Zone de densité de débris ciblée]} \\
+\hline
+Inclinaison ($i$) & \textit{[Ex. 97.6]} & deg & \textit{[Orbite SSO / couverture]} \\
+\hline
+Période orbitale ($T$) & \textit{[Ex. 95.6]} & min & \textit{[Durée d'une révolution]} \\
+\hline
+Durée moyenne de visibilité sol & \textit{[Ex. 8.5]} & min/passe & \textit{[Élévation minimale 10 deg]} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Diagramme Fonctionnel de la Plateforme Satellite (V2)}
+\textit{[Insérer ici une brève explication des interactions fonctionnelles entre la plateforme et la charge utile (puissance, thermique, contrôle d'attitude, commandes).]}
+
+\begin{center}
+\vspace{0.3cm}
+\framebox{\parbox{0.92\textwidth}{\centering
+\vspace{2.2cm}
+\textbf{[EMPLACEMENT GRAPHE 1 : SATELLITE PLATFORM FUNCTIONAL DIAGRAM V2]}\\[0.2cm]
+\small\textit{Insérer ici le diagramme fonctionnel V2 de la plateforme satellite.}
+\vspace{2.2cm}
+}}
+\vspace{0.3cm}
+\end{center}
+
+\subsection{Modèle Système du Satellite (V2)}
+\textit{[Insérer ici la description du modèle système (budgets de masse, puissance, bilan de liaison et architecture physique globale).]}
+
+\begin{center}
+\vspace{0.3cm}
+\framebox{\parbox{0.92\textwidth}{\centering
+\vspace{2.2cm}
+\textbf{[EMPLACEMENT GRAPHE 2 : SATELLITE SYSTEM MODEL V2]}\\[0.2cm]
+\small\textit{Insérer ici le schéma du modèle système V2 du satellite.}
+\vspace{2.2cm}
+}}
+\vspace{0.3cm}
+\end{center}
+
+% ==============================================================================
+\section{Conception de la Charge Utile Principale (Main Payload V1)}
+% ==============================================================================
+
+\textit{[Insérer ici la description technique de la charge utile principale (système optique caméra, Lidar de télémétrie/forme, système laser d'ablation et sous-système femtosat) ainsi que l'état d'avancement de la conception CAO (actuellement à 50\% pour la V1).]}
+
+\begin{center}
+\vspace{0.3cm}
+\framebox{\parbox{0.92\textwidth}{\centering
+\vspace{2.2cm}
+\textbf{[EMPLACEMENT GRAPHE 3 : MAIN PAYLOAD SYSTEM \& CAD DESIGN V1]}\\[0.2cm]
+\small\textit{Insérer ici les vues CAO V1 et le schéma interne de la charge utile principale.}
+\vspace{2.2cm}
+}}
+\vspace{0.3cm}
+\end{center}
+
+% ==============================================================================
+\section{Data Management Plan (DMP V1 -- Diagramme V2 \& Détail)}
+% ==============================================================================
+
+Cette section détaille l'architecture complète de gestion des données bord-sol, couvrant l'acquisition multi-capteurs, la fusion de données, le stockage mémoire, la liaison inter-satellite avec le femtosat et la transmission vers le segment sol.
+
+\subsection{Architecture Globale des Flux de Données (Diagramme V2)}
+
+Voici le data mangement plan de notre systeme, incluant les flux de données entre la charge utile, le femtosat et le segment sol. Le diagramme V2 illustre les interactions entre les différents sous-systèmes et les formats de données utilisés.
+Nous avons deux entrées principales de données : les donées venat de nos instruments la caméra optique et les mesures Lidar et les données du femtosat. Ces données sont traitées par l'OBC/GPU pour générer un vecteur d'état fusionné, 
+qui est ensuite utilisé pour le contrôle du laser et la communication avec le femtosat. Les données finales sont transmises au segment sol pour analyse scientifique.
+
+Le nombre de octets par tame de donné est definie comme ca :
+
+
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\caption{Budget de données (en bits) par grandeur et par instrument / élément}
+\label{tab:data_budget_octets}
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|*{4}{>{\centering\arraybackslash}X|}}
+\hline
+\rowcolor{primarynavy}
+\textcolor{white}{Variable / Grandeur} & \textcolor{white}{Caméra optique} & \textcolor{white}{Lidar} & \textcolor{white}{Femtosat} & \textcolor{white}{Vie du satellite} \\
+\hline
+Position X &16 &16 &16 &16 \\
+\hline
+Position Y &16 &16 &16 &16 \\
+\hline
+Position Z &16 &16 &16 &16 \\
+\hline
+Vitesse $V_x$ &16 &16 &16 & - \\
+\hline
+Vitesse $V_y$ &16 &16 &16 & - \\
+\hline
+Vitesse $V_z$ &16 &16 &16 & - \\
+\hline
+Distance & -& 16&16 & - \\
+\hline
+Temps (Timestamp) & 32 & 32 &32 & 32 \\
+\hline
+Forme & -&- &- & * \\
+\hline
+\rowcolor{lightgray}
+\textbf{Total (octets)} & & & & \\
+\hline
+\end{tabularx}
+\end{table}
+* \[
+r(\theta) \approx a_0 + \sum_{n=1}^{N=15} \left( a_n \cos(n\theta) + b_n \sin(n\theta) \right)
+\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{datamanagement.jpeg}
+    \caption{data management plan V2}
+    \label{fig:mon_image}
+\end{figure}
+
+\subsection{Typologie et Formats des Données}
+\textit{[Insérer ici votre texte détaillant la nature exacte des données générées à chaque étape : images brutes de la caméra optique, nuages de points et distances Lidar, vecteur d'état fusionné $[x, y, z, v]$, télémétrie housekeeping (HK), données relatives du femtosat et commandes de tir laser.]}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3.4cm}|p{3.2cm}|c|c|X|}
+\hline
+\rowcolor{primarynavy}
+\textcolor{white}{Flux de données} & \textcolor{white}{Source $\rightarrow$ Cible} & \textcolor{white}{Format} & \textcolor{white}{Cadence} & \textcolor{white}{Volume / Taille estimée} \\
+\hline
+Images optiques brutes & Caméra $\rightarrow$ OBC/GPU & \textit{[RAW/PNG]} & \textit{[Ex. 10 Hz]} & \textit{[Ex. 2 Mo / image]} \\
+\hline
+Distances \& forme & Lidar $\rightarrow$ OBC & \textit{[Binaire]} & \textit{[Ex. 20 Hz]} & \textit{[Ex. 50 Ko / scan]} \\
+\hline
+Vecteur d'état cible & OBC Fusion $\rightarrow$ Laser & \textit{[CCSDS]} & \textit{[Ex. 50 Hz]} & \textit{[Ex. 128 octets / trame]} \\
+\hline
+Données Femtosat & Femtosat $\leftrightarrow$ OBC & \textit{[ISL Frame]} & \textit{[Ex. 1 Hz]} & \textit{[Ex. 256 octets / trame]} \\
+\hline
+Mesure post-ablation & Caméra/Lidar $\rightarrow$ OBC & \textit{[Binaire]} & \textit{[Ex. 10 Hz]} & \textit{[Ex. 500 Ko / séquence]} \\
+\hline
+Télémétrie \& Science & OBC $\rightarrow$ Station Sol & \textit{[CCSDS TM]} & \textit{[Par passe]} & \textit{[Ex. 150 Mo / orbite]} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Budgets Mémoire, Stockage et Débits de Transmission}
+\textit{[Insérer ici votre texte détaillant :
+\begin{itemize}
+    \item L'allocation entre mémoire volatile (RAM) pour le pipeline ML/fusion temps réel et mémoire non volatile (Flash/SD) pour l'archivage avant passage sol.
+    \item La capacité totale de stockage embarquée et les marges de sécurité.
+    \item Le calcul du temps de téléchargement (Downlink) en bande S ou bande X lors d'un passage au-dessus de la station sol.
+\end{itemize}]}
+
+\subsection{Interfaces Matérielles, Protocoles et Synchronisation Temporelle}
+\textit{[Insérer ici votre texte précisant :
+\begin{itemize}
+    \item Les bus de communication internes entre sous-systèmes (ex. SpaceWire, Ethernet, SPI, CAN, UART, bus RF inter-satellite).
+    \item Le mécanisme d'horodatage (Timestamping via horloge OBC synchronisée GPS/PPS) indispensable pour corréler les mesures caméra/Lidar avant et après l'ablation laser et calculer précisément la déviation orbitale ($\Delta v$, $\Delta \text{orbite}$).
+\end{itemize}]}
+
+\subsection{Fiabilité, Intégrité des Données et Modes Dégradés}
+\textit{[Insérer ici votre texte expliquant la gestion des anomalies :
+\begin{itemize}
+    \item Contrôle d'intégrité des trames (CRC-32, codes correcteurs d'erreurs FEC sur la liaison RF).
+    \item Politique de gestion en cas de saturation mémoire (buffer circulaire écrasant les images brutes déjà traitées tout en protégeant les vecteurs d'état et résultats de déviation).
+    \item Stratégie de retransmission automatique (ARQ) en cas de coupure du lien sol.
+\end{itemize}]}
+
+% ==============================================================================
+\section{Plan de Management (Management Plan V1)}
+% ==============================================================================
+
+\textit{[Insérer ici la synthèse du plan de management (actuellement à 80\% d'avancement), incluant l'organisation de l'équipe, la gestion des risques techniques et le découpage des phases projet A, B, C, D, E et F.]}
+
+\subsection{Planning Macroscopique (Diagramme de Gantt Phases A/B/C/D...)}
+\begin{center}
+\vspace{0.3cm}
+\framebox{\parbox{0.92\textwidth}{\centering
+\vspace{2.2cm}
+\textbf{[EMPLACEMENT GRAPHE 5 : GANTT MACROSCOPIC SCHEDULE (PHASES A/B/C/D...)]}\\[0.2cm]
+\small\textit{Insérer ici le planning Gantt macroscopique du projet et les jalons clés (PDR, CDR, AIT, Lancement).}
+\vspace{2.2cm}
+}}
+\vspace{0.3cm}
+\end{center}
+
+\subsection{Planification Financière et Répartition Budgétaire}
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\bfseries}l|X|c|c|}
+\hline
+\rowcolor{primarynavy}
+\textcolor{white}{Poste budgétaire} & \textcolor{white}{Description des coûts} & \textcolor{white}{Budget estimé} & \textcolor{white}{Part (\%)} \\
+\hline
+Plateforme \& Structure & \textit{[Châssis, EPS, ADCS, OBC, Comms]} & \textit{[Ex. 45 000 EUR]} & \textit{[30\%]} \\
+\hline
+Charge Utile \& Laser & \textit{[Optique, Lidar, source laser, Femtosat]} & \textit{[Ex. 60 000 EUR]} & \textit{[40\%]} \\
+\hline
+Intégration, Tests \& Lancement & \textit{[Essais environnementaux, lancement]} & \textit{[Ex. 30 000 EUR]} & \textit{[20\%]} \\
+\hline
+Marge de réserve & \textit{[Contingence financière projet]} & \textit{[Ex. 15 000 EUR]} & \textit{[10\%]} \\
+\hline
+\rowcolor{lightgray}
+\textbf{TOTAL PROJET} & \textbf{Budget global estimé (Phase A à D)} & \textbf{[Ex. 150 000 EUR]} & \textbf{100\%} \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{center}
+\vspace{0.3cm}
+\framebox{\parbox{0.92\textwidth}{\centering
+\vspace{2.0cm}
+\textbf{[EMPLACEMENT GRAPHE 6 : FINANCIAL PLANNING \& COST BREAKDOWN CHART]}\\[0.2cm]
+\small\textit{Insérer ici le graphique de répartition financière ou de profil de dépenses par phase.}
+\vspace{2.0cm}
+}}
+\vspace{0.3cm}
+\end{center}
+
+\end{document}
