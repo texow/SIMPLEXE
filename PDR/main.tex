@@ -44,7 +44,7 @@
     \vspace*{0.5cm}
     {\Large\color{accentblue}\textbf{DOSSIER DE REVUE PRÉLIMINAIRE DE CONCEPTION (PDR)}}\\[0.4cm]
     {\Huge\color{primarynavy}\textbf{ARGUS}}\\[0.3cm]
-    {\large\textit{Architecture Système, Analyse de Mission \& Plan de Gestion des Données (DMP V1)}}\\[1.0cm]
+    {\large\textit{Architecture Système, Analyse de Mission \& Plan de Gestion des Données }}\\[1.0cm]
 \end{center}
 
 \begin{table}[h!]
@@ -92,9 +92,13 @@ Méta-phases de la mission & (0) Lancement (Dragon) et séjour à bord de l'ISS 
 \end{table}
 
 \subsection{Contexte et objectifs de la revue}
-Le projet ARGUS vise à démontrer qu'un CubeSat 6U peut détecter et poursuivre à courte distance un petit débris en orbite basse à l'aide d'un LiDAR et d'une caméra, puis modifier sa trajectoire par ablation laser (objectif : un faible $\Delta V$ mesurable). L'objet étudié est un petit débris de moins de 0.05\,kg, de 1 à 10\,cm, à surface en aluminium, embarqué puis éjecté par le satellite lui-même ; instrumenté sous forme de femtosat, il transmet sa position et son orientation relatives, ce qui fournit une référence indépendante pour vérifier la déviation mesurée.
+Le projet ARGUS vise à démontrer qu'un CubeSat 6U peut détecter et poursuivre à courte distance un petit débris en orbite basse à l'aide d'un LiDAR et d'une caméra, 
+puis modifier sa trajectoire par ablation laser (objectif : un faible $\Delta V$ mesurable). L'objet étudié est un petit débris de moins de 0.05\,kg, de 1 à 10\,cm, 
+à surface en aluminium, embarqué puis éjecté par le satellite lui-même ; instrumenté sous forme de femtosat, il transmet sa position et son orientation relatives, 
+ce qui fournit une référence indépendante pour vérifier la déviation mesurée.
 
-Le périmètre validé lors de cette PDR couvre : le choix de la plateforme 6U et de l'orbite ISS, l'architecture de la charge utile (laser d'ablation, micro-LiDAR, caméra et apprentissage automatique, femtosat), le plan de gestion des données (DMP V1, diagramme V2) et le plan de management V1.
+Le périmètre validé lors de cette PDR couvre : le choix de la plateforme 6U et de l'orbite ISS, l'architecture de la charge utile (laser d'ablation, micro-LiDAR, caméra et apprentissage automatique, femtosat), 
+le plan de gestion des données et le plan de management V1.
 
 % ==============================================================================
 \section{Analyse de Mission et Modèle Système}
@@ -258,7 +262,9 @@ ABLATION & Tir laser & OBC Q8 (pic) 10 + antenne 0,08 & 10,08 \\
 
 \subsection{Dimensionnement Énergétique : Panneaux Solaires et Batterie}
 
-Le 6U doit alimenter un LiDAR, un calculateur d'apprentissage automatique, une radio et surtout un laser de 1\,kW optique moyen. Ce laser ne tire que quelques secondes par campagne, mais il appelle alors plus de 3\,kW sur la batterie : c'est lui qui impose la taille du pack. Les panneaux, eux, sont dimensionnés sur l'énergie consommée sur une journée. Le tout est calculé pour 2 ans en orbite basse, avec des composants européens.
+Le 6U doit alimenter un LiDAR, un calculateur d'apprentissage automatique, une radio et surtout un laser de 1\,kW optique moyen. 
+Ce laser ne tire que quelques secondes par campagne, mais il appelle alors plus de 3\,kW sur la batterie : c'est lui qui impose la taille du pack. 
+Les panneaux, eux, sont dimensionnés sur l'énergie consommée sur une journée. Le tout est calculé pour 2 ans en orbite basse, avec des composants européens.
 
 \begin{table}[H]
 \centering
@@ -314,11 +320,13 @@ Tir & Mode mission + laser 2\,857\,W & 3\,205 & 12\,s, 1 fois/semaine \\
 \end{tabularx}
 \end{table}
 
-La puissance sur le bus est la puissance des équipements divisée par 0,90 (rendement des convertisseurs). Cela donne 188\,Wh par jour, soit 7,8\,W en moyenne. Les valeurs de l'ADCS et du thermique sont des estimations à confirmer.
+La puissance sur le bus est la puissance des équipements divisée par 0,90 (rendement des convertisseurs). 
+Cela donne 188\,Wh par jour, soit 7,8\,W en moyenne. Les valeurs de l'ADCS et du thermique sont des estimations à confirmer.
 
 \subsubsection{Panneaux solaires}
 
-Les cellules triple jonction III-V sont le standard en orbite basse : environ 30\,\% de rendement et une bien meilleure tenue aux radiations que le silicium. Les faces d'un 6U ne suffisent pas et sont en partie occupées par l'optique : des ailes déployables sont donc nécessaires.
+Les cellules triple jonction III-V sont le standard en orbite basse : environ 30\,\% de rendement et une bien meilleure tenue aux radiations que le silicium. 
+Les faces d'un 6U ne suffisent pas et sont en partie occupées par l'optique : des ailes déployables sont donc nécessaires.
 
 \begin{table}[H]
 \centering
@@ -346,15 +354,20 @@ Surface de panneau (remplissage 0,85) et puissance crête en fin de vie & 0,10\,
 \end{tabularx}
 \end{table}
 
-Le résultat dépend surtout de l'incidence moyenne $k$, fixée par l'attitude du satellite : $k = 0{,}5$ donne 0,12\,m$^2$ de panneau, $k = 0{,}7$ donne 0,087\,m$^2$ et $k = 0{,}9$ donne 0,068\,m$^2$. En fin de vie, nous estimons environ 32\,W pour l'EnduroSat double et 33\,W pour deux DSP, soit environ 20\,\% de marge sur les 26,8\,W. Le facteur de température de 0,92 est une valeur typique, la datasheet ne donnant pas de coefficient de puissance.
+Le résultat dépend surtout de l'incidence moyenne $k$, fixée par l'attitude du satellite : $k = 0{,}5$ donne 0,12\,m$^2$ de panneau, $k = 0{,}7$ donne 0,087\,m$^2$ et $k = 0{,}9$ 
+donne 0,068\,m$^2$. En fin de vie, nous estimons environ 32\,W pour l'EnduroSat double et 33\,W pour deux DSP, soit environ 20\,\% de marge sur les 26,8\,W. Le facteur de température de 0,92 est une valeur typique, 
+la datasheet ne donnant pas de coefficient de puissance.
 
-\paragraph{À l'exploitation.} Une orbite entière en mode mission consomme 47\,Wh pour 12,7\,Wh produits. Le mode mission est donc limité à une orbite d'affilée, suivie d'environ 6 orbites (9\,h) de veille pour recharger la batterie après une campagne de tir.
+\paragraph{À l'exploitation.} Une orbite entière en mode mission consomme 47\,Wh pour 12,7\,Wh produits. Le mode mission est donc limité à une orbite d'affilée, 
+suivie d'environ 6 orbites (9\,h) de veille pour recharger la batterie après une campagne de tir.
 
 \subsubsection{Batterie}
 
-Le dimensionnement porte sur le cas le plus dur : une campagne de tir menée pendant l'éclipse maximale, ce qui évite aussi l'éblouissement du LiDAR par le Soleil. Elle demande 18,2\,Wh pour le mode mission (30,4\,W pendant 35,9\,min) et 10,7\,Wh de plus pour le laser, soit 28,9\,Wh. En énergie, un pack de 100\,Wh suffirait donc largement.
+Le dimensionnement porte sur le cas le plus dur : une campagne de tir menée pendant l'éclipse maximale, ce qui évite aussi l'éblouissement du LiDAR par le Soleil. 
+Elle demande 18,2\,Wh pour le mode mission (30,4\,W pendant 35,9\,min) et 10,7\,Wh de plus pour le laser, soit 28,9\,Wh. En énergie, un pack de 100\,Wh suffirait donc largement.
 
-La difficulté est la puissance. Pendant le tir, la batterie doit sortir 3\,205\,W, soit 220\,A sous 14,6\,V. Une cellule d'énergie comme la Saft MP 176065 xtd ne délivre que 14\,A en continu : il en faudrait 16 branches en parallèle (64 cellules, 9,6\,kg). Nous retenons donc la version haute puissance de la même cellule (MP 176065 HD : 3,6\,Ah, 13\,Wh, 132\,g, 45\,A continus et 65\,A en pointe).
+La difficulté est la puissance. Pendant le tir, la batterie doit sortir 3\,205\,W, soit 220\,A sous 14,6\,V. Une cellule d'énergie comme la Saft MP 176065 xtd ne délivre que 14\,A en continu : 
+il en faudrait 16 branches en parallèle (64 cellules, 9,6\,kg). Nous retenons donc la version haute puissance de la même cellule (MP 176065 HD : 3,6\,Ah, 13\,Wh, 132\,g, 45\,A continus et 65\,A en pointe).
 
 \begin{table}[H]
 \centering
@@ -379,17 +392,9 @@ HD 8S3P (28,8\,V) & 135\,A continus, 195\,A en pointe & 312\,Wh & 3,2\,kg \\
 
 Le pack 4S5P couvre le tir (222\,A pendant 12\,s, sous les 325\,A admis en pointe). Sa capacité de 260\,Wh dépasse largement le besoin en énergie : c'est le prix du courant. En contrepartie, la profondeur de décharge reste faible : 1,5\,\% en éclipse nominale, 9\,\% en éclipse en mode mission et 15\,\% en campagne de tir (capacité de fin de vie à 80\,\%).
 
-\paragraph{Tenue sur 2 ans.} 15,4 orbites par jour pendant 730 jours font $\approx$ 11\,250 cycles, à décharge très faible. La datasheet Saft donne plus de 1\,500 cycles sous 107\,W, mais aucune courbe en cycles LEO : elle est à demander au fabricant pour des décharges de 2 à 15\,\%. Nous prévoyons aussi 20\,\% de perte de capacité et un maintien de la batterie au-dessus de 0\,$^\circ$C pour la charge. Panneaux et batterie représentent environ 4\,kg sur les 12\,kg du 6U.
+\paragraph{Tenue sur 2 ans.} 15,4 orbites par jour pendant 730 jours font $\approx$ 11\,250 cycles, à décharge très faible. La datasheet Saft donne plus de 1\,500 cycles sous 107\,W, mais aucune courbe en cycles LEO : elle est à demander au fabricant pour des décharges de 2 à 15\,\%.
+ Nous prévoyons aussi 20\,\% de perte de capacité et un maintien de la batterie au-dessus de 0\,$^\circ$C pour la charge. Panneaux et batterie représentent environ 2\,kg sur les \textbf{XXXXXX}\,kg du 6U.
 
-\subsubsection{Points à valider}
-\begin{itemize}
-    \item \textbf{Chaîne électrique du laser :} un EPS de CubeSat standard ne supporte pas 220\,A. Le driver du laser doit être branché directement sur le pack, avec sa propre protection.
-    \item \textbf{$\Delta V$ et durée de tir :} le $\Delta V$ de 73\,m/s fixe l'énergie par campagne (9,7\,Wh) ; à confirmer avec l'équipe laser.
-    \item \textbf{Incidence solaire $k$ :} dépend de l'attitude, à recalculer avec un modèle d'orbite et d'attitude.
-    \item \textbf{Non inclus :} propulseurs RCS, ADCS fin à 5\,W (estimation) et refroidissement actif éventuel.
-    \item \textbf{Durée de vie orbitale :} la traînée, surtout avec des ailes déployées, peut fortement raccourcir la vie du satellite. À simuler (outils DRAMA de l'ESA ou STELA du CNES), de même que l'effet de l'oxygène atomique sur les panneaux.
-    \item \textbf{Fournisseurs :} demander la puissance en fin de vie des panneaux et la durée de vie en cycles LEO des cellules.
-\end{itemize}
 
 ==============================================================================
 \section{Conception de la Charge Utile Principale (Main Payload V1)}
@@ -464,7 +469,7 @@ SQPnP initialise la pose relative à partir d'un modèle 3D métrique du débris
 Objectifs de vérification : erreur de position $\leq$ 10\,cm et d'attitude $\leq$ 3$^\circ$ au 95\textsuperscript{e} percentile sur 2 à 10\,m ; âge de la sortie $<$ 0,8\,s ; réacquisition $<$ 5\,s.
 
 \subsection{Débris cible (femtosat)}
-Le débris est un petit objet de 50\,g ( moin de 10\,cm) à surface en aluminium, embarqué puis éjecté par ARGUS à 0,1 à 0,5\,m/s. Instrumenté sous forme de femtosat, il échange avec l'OBC sa position et son orientation relatives via une liaison inter-satellite.
+Le débris est un petit objet de 100\,g ( moin de 10\,cm) à surface en aluminium, embarqué puis éjecté par ARGUS à 0,1 à 0,5\,m/s. Instrumenté sous forme de femtosat, il échange avec l'OBC sa position et son orientation relatives via une liaison inter-satellite.
 
 \begin{center}
 \vspace{0.3cm}
@@ -550,7 +555,7 @@ soit $2N+1 = 31$ coefficients. En codant chaque coefficient sur 16 bits (hypoth�
     \centering
     \includegraphics[width=0.8\textwidth]{datamanagement.jpeg}
     \caption{data management plan V2}
-    \label{fig:mon_image}
+    \label{fig:datamanagement}
 \end{figure}
 
 Le déroulement suit quatre phases, rattachées aux modes système du modèle IDM-CIC (tableau~\ref{tab:modes_idm}) :
@@ -634,126 +639,8 @@ Télémesure \& science & Q8S $\rightarrow$ émetteur bande S $\rightarrow$ sol 
 
 Cette section détaille l'architecture complète de gestion des données bord-sol, couvrant l'acquisition multi-capteurs, la fusion de données, le stockage mémoire, la liaison inter-satellite avec le femtosat et la transmission vers le segment sol.
 
-\subsection{Architecture Globale des Flux de Données (Diagramme V2)}
 
-Voici le plan de gestion des données (Data Management Plan) de notre système, incluant les flux de données entre la charge utile, le femtosat et le segment sol. Le diagramme V2 (figure~\ref{fig:mon_image}) illustre les interactions entre les différents sous-systèmes et les formats de données utilisés.
-Le système dispose de deux entrées principales de données : d'une part les mesures de nos instruments (caméra optique et LiDAR), d'autre part les données transmises par le femtosat. Ces données sont traitées par l'OBC/GPU pour générer un vecteur d'état fusionné, qui est ensuite utilisé pour le contrôle du laser et la communication avec le femtosat. Les données finales sont transmises au segment sol pour analyse scientifique.
 
-Le nombre de bits par trame de données est défini dans le tableau~\ref{tab:data_budget_octets} :
-
-\begin{table}[h!]
-\centering
-\renewcommand{\arraystretch}{1.3}
-\caption{Budget de données (en bits) par grandeur et par instrument / élément}
-\label{tab:data_budget_octets}
-\begin{tabularx}{\textwidth}{|>{\bfseries}l|*{4}{>{\centering\arraybackslash}X|}}
-\hline
-\rowcolor{primarynavy}
-\textcolor{white}{Variable / Grandeur} & \textcolor{white}{Caméra optique} & \textcolor{white}{Lidar} & \textcolor{white}{Femtosat} & \textcolor{white}{Vie du satellite} \\
-\hline
-Position X &16 &16 &16 &16 \\
-\hline
-Position Y &16 &16 &16 &16 \\
-\hline
-Position Z &16 &16 &16 &16 \\
-\hline
-Vitesse $V_x$ &16 &16 &16 & - \\
-\hline
-Vitesse $V_y$ &16 &16 &16 & - \\
-\hline
-Vitesse $V_z$ &16 &16 &16 & - \\
-\hline
-Distance & -& 16&16 & - \\
-\hline
-Temps (Timestamp) & 32 & 32 &32 & 32 \\
-\hline
-Forme & -&* &- & - \\
-\hline
-\rowcolor{lightgray}
-\textbf{Total (bits)} & \textbf{128} & \textbf{144} & \textbf{144} & \textbf{80 (+ 496*)} \\
-\hline
-\rowcolor{lightgray}
-\textbf{Total (octets)} & \textbf{16} & \textbf{18} & \textbf{18} & \textbf{10 (+ 62*)} \\
-\hline
-\end{tabularx}
-\end{table}
-
-\noindent * La forme est décrite par un développement en série de Fourier du rayon en fonction de l'angle :
-\[
-r(\theta) \approx a_0 + \sum_{n=1}^{N=15} \left( a_n \cos(n\theta) + b_n \sin(n\theta) \right)
-\]
-soit $2N+1 = 31$ coefficients. En codant chaque coefficient sur 16 bits (hypothèse à confirmer), une description de forme représente 496 bits, soit 62 octets.
-Cette technique de description de forme est inspirée de la littérature sur la reconstruction 3D à partir de nuages de points LiDAR, et permet de réduire le volume de données à transmettre tout en conservant une représentation fidèle du débris.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.8\textwidth]{datamanagement.jpeg}
-    \caption{data management plan V2}
-    \label{fig:mon_image}
-\end{figure}
-
-Le diagramme V2 s'organise en quatre phases :
-\begin{itemize}
-    \item \textbf{Phase 1 -- Détection et acquisition :} la caméra transmet des trames d'images brutes au pipeline de détection par apprentissage automatique (OBC/GPU) ; le LiDAR transmet distance et forme au module d'extraction de caractéristiques. Les coordonnées de la cible détectée sont conservées dans la mémoire Flash de bord.
-    \item \textbf{Phase 2 -- Fusion et poursuite :} les coordonnées fusionnées $[X, Y, Z, V]$ alimentent le module de fusion et de poursuite (OBC), qui produit le vecteur d'état de la cible $[x, y, z, v]$. L'ordinateur de bord échange avec le femtosat, via la liaison inter-satellite, la position et l'orientation relatives, mémorisées par le module de suivi.
-    \item \textbf{Phase 3 -- Ablation et mesure de la déviation :} l'OBC envoie les commandes de visée au système laser, qui déclenche l'ouverture et le tir. La mesure post-ablation (caméra + LiDAR) fournit les données de distance et d'état au moteur de calcul de la déviation (OBC), qui calcule $\Delta v$ et $\Delta$orbite ; les données $\Delta v$ reviennent au système laser et les résultats sont stockés dans le buffer de données de vol.
-    \item \textbf{Phase 4 -- Réception au sol et analyse scientifique :} le buffer est transmis par liaison RF (bande S ou X) via la carte émetteur-récepteur, sous forme de paquets de télémétrie et de données charge utile. Après réception par l'antenne sol, démodulation et correction d'erreurs, le centre de contrôle (MCC) assure le décodage et la calibration, le traitement scientifique, l'analyse et la vérification d'orbite par les chercheurs, puis le rapport de mission et l'archivage.
-\end{itemize}
-Par rapport au diagramme V1 présenté au PS/OR (trois phases : recherche du débris, calcul après ablation, analyse au sol), la V2 introduit une phase dédiée à la fusion des capteurs, la liaison inter-satellite avec le femtosat et un buffer de données de vol avant la descente vers le sol.
-
-\subsection{Typologie et Formats des Données}
-Les données générées à chaque étape sont : les images brutes monochromes de la caméra (12 bits natifs), les distances et la forme mesurées par le LiDAR, les coordonnées détectées puis le vecteur d'état fusionné $[x, y, z, v]$ accompagné de son horodatage, de sa covariance et d'indicateurs de qualité de poursuite, les données relatives du femtosat (position et orientation), les commandes de visée et de tir laser, les mesures post-ablation et la déviation calculée ($\Delta v$, $\Delta$orbite), ainsi que la télémétrie de servitude (HK) transmise au sol.
-
-\begin{table}[h!]
-\centering
-\renewcommand{\arraystretch}{1.3}
-\small
-\begin{tabularx}{\textwidth}{|>{\bfseries}p{3.0cm}|p{3.0cm}|c|>{\centering\arraybackslash}p{2.3cm}|X|}
-\hline
-\rowcolor{primarynavy}
-\textcolor{white}{Flux de données} & \textcolor{white}{Source $\rightarrow$ Cible} & \textcolor{white}{Format} & \textcolor{white}{Cadence} & \textcolor{white}{Volume / Taille estimée} \\
-\hline
-Images optiques brutes & Caméra $\rightarrow$ OBC/GPU & RAW 12 bits & 2\,Hz & 6\,Mio / image (8\,Mio en conteneur 16 bits en RAM) \\
-\hline
-Distances \& forme & Lidar $\rightarrow$ OBC & Binaire & 20\,kHz (impulsions) ; trames \textit{[à définir]} & 18 octets / trame \\
-\hline
-Vecteur d'état cible & OBC Fusion $\rightarrow$ Laser & \textit{[CCSDS]} & 20\,Hz (UKF) ; corrections 2\,Hz & 16 octets / trame (hors covariance) \\
-\hline
-Données Femtosat & Femtosat $\leftrightarrow$ OBC & \textit{[ISL Frame]} & \textit{[à définir]} & 18 octets / trame \\
-\hline
-Mesure post-ablation & Caméra/Lidar $\rightarrow$ OBC & Binaire & 2\,Hz (caméra) & \textit{[à définir]} / séquence \\
-\hline
-Télémétrie \& Science & OBC $\rightarrow$ Station Sol & \textit{[CCSDS TM]} & Par passe & \textit{[à définir]} / orbite \\
-\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Budgets Mémoire, Stockage et Débits de Transmission}
-\begin{itemize}
-    \item \textbf{Mémoire volatile (RAM) :} le Xiphos Q8S dispose de 4\,Go de LPDDR4 protégée par EDAC, dont 1\,Gio réservé initialement à la vision. Une image native occupe 8\,Mio dans un conteneur 16 bits, soit 128 images en mémoire, ou environ 64\,s d'acquisition à 2\,Hz. Les poids de HRNet-W32 représentent environ 57\,Mo en FP16 ; la résidence simultanée des deux réseaux sur le XE2 reste à vérifier.
-    \item \textbf{Mémoire non volatile :} 2 $\times$ 128\,Go d'eMMC sur le Q8S. En acquisition continue, les images brutes compactées représentent 12\,Mio/s (environ 720\,Mio par minute) : seules les séquences clés (avant et après tir) sont archivées en images brutes, les vecteurs d'état et résultats de déviation étant conservés en priorité. \textit{[Marges de stockage à définir.]}
-    \item \textbf{Temps de téléchargement :} $t = V / (D \cdot \eta)$, avec $V$ le volume à transmettre, $D$ le débit de la liaison et $\eta$ l'efficacité protocolaire. À 400\,km, un passage dure au plus $\approx$ 6\,min au-dessus de 10$^\circ$ d'élévation ($\approx$ 4\,min en moyenne). À titre d'ordre de grandeur (débits à confirmer avec le sous-système TT\&C) : en bande S à 1\,Mbit/s, un passage de 4\,min transmet environ 30\,Mo, soit 4 à 5 images brutes ; en bande X à 50\,Mbit/s, environ 1,5\,Go.
-\end{itemize}
-
-\subsection{Interfaces Matérielles, Protocoles et Synchronisation Temporelle}
-\begin{itemize}
-    \item \textbf{Caméra $\rightarrow$ Q8S :} SpaceWire à 160\,Mbit/s. À 2\,Hz, les images 12 bits compactées représentent $\approx$ 126\,Mbit/s (surcoût SpaceWire inclus) ; en 16 bits non compactés ($\approx$ 168\,Mbit/s), le lien est dépassé : la compaction 12 bits est donc nécessaire.
-    \item \textbf{Q8S $\leftrightarrow$ CogniSAT-XE2 :} Ethernet. La carte porteuse fournit les rails régulés, dont le 5\,V de la caméra et du XE2.
-    \item \textbf{LiDAR $\rightarrow$ OBC :} \textit{[bus à définir]}.
-    \item \textbf{OBC $\leftrightarrow$ femtosat :} liaison RF inter-satellite (position et orientation relatives).
-    \item \textbf{OBC $\rightarrow$ sol :} carte émetteur-récepteur en bande S ou X.
-    \item \textbf{Horodatage :} les images sont horodatées avec une précision inférieure à 1\,ms. Caméra, LiDAR et mesures d'attitude partagent une horloge commune et des repères calibrés, indispensables pour corréler les mesures avant et après l'ablation et calculer précisément la déviation ($\Delta v$, $\Delta$orbite). \textit{[Synchronisation GPS/PPS à confirmer.]}
-\end{itemize}
-
-\subsection{Fiabilité, Intégrité des Données et Modes Dégradés}
-\begin{itemize}
-    \item \textbf{Protection matérielle :} mémoire LPDDR4 avec EDAC, protection des erreurs FPGA et mémoire, chien de garde (watchdog) sur le Q8S.
-    \item \textbf{Qualité de la navigation :} chaque sortie comprend horodatage, état estimé, covariance et indicateurs de qualité ; les points clés peu fiables sont rejetés ou sous-pondérés. En cas de perte de poursuite, la détection est relancée sur l'image complète (réacquisition en moins de 5\,s) et le tir reste inhibé jusqu'à confirmation.
-    \item \textbf{Sécurité du tir :} tir inhibé par défaut, autorisé uniquement cible verrouillée ; séquence autonome sûre hors des fenêtres de contact ; arrêt immédiat en cas d'anomalie (risque de fragmentation).
-    \item \textbf{À valider pour la CDR :} contrôle d'intégrité des trames (CRC-32), codes correcteurs (FEC) sur la liaison RF, buffer circulaire écrasant les images brutes déjà traitées tout en protégeant vecteurs d'état et résultats de déviation, retransmission automatique (ARQ) en cas de coupure du lien sol.
-\end{itemize}
-
-% ==============================================================================
 \section{Plan de Management (Management Plan V1)}
 % ==============================================================================
 
