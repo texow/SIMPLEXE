@@ -1,19 +1,46 @@
 \babel@toc {french}{}\relax 
-\contentsline {section}{\numberline {1}Synthèse des Choix Définitifs (PS/OR Baseline)}{2}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Contexte et objectifs de la revue}{2}{subsection.1.1}%
-\contentsline {section}{\numberline {2}Analyse de Mission et Modèle Système}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Analyse de Mission V2 (Orbite et Phases Opérationnelles)}{2}{subsection.2.1}%
-\contentsline {paragraph}{Stratégie de lancement et calendrier prévisionnel (T--18 mois)}{2}{section*.2}%
-\contentsline {paragraph}{Déploiement et opérations en orbite}{2}{section*.3}%
-\contentsline {subsection}{\numberline {2.2}Diagramme Fonctionnel de la Plateforme Satellite (V2)}{3}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Modèle Système du Satellite (V2)}{3}{subsection.2.3}%
-\contentsline {section}{\numberline {3}Conception de la Charge Utile Principale (Main Payload V1)}{4}{section.3}%
-\contentsline {section}{\numberline {4}Data Management Plan (DMP V1 -- Diagramme V2 \& Détail)}{4}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Architecture Globale des Flux de Données (Diagramme V2)}{4}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Typologie et Formats des Données}{5}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Budgets Mémoire, Stockage et Débits de Transmission}{5}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Interfaces Matérielles, Protocoles et Synchronisation Temporelle}{6}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Fiabilité, Intégrité des Données et Modes Dégradés}{6}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Plan de Management (Management Plan V1)}{6}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Planning Macroscopique (Diagramme de Gantt Phases A/B/C/D...)}{7}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Planification Financière et Répartition Budgétaire}{7}{subsection.5.2}%
+\contentsline {section}{\numberline {1}Synthèse des Choix Définitifs (PS/OR Baseline)}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Contexte et objectifs de la revue}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Analyse de Mission et Modèle Système}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Analyse de Mission V2 (Orbite et Phases Opérationnelles)}{4}{subsection.2.1}%
+\contentsline {paragraph}{Stratégie de lancement et calendrier prévisionnel (T--18 mois)}{4}{section*.2}%
+\contentsline {paragraph}{Déploiement et opérations en orbite}{4}{section*.3}%
+\contentsline {subsection}{\numberline {2.2}Diagramme Fonctionnel de la Plateforme Satellite (V2)}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Modèle Système du Satellite (V2)}{4}{subsection.2.3}%
+\contentsline {paragraph}{Budget de masse.}{6}{section*.4}%
+\contentsline {paragraph}{Modes système et puissance.}{6}{section*.5}%
+\contentsline {paragraph}{Consolidation du modèle.}{7}{section*.6}%
+\contentsline {subsection}{\numberline {2.4}Dimensionnement Énergétique : Panneaux Solaires et Batterie}{7}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Hypothèses et bilan de puissance}{7}{subsubsection.2.4.1}%
+\contentsline {paragraph}{Orbite.}{7}{section*.7}%
+\contentsline {paragraph}{Laser.}{8}{section*.8}%
+\contentsline {subsubsection}{\numberline {2.4.2}Panneaux solaires}{8}{subsubsection.2.4.2}%
+\contentsline {paragraph}{À l'exploitation.}{8}{section*.9}%
+\contentsline {subsubsection}{\numberline {2.4.3}Batterie}{9}{subsubsection.2.4.3}%
+\contentsline {paragraph}{Tenue sur 2 ans.}{9}{section*.10}%
+\contentsline {subsubsection}{\numberline {2.4.4}Points à valider}{9}{subsubsection.2.4.4}%
+\contentsline {section}{\numberline {3}Conception de la Charge Utile Principale (Main Payload V1)}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Laser d'ablation}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Micro-LiDAR de détection et de guidage}{10}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Caméra et chaîne de vision (Machine Learning)}{10}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Débris cible (femtosat)}{11}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Data Management Plan (DMP V1 -- Diagramme V2 \& Détail)}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Architecture Globale des Flux de Données (Diagramme V2)}{11}{subsection.4.1}%
+\contentsline {paragraph}{Lecture du tableau.}{12}{section*.11}%
+\contentsline {paragraph}{Conventions de codage.}{12}{section*.12}%
+\contentsline {paragraph}{Horodatage.}{12}{section*.13}%
+\contentsline {paragraph}{Forme (*).}{12}{section*.14}%
+\contentsline {paragraph}{Fenêtre de mesure.}{14}{section*.15}%
+\contentsline {subsection}{\numberline {4.2}Typologie et Formats des Données}{14}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Budgets Mémoire, Stockage et Débits de Transmission}{14}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Interfaces Matérielles, Protocoles et Synchronisation Temporelle}{15}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}Fiabilité, Intégrité des Données et Modes Dégradés}{15}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Architecture Globale des Flux de Données (Diagramme V2)}{16}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Typologie et Formats des Données}{17}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Budgets Mémoire, Stockage et Débits de Transmission}{18}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}Interfaces Matérielles, Protocoles et Synchronisation Temporelle}{18}{subsection.4.9}%
+\contentsline {subsection}{\numberline {4.10}Fiabilité, Intégrité des Données et Modes Dégradés}{19}{subsection.4.10}%
+\contentsline {section}{\numberline {5}Plan de Management (Management Plan V1)}{19}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Gestion des Risques}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Planning Macroscopique (Diagramme de Gantt Phases A/B/C/D...)}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Planification Financière et Répartition Budgétaire}{21}{subsection.5.3}%
