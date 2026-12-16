@@ -1,0 +1,53 @@
+% =====================================================================
+%  frontmatter/document_control.tex -- approvals, change record, AD/RD
+% =====================================================================
+\section*{Document control}
+\addcontentsline{toc}{section}{Document control}
+
+\subsection*{Approval}
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+\toprule
+\hd{Role} & \hd{Name} & \hd{Function} & \hd{Date} & \hd{Signature}\\
+\midrule
+Prepared by & \SystemsEngineer & Systems engineer & \DocDate & \\
+Verified by & \PrincipalInvestigator & Principal investigator & & \\
+Approved by & \ProjectManager & Project manager & & \\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Document change record}
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l l L{3.2cm} X@{}}
+\toprule
+\hd{Issue} & \hd{Date} & \hd{Milestone} & \hd{Main changes}\\
+\midrule
+0.1 & Nov.~2026 & PS/OR & Mission definition, payload V1, IDM-CIC model V1, DMP diagram V1, risk analysis (RD1).\\
+0.2 & 16 Dec.~2026 & PDR deliverables & Orbit (ISS), IDM-CIC model V2, energy sizing, DMP V1 with diagram V2, management plan V1 (RD2).\\
+1.0 & \DocDate & Phase~0 report (MDR) & Consolidated mission report: traceability matrix, requirements, iterations and decision log, budgets with margins, management plan, risks and descopes.\\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Applicable and reference documents}
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\hd{Ref.} & \hd{Title}\\
+\midrule
+AD1 & T.~Garnier, \emph{Phase 0 mission report -- Template and method guide}, M2 NewSpace UE5, v2, 2026--27.\\
+AD2 & UE5 call and grading grid \tbd.\\
+AD3 & Cal Poly, \emph{CubeSat Design Specification}, Rev.~14.1 \citep{cds}.\\
+AD4 & ISS deployer interface control document and safety requirements \tbd.\\
+RD1 & ARGUS project, \emph{Mission Definition, Payload Description} (PS/OR), Nov.~2026.\\
+RD2 & ARGUS project, \emph{Dossier de revue pr\'eliminaire de conception}, PDR-DOC-001 v1.0, 16 Dec.~2026.\\
+RD3 & ARGUS IDM-CIC system model files V1 and V2 (\cref{app:model}).\\
+RD4 & ARGUS budget workbook K6 (\cref{app:workbook}).\\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Conventions}
+{\small
+Every key number in this report is defined once, in \textsf{config/parameters.tex}, so that the fact sheet, the executive summary and the body cannot diverge.
+Open values are flagged in two ways: \tbd{} means the value is not yet defined; \tbc{value} means the value is our current proposal and remains to be confirmed.
+Requirement identifiers follow the pattern \reqid{MIS-xxx} (mission), \reqid{SYS-xxx} (system) and \reqid{PL-xxx} (payload); decisions are \reqid{D-xx}, trades \reqid{T-xx} and risks \reqid{R-xx}.
+}

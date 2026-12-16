@@ -1,0 +1,40 @@
+% ---------------------------------------------------------------------
+%  7.3  Memory, storage and downlink budgets
+% ---------------------------------------------------------------------
+\subsection{Memory, storage and downlink budgets}\label{sec:dmp_budgets}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Onboard and downlink data flows (RD2).}\label{tab:flows}
+\begin{tabularx}{\linewidth}{@{}L{2.4cm} L{2.6cm} L{2.4cm} L{2.4cm} Y@{}}
+\toprule
+\hd{Flow} & \hd{Source \(\to\) target} & \hd{Format} & \hd{Rate} & \hd{Size}\\
+\midrule
+Raw images & Camera \(\to\) Q8S (SpaceWire) & RAW 12-bit & \SI{2}{Hz} & \SI{6}{MiB}/image (\SI{8}{MiB} in a 16-bit RAM container)\\
+Crops and detections & Q8S \(\leftrightarrow\) XE2 (Ethernet) & In: \(320^2\), \(256^2\); out: box, score, keypoints & \SI{2}{Hz} & \tbd\\
+Range and shape & LiDAR \(\to\) Q8S & \tbd & \tbd{} (pulses at \SI{20}{kHz}) & 18~B/frame (+\,62~B shape)\\
+Target state vector & UKF \(\to\) aiming and buffer & \cref{tab:frames} & \SI{20}{Hz} / \SI{2}{Hz} & 16~B + attitude, covariance, flags \tbd\\
+Aiming and firing commands & Q8S \(\to\) laser & \tbd & \tbd & \tbd\\
+Femtosat data & Femtosat \(\to\) Q8S (ISL) & \tbd & \tbd & 18~B + orientation\\
+Deviation results & Q8S \(\to\) flight buffer & \tbd & Per burst & \tbd\\
+Housekeeping & Platform \(\to\) Q8S & \tbd & \tbd & 10~B + attitude\\
+TM and science & Q8S \(\to\) S-band \(\to\) ground & CCSDS TM frames & Per pass & \tbd{}/pass\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{RAM}
+The Q8S has \SI{4}{GB} of LPDDR4 with EDAC, of which \SI{1}{GiB} is initially reserved for vision. One native image takes \SI{8}{MiB} in a 16-bit container, so the RAM holds 128 images, or \SI{64}{s} at \SI{2}{Hz}. The observation window lasts \Window{} (32 to 160 images), so beyond 128 images frames must be freed or streamed to non-volatile memory. HRNet-W32 weights take \(\approx\)\,\SI{57}{MB} in FP16; simultaneous residency of both networks on the XE2 is to be verified.
+
+\paragraph{Non-volatile storage}
+\(2\times\SI{128}{GB}\) of eMMC on the Q8S. Continuous acquisition produces \SI{12}{MiB/s} of packed raw images, and a full campaign produces \CampaignVolume{}. Storage is therefore not a constraint; the archiving policy is.
+
+\paragraph{Downlink}
+The TXS2 offers up to \DownlinkRate{} useful rate at transfer-frame level. The transmission time is \(t = V/D\). At \OrbitAlt, a pass above \SI{10}{\degree} lasts at most \PassMax{} (zenith pass). At the maximum rate, a zenith pass carries at most \DownlinkPass{}, about 31 raw images. The \SI{0.5}{h} of daily transmission in the energy study carries \DownlinkDay{} per day. A full campaign of raw images therefore needs up to one day of contacts. The achievable rate depends on the link budget \tbd.
+
+\paragraph{Downlink priority (proposed)}
+\begin{enumerate}
+  \item State vectors, deviation results, femtosat data and housekeeping (kilobytes).
+  \item Regions of interest: a \(256\times256\) 12-bit crop is \SI{96}{KiB}, 64 times less than a full frame. All 160 crops of a campaign fit in \SI{15}{MiB}, a fraction of one pass.
+  \item Full frames, selected around each burst, then the rest as contacts allow.
+\end{enumerate}

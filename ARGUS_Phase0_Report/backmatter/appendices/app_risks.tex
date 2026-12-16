@@ -1,0 +1,65 @@
+% ---------------------------------------------------------------------
+%  Appendix E -- Full risk register by subsystem (PS/OR analysis, RD1)
+% ---------------------------------------------------------------------
+\section{Full risk register (PS/OR analysis)}\label{app:risks}
+
+Levels: L = low, M = medium, H = high (RD1). Top risks are consolidated in \cref{tab:risks}.
+
+\newcommand{\riskhead}{\toprule \hd{Risk} & \hd{Cause} & \hd{Consequence} & \hd{Lvl} & \hd{Prevention}\\ \midrule}
+\newcommand{\riskgroup}[1]{\multicolumn{5}{@{}l}{\textbf{\textcolor{argusblue}{#1}}}\\}
+
+{\tabfont
+\begin{longtable}{@{}L{2.9cm} L{3.6cm} L{3.0cm} C{0.6cm} L{4.6cm}@{}}
+\caption{Full risk register by subsystem (RD1).}\label{tab:risks_full}\\
+\riskhead\endfirsthead
+\riskhead\endhead
+\bottomrule\endfoot
+\riskgroup{Power laser}
+Power and heat too high for a 6U & \SI{1}{kW} optical at \SI{35}{\percent} \(\to\) \(\approx\)\,\SI{2.9}{kW} el., \SI{1.9}{kW} heat & Hard to power and cool & H & Reduce \(P_{avg}\), short shots on battery, thermal study\\
+Poor pointing & \SI{3}{mm} spot at \SI{50}{m} (\(\approx\)\,\SI{60}{\micro\radian}) & Shot misses the debris & H & Fine pointing mirror guided by the LiDAR\\
+Debris drifts during firing & \SI{30}{mN} on \SI{1}{kg}: \SI{150}{m} in \SI{100}{s} & \SI{2433}{s} needed for \SI{73}{m/s} & H & Short shots, tracking, smaller \(\Delta V\)\\
+Ablation efficiency overestimated & \(C_m\) assumed constant & Lower force, longer firing & M & Margin, ground tests\\
+Damaged optics & \SI{100}{MW} peaks, Al vapour deposition & Power loss & M & Damage-threshold margin, protective window\\
+Debris fragmentation & Fluence too high or tumbling & New debris (Kessler) & H & Fluence control, stop on anomaly\\
+Unintended shot or reflection & Reflective aluminium & Dazzling another satellite & M & Shutter; fire only on locked target\\
+Hazard to people in tests & Class~4 at \SI{1064}{nm} & Eye or skin injury & H & Goggles, closed room, laser safety officer\\
+Source failure & Pump-diode ageing & Loss of mission & M & Operating margin, power monitoring\\
+\riskgroup{LiDAR}
+Millimetre accuracy not reached & \SI{3}{ns} pulse, \SI{200}{ps} jitter \(\approx\) \SI{3}{cm} & Less accurate position & M & Claim centimetre; millimetre by averaging\\
+Return signal too weak & Small target, \SI{20}{\percent} SPAD, Al surface & Not detected & M & Link budget; adjust energy or rate\\
+Sensor dazzling & Ablation laser, plasma, Sun, Earth & Blind detection & M & \SI{1550}{nm} filter, gating, shutter\\
+Loss of tracking & Small tumbling target, \(\pm\)\SI{10}{\degree} field & Firing impossible & H & Reacquisition, adapted field\\
+Radiation degradation & Rising dark noise & False detections & M & Cooling, shielding, monitoring\\
+Fragile MEMS mirror & Launch vibration & Stuck or shifted mirror & M & Launch lock, vibration and thermal tests\\
+Synchronisation and computing & Emission/detection offset; limited OBC & Wrong or slow measurements & M & Common clock, light algorithms\\
+LiDAR eye safety & \SI{10}{\micro J} at \SI{20}{kHz} & Low hazard in tests & L & Check standard, limit access\\
+\riskgroup{Camera and machine learning}
+Missed or false detection & Small target; stars or reflections & Wrong object tracked & H & Train with and without target; multi-frame check\\
+Poor image quality & Shadows, reflections, motion blur & Features not located & M & Exposure, lighting tests, reject bad images\\
+Training images not representative & Mostly simulated & Poor flight performance & H & Real images, varied lighting, separate test set\\
+Target too small in image & Camera sized for \SIrange{2}{10}{m} & No orientation estimate & H & Common operating distance, pixel check\\
+Wrong distance or orientation & Symmetry, calibration error & Wrong pointing data & H & Calibration, 3D model check, compare with LiDAR\\
+Loss of visual tracking & Tumbling, target leaves ROI & Firing interrupted & H & Full-image redetection, firing inhibited\\
+Processing too slow & Two networks on limited hardware & \SI{2}{Hz} not reached & M & Test full chain on Q8S + XE2; simplify\\
+Model deployment failure & Unsupported ops on XE2, FP16 & Model fails or degrades & M & Compile early, compare with ground\\
+Camera/LiDAR out of sync & Time stamps, delays, frames & Inconsistent positions & H & Common clock, frames, interface test\\
+\riskgroup{Complete LiDAR + laser payload}
+Too heavy or power-hungry for 6U & Laser, cooling, battery, LiDAR, optics & Mission infeasible in 6U & H & Mass/volume/power budget with other teams\\
+LiDAR/laser misalignment & Vibration, temperature & Laser misses where LiDAR measures & H & Common rigid structure, in-orbit calibration\\
+Firing software bug & Detection-to-firing logic & Unintended shot or lock-up & H & Simple logic, loop tests\\
+Electromagnetic interference & Pulsed laser supply near sensors & Disturbed data, reboots & M & Shielding, cabling, EMC tests\\
+Shocks, vibration, vacuum & Launch and orbit & Misaligned or broken parts & M & Vibration, thermal, vacuum tests\\
+Launcher safety requirements & Class~4 laser and battery & Integration refused & H & Laser disabled until separation; early dialogue\\
+Poor debris ejection & \SIrange{0.1}{0.5}{m/s} poorly controlled & Debris returns toward CubeSat & M & Simulate relative trajectory\\
+Loss of ground contact & Firing outside contact windows & Uncontrolled firing & M & Firing inhibited by default; safe sequence\\
+Laser cost & Space-qualified \SI{1}{kW} source & Project blocked & H & Quotes; lower-power demonstrator\\
+\riskgroup{Human and organisational (subsystem)}
+Unnoticed calculation errors & Different values in different places & Wrong results & M & Single calculation file; peer review\\
+Limited skills & Little laser and safety experience & Poor choices; test hazard & H & Training; supervisor or expert advice\\
+Poor communication between teams & Interfaces undefined & Late incompatibilities & M & Meetings, interface document\\
+Optimistic assumptions & Values chosen so the calculation works & Reality differs & M & External review, explicit margins\\
+Handling error in tests & Laser or HV without protocol & Injury & H & Written protocol, pairs, emergency stop\\
+\end{longtable}}
+
+\paragraph{Team risks (probability / severity out of 5, RD1)}
+Computer loss 2/4; long illness 3/2; inability to work 2/5; exclusion from the programme 1/5; overload from other courses, exams and internships 3/4; incompatible availabilities 4/3; poor workload estimation 3/3; working on the same parts 4/4 (tasks defined through the WBS); deliverable timing 3/5 (milestones fixed at the start of the year).

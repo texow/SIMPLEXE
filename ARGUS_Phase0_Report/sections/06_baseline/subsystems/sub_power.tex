@@ -1,0 +1,39 @@
+% ---------------------------------------------------------------------
+%  6.2.2  Electrical power: solar wings and battery         Owner: Adnane
+% ---------------------------------------------------------------------
+\subsubsection{Electrical power}\label{sec:sub_power}
+
+\paragraph{Driving needs}
+The 6U must supply a LiDAR, an ML computer, a radio and, above all, a laser drawing more than \SI{3}{kW} for the duration of a burst. \emph{The laser sizes the battery; the daily energy sizes the solar wings.} The sizing assumes \SI{2}{years} in LEO at \SI{450}{km} with the worst-case eclipse, which is more demanding than the ISS orbit: at \OrbitAlt, the eclipse grows to \EclipseMax{} (chain factor 1.80 instead of 1.78, \(+\)\SI{1}{\percent}) and the number of cycles over \Lifetime{} drops to \(\approx\)\,\num{8500} (RD2). The choices below therefore hold.
+
+\paragraph{Energy budget}
+With the mode durations of \cref{tab:modes}, the daily energy is \EnergyDay, or \PowerAvg{} on average. One firing per week adds \SI{1.5}{Wh/day}. ADCS and thermal values are estimates to be confirmed.
+
+\paragraph{Solar wings}
+Triple-junction GaInP/GaAs/Ge cells (Azur Space 3G30C-Advanced: \SI{29.2}{\percent} BOL, \SI{26.0}{\percent} after \(10^{15}\)\,e/cm\(^2\)) on deployable wings, because the 6U faces are too small and partly occupied by optics. \Cref{tab:solar} gives the sizing.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Solar array sizing (RD2).}\label{tab:solar}
+\begin{tabularx}{\linewidth}{@{}Y r@{}}
+\toprule
+\hd{Step} & \hd{Value}\\
+\midrule
+Chain factor \((1 + 35.9/57.6/0.90)/0.95\) (battery round trip 0.90, MPPT 0.95) & 1.78\\
+Power during sunlight: \SI{7.8}{W} \(\times\) 1.78 \(\times\) 1.15 (\SI{15}{\percent} margin) & \SI{16.1}{W}\\
+EOL density, normal Sun: 1361 \(\times\) 0.260 \(\times\) 0.92 (temperature) \(\times\) 0.95 (assembly) & \SI{309}{W/m^2}\\
+Mean density with incidence \(k = 0.6\) (fixed wings) & \SI{186}{W/m^2}\\
+Cell area 16.1 / 186 & \SI{0.087}{m^2}\\
+Panel area (packing 0.85) and EOL peak power & \SolarArea; \SolarEOL\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The result depends mostly on the mean incidence \(k\), set by the attitude: \(k = 0.5\) gives \SI{0.12}{m^2}, \(k = 0.9\) gives \SI{0.068}{m^2}. The EnduroSat 6U double deployable (\SI{38.4}{W} BOL) gives an estimated \SI{32}{W} at EOL, and two GomSpace NanoPower DSP give \SI{33}{W}, i.e.\ about \SI{20}{\percent} margin over \SolarEOL{} (trade \reqid{T-03}). A full orbit in mission mode consumes \SI{47}{Wh} for \SI{12.7}{Wh} produced, so mission mode is limited to one orbit, followed by about six orbits of standby.
+
+\paragraph{Battery}
+The hardest case is a firing campaign during the longest eclipse: \SI{18.2}{Wh} for mission mode (\PowerMission{} for \SI{35.9}{min}) plus \SI{10.7}{Wh} for a \SI{12}{s} shot, \SI{28.9}{Wh} in total. In energy, a \SI{100}{Wh} pack would be ample. The difficulty is power: \SI{3205}{W} at \SI{14.6}{V}, i.e.\ \SI{220}{A}. The selected \BatteryConf{} pack (20 cells, \SI{3.6}{Ah}, \SI{45}{A} continuous and \SI{65}{A} peak per cell) delivers \SI{225}{A} continuous and \SI{325}{A} peak, for \BatteryCap{} and \BatteryMass{} (\cref{tab:trade_battery}). Its depth of discharge stays low: \SI{1.5}{\percent} in nominal eclipse, \SI{9}{\percent} in mission-mode eclipse, \DoDFire{} in a firing campaign, with capacity at \SI{80}{\percent} at end of life. About \num{11250} shallow cycles over two years are expected. The supplier must provide LEO cycling data for 2--\SI{15}{\percent} depth of discharge, and the battery must stay above \SI{0}{\celsius} for charging.
+
+\begin{openpoint}[\BatteryCurrent{} distribution]
+A standard CubeSat EPS is not designed to switch \SI{220}{A}. The laser needs a dedicated high-current path (switch, harness gauge, fusing and inhibits) that the ISS safety review will scrutinise. The 8S3P option halves the current for \SI{0.6}{kg} more. Short bursts (\reqid{D-15}) do not change the current. Only a lower laser power class does (\reqid{T-08}).
+\end{openpoint}

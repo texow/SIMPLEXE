@@ -1,0 +1,31 @@
+% =====================================================================
+%  10  CONCLUSIONS AND NEXT PHASE        Owner: PI -- written last
+%  No new information here. End on the value of the mission.
+% =====================================================================
+\section{Conclusions and next phase}\label{sec:conclusions}
+
+\paragraph{What the study shows}
+ARGUS is feasible at Phase~0 level, \emph{under conditions}. The payload performance chain closes at first order. At \SI{10}{m} a centimetre target is resolved; a sub-second laser burst gives a \(\Delta V\) several times above the measurement noise; and the battery delivers the firing power with \DoDFire{} depth of discharge. The ISS route gives affordable access and natural disposal. The instrumented target makes the experiment verifiable, which no other approach would give us on a 6U.
+
+\paragraph{Maturity}
+The vision chain, the avionics, the power generation and the downlink rely on commercial units with heritage. The laser is at TRL~2--3 in our configuration, and the micro-LiDAR and the femtosat at TRL~2--4; all three have raising plans and fallbacks (\cref{sec:low_trl}). The IDM-CIC model is at V2 and needs a V3 before its budgets can be quoted without corrections.
+
+\paragraph{Critical open points for Phase~A}
+\begin{enumerate}
+  \item \textbf{Laser power class} (\reqid{T-08}): with quotations, decide between \LaserPavg{} and the \SI{100}{W} class; this drives power, heat, mass and cost.
+  \item \textbf{Mass closure}: model V3 with all subsystems; trade \reqid{T-07} (12U) if the budget does not close.
+  \item \textbf{ISS safety}: open the phased safety review process; define the firing delay and keep-out conditions with the ISS safety authority.
+  \item \textbf{Illumination strategy} (\reqid{T-05}) and \textbf{firing profile} (\reqid{D-15}).
+  \item \textbf{Target}: freeze the mass (\reqid{D-06b}), choose the relative sensing principle and the ISL.
+  \item \textbf{Analyses still to run}: LiDAR link budget, pointing budget, STELA lifetimes, relative motion ARGUS--target--ISS, S-band link budget.
+\end{enumerate}
+
+\paragraph{What Phase~A does first}
+In its first month, Phase~A sends the laser requests for quotation, starts the vacuum ablation tests on aluminium coupons, builds model V3 and opens the ISS safety dialogue.
+
+\paragraph{Why ARGUS is worth selecting}
+Every debris-removal architecture, whatever its effector, needs to find, track, act on and verify a small object at close range. ARGUS closes that loop in orbit for the first time \tbc{} at the smallest practical scale, with a result that can be checked independently and an open dataset that the whole community can use. It turns laser debris removal from a laboratory result into a flight-tested capability.
+
+\begin{panelask}
+We ask the panel for its concurrence to enter Phase~A, conditional on closing trade \reqid{T-08} and the mass budget at the Phase~A kick-off, and for its guidance on the ISS safety pathway for the laser and the battery.
+\end{panelask}

@@ -1,0 +1,85 @@
+% ---------------------------------------------------------------------
+%  8.3  Cost and programmatics: HR + BOM + BOS + reserve, phase by phase
+%  Every cost figure must have a source you can name (quote, list, analogy).
+% ---------------------------------------------------------------------
+\subsection{Cost and programmatics}\label{sec:cost}
+
+\paragraph{Method}
+The mission is costed phase by phase, on the time base of \cref{sec:schedule}, in three blocks plus a reserve:
+\begin{itemize}
+  \item \textbf{HR}: for each worker type and phase, number of people \(N\) \(\times\) FTE share \(\times\) gross annual salary \(\times\) loaded factor (1.1--1.3) \(\times\) phase duration;
+  \item \textbf{BOM}: bill of materials (equipment, spares, EGSE);
+  \item \textbf{BOS}: bill of services (launch and deployment, test facilities, ground station, insurance, licences);
+  \item \textbf{Reserve}: \Reserve{} of the total, compared with the cost cap \CostCap.
+\end{itemize}
+\[
+  C_{\text{HR}} = \sum_{\text{types}} \sum_{\text{phases}} N \times \text{FTE} \times S_{\text{gross}} \times k_{\text{loaded}} \times T_{\text{phase}}
+\]
+
+\begin{openpoint}[Top-down example superseded]
+RD2 carried a top-down example of 150~kEUR split 30/40/20/10\,\% (platform, payload and laser, AIT and launch, reserve). This figure is not credible with a space-qualified \LaserPavg{} pulsed laser, and it is replaced here by the bottom-up structure below. The laser quotation (\reqid{T-08}) is the first input.
+\end{openpoint}
+
+{\tabfont
+\begin{longtable}{@{}L{2.5cm} c c *{7}{c} r@{}}
+\caption{Human resources by phase (\(N \times\) FTE).}\label{tab:hr}\\
+\toprule
+\hd{Worker type} & \hd{Salary} & \hd{\(k\)} & \hd{0} & \hd{A} & \hd{B} & \hd{C} & \hd{D} & \hd{E} & \hd{F} & \hd{Cost}\\
+\midrule\endfirsthead
+\toprule
+\hd{Worker type} & \hd{Salary} & \hd{\(k\)} & \hd{0} & \hd{A} & \hd{B} & \hd{C} & \hd{D} & \hd{E} & \hd{F} & \hd{Cost}\\
+\midrule\endhead
+Senior scientist & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Junior scientist & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Senior engineer & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Junior engineer & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Technician (AIT) & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Project manager & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Laser safety officer & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+Admin / support & \tbd & 1.2 & .. & .. & .. & .. & .. & .. & .. & \tbd\\
+\midrule
+\textbf{Total HR} & & & & & & & & & & \tbd\\
+\bottomrule
+\end{longtable}}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Bill of materials (BOM) and bill of services (BOS).}\label{tab:bom_bos}
+\begin{tabularx}{\linewidth}{@{}Y c r L{2.6cm}@{\hspace{1.2em}}Y c r L{2.0cm}@{}}
+\toprule
+\hd{BOM item} & \hd{Qty} & \hd{Cost} & \hd{Source} & \hd{BOS item} & \hd{Phase} & \hd{Cost} & \hd{Source}\\
+\midrule
+Ablation laser (EM + FM) & 2 & \tbd & Quote \tbd & Cargo flight + ISS deployment & D & \tbd & Quote\\
+Micro-LiDAR parts & 2 & \tbd & Quote & Vibration, TVAC, EMC tests & D & \tbd & Facility list\\
+\CameraName{} & 1 & \tbd & Quote (Sodern) & Ground station passes & E & \tbd & Quote\\
+Xiphos Q8S + CogniSAT-XE2 & 1+1 & \tbd & Quote & Insurance & D--E & \tbd & Quote\\
+Battery cells (20 + spares) & 30 & \tbd & Quote (Saft) & Frequency filing, licences & A--D & \tbd & List\\
+Solar wings & 1 set & \tbd & List & Laser safety equipment & A--D & \tbd & List\\
+S-band TX, UHF RX, antennas & 1 & \tbd & List & STELA / VTS / IDM-CIC & 0--F & 0 & CNES tools\\
+ADCS, EPS/PCDU & 1 & \tbd & List & & & &\\
+Structure, harness, mechanisms & 1 & \tbd & Quote & & & &\\
+Femtosat parts & 3 & \tbd & List & & & &\\
+Spares, EGSE, flatsat & -- & \tbd & Estimate & & & &\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Cost by phase and comparison with the cap.}\label{tab:cost_phase}
+\begin{tabular}{@{}l *{7}{c} r@{}}
+\toprule
+& \hd{0} & \hd{A} & \hd{B} & \hd{C} & \hd{D} & \hd{E} & \hd{F} & \hd{Total}\\
+\midrule
+HR & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd\\
+BOM & -- & \tbd & \tbd & \tbd & \tbd & -- & -- & \tbd\\
+BOS & -- & \tbd & \tbd & \tbd & \tbd & \tbd & -- & \tbd\\
+Reserve (\Reserve) & & & & & & & & \tbd\\
+\midrule
+\textbf{Total vs.\ cap \CostCap} & & & & & & & & \CostTotal\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\teamnote{Fill the tables from the K6 workbook; one source per figure. Once the totals exist, add a stacked bar chart of cost per phase (figure slot \textsf{figures/cost\_by\_phase}).}
+\argusfig[0.75\linewidth]{cost_by_phase}{Cost by phase: HR, BOM, BOS and reserve.}{fig:cost}

@@ -1,0 +1,24 @@
+% ---------------------------------------------------------------------
+%  1.2  Stakeholders and their expectations
+% ---------------------------------------------------------------------
+\subsection{Stakeholders}\label{sec:stakeholders}
+
+\Cref{tab:stakeholders} lists who needs the answer and what each stakeholder expects from ARGUS. The ISS programme is both a stakeholder and a constraint: its safety requirements shape the concept of operations as much as the technical objectives do.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Stakeholders, expectations and how ARGUS answers them.}\label{tab:stakeholders}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y Y@{}}
+\toprule
+\hd{Stakeholder} & \hd{Expectation} & \hd{ARGUS answer}\\
+\midrule
+Space agencies (CNES, NASA, ESA) & De-risk active debris removal (ADR) building blocks; flight data for close-range GNC. & End-to-end in-orbit demonstration; open dataset (\cref{sec:dmp}).\\
+ISS programme and safety authority & No hazard to crew or station; compliance with deployment and jettison rules. & Laser inhibited until separation; firing only outside the approach ellipsoid; phased safety reviews (\cref{sec:mission_analysis}).\\
+ADR industry & Validated sensors, algorithms and laser--target coupling data. & In-orbit coupling coefficient \(C_m\) measurement; flight-proven vision chain.\\
+Satellite operators & A credible path to clean up the \SIrange{1}{10}{cm} class. & Proof that a small platform can act on a small object.\\
+Scientific community & Laser--matter interaction in true vacuum and microgravity. & Time-tagged images, LiDAR returns and target telemetry around each shot.\\
+Regulators (French Space Operations Act) & Debris-neutral operations; registered objects; compliant end of life. & Target registered as a space object; both objects re-enter naturally (\cref{sec:mission_analysis}).\\
+Students and the M2 NewSpace programme & A complete, traceable Phase~0 study. & This report and its deliverables K1--K10.\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,23 @@
+% ---------------------------------------------------------------------
+%  3.2.4  Target: instrumented femtosat                   Owner: Thomas
+% ---------------------------------------------------------------------
+\subsubsection{Target: instrumented femtosat}\label{sec:payload_target}
+
+\paragraph{Why the spacecraft carries its own target}
+Approaching a real, uncatalogued \SI{1}{cm} debris would need propulsion, rendezvous and orbit determination far beyond a 6U. Carrying the target instead gives a known object, a known release time and velocity, and therefore a repeatable experiment. Instrumenting the target turns it into the independent reference that makes the \(\Delta V\) verifiable (decision \reqid{D-06}).
+
+\paragraph{Design}
+The target is a small object (\TargetSize) with an aluminium surface. It is mounted on two rails at the bottom of the spacecraft and held by an actuated latch (\SI{2}{W} on release, RD2). It is ejected at \EjectSpeed{} and, as a femtosat, sends its relative position and orientation to the onboard computer over the inter-satellite link. These data are time-stamped and stored but \emph{not} fused with the camera and LiDAR measurements, which keeps them independent (\cref{sec:dmp_flow}).
+
+\begin{openpoint}[Target mass]
+The project documents give four different values: less than \SI{1}{kg} (RD1), less than \SI{50}{g} (RD2 \S1.1), \SI{100}{g} (RD2 \S3.4) and \SI{10}{g} (IDM-CIC V2). This report adopts an envelope of \TargetMass{} with a point design at \TargetMassModel{}. The \SI{100}{g} value is superseded. The mass sets the \(\Delta V\) linearly (\cref{tab:laser_dv}), so freezing it is a pre-condition for the Phase~A requirements (decision \reqid{D-06b}).
+\end{openpoint}
+
+\paragraph{Open design questions}
+\begin{itemize}
+  \item \textbf{Sensing principle} for relative position on a \(\le\)\,\SI{50}{g} object: \eg UWB two-way ranging with ARGUS plus an IMU for orientation \tbd.
+  \item \textbf{Link}: physical layer, protocol, rate and range \tbd. The range must cover the post-firing drift (\cref{sec:payload_perf}).
+  \item \textbf{Power}: primary battery sized for the campaign plus a margin; no solar cells at this size \tbc{}.
+  \item \textbf{Shape}: compatible with the 3D model used by SQPnP and with keypoint detection, \ie not fully symmetric (RD1 risk ``symmetric debris'').
+  \item \textbf{Debris compliance}: registered as a space object; orbital lifetime computed with STELA (\cref{sec:mission_analysis}).
+\end{itemize}

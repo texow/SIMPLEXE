@@ -1,0 +1,13 @@
+% ---------------------------------------------------------------------
+%  6.2.4  Command and data handling                        Owner: Thomas
+% ---------------------------------------------------------------------
+\subsubsection{Command and data handling}\label{sec:sub_cdh}
+
+\paragraph{Driving needs}
+Receive \SI{126}{Mbit/s} of camera data; run two neural networks at \SI{2}{Hz}, SQPnP and a \SI{20}{Hz} UKF; command the laser with a safe firing logic; time-tag everything on one reference; store a full campaign.
+
+\paragraph{Design}
+\textbf{Xiphos Q8S}: Zynq UltraScale+ XCZU7EG (4\(\times\) Cortex-A53, 2\(\times\) Cortex-R5, FPGA), \SI{4}{GB} LPDDR4 with EDAC, \(2\times\SI{128}{GB}\) eMMC, watchdog and FPGA/memory error protection; \(80\times80\times11.2\)~mm, \SI{56}{g}. It handles image reception, ROI extraction, SQPnP, the UKF and telemetry. \textbf{Ubotica CogniSAT-XE2}: Myriad~X vision accelerator, PC/104, \(\approx\)\,\SI{80}{g}, running FP16 inference of SSD-MobileNetV2 and HRNet-W32. Software: Linux ARM64 host with the Ubotica/OpenVINO toolchain; \SI{1}{GiB} of RAM initially reserved for vision (RD1).
+
+\paragraph{Open points}
+Simultaneous residency of both networks on the XE2; the bus to the LiDAR and the interface to the laser; the reference time source (\cref{sec:dmp_interfaces}); the firing logic, which must be simple and loop-tested (RD1 risk ``firing software bug'').

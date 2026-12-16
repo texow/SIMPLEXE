@@ -1,0 +1,42 @@
+% ---------------------------------------------------------------------
+%  2.1  Literature review: target technology
+%  Rule: open and read every source you cite. No source, no number.
+% ---------------------------------------------------------------------
+\subsection{Literature review}\label{sec:literature}
+
+\subsubsection{Laser-ablation propulsion}
+Laser-ablation propulsion has a history of more than three decades. The reference review by \citet{phipps2010} covers applications from milliwatt attitude thrusters to kilowatt-class systems for bringing debris down. The figure of merit is the momentum coupling coefficient \(C_m\), the impulse delivered per joule of laser energy. Ablation starts above a threshold fluence and is most efficient near an optimum fluence. For aluminium at \LaserLambda{} with nanosecond pulses, the team uses a threshold of \SIrange{1}{2}{J/cm^2}, an optimum of \SI{5}{J/cm^2} and \(C_m = \) \LaserCm{} (RD1). Ground imaging of the laser--aluminium interaction at \LaserLambda{} and \SI{5}{ns} shows the shock wave and the plasma plume (\cref{fig:ablation}).
+
+\argusfig[0.62\linewidth]{ablation_shockwave}{Laser--aluminium interaction at \LaserLambda{}, \(\tau = \) \LaserTau{}: shock-wave propagation at successive times (from RD1, after the reference cited there).}{fig:ablation}
+
+\teamnote{The value \(C_m = 30\) \si{\micro\newton\second\per\joule} is an assumption carried from RD1. Before the MDR, check it against the measured data for aluminium at 1064~nm, ns pulses in \citet{phipps2010}, and quote the range. Our \(\Delta V\) scales linearly with \(C_m\). Also give figure~\ref{fig:ablation} its original reference [1] of RD1.}
+
+\subsubsection{Space-based laser removal concepts}
+\citet{phipps2014} proposed L'ADROIT, a spaceborne ultraviolet laser system for clearing debris. More recently, SKY Perfect JSAT and RIKEN designed a laser-ablation end-of-life deorbit service. Its service satellite uses a laser of less than \SI{50}{W} output power \citep{jsat_sdc8}, and a spin-off company, Orbital Lasers, aims at commercial operation around 2029 \citep{orbitallasers}. These concepts confirm that the physics is credible. They also show that industry sizes the laser at tens of watts, on spacecraft of the order of \SI{150}{kg} \citep{jsat_jaxa}. ARGUS's \LaserPavg{} on 6U is far outside this envelope (\cref{sec:low_trl,sec:risks}).
+
+\subsubsection{Close-range navigation on a released target}
+RemoveDEBRIS, deployed from the ISS in June 2018, released a 2U CubeSat (DebrisSat~2) in October 2018. It imaged the target with two cameras and a flash imaging LiDAR. The vision-based navigation (VBN) algorithms were validated by processing the flight images on the ground \citep{removedebris_vbn,removedebris_gnc}, and the target carried a GPS receiver to check the VBN results. This is the closest heritage to ARGUS: same deployment route, same released-target concept, same idea of an independent reference. ARGUS goes further in three ways: processing is onboard and in real time, the target is two orders of magnitude smaller, and the spacecraft acts on the target.
+
+\subsubsection{Onboard pose estimation by deep learning}
+The ESA/Stanford Satellite Pose Estimation Challenge established keypoint regression followed by a Perspective-n-Point (PnP) solver as the leading approach for monocular pose estimation of spacecraft \citep{kisantal2020}. Our chain follows this approach: an SSD-MobileNetV2 detector \citep{liu2016ssd,sandler2018mobilenetv2}, HRNet-W32 keypoints \citep{sun2019hrnet}, SQPnP initialisation \citep{terzakis2020sqpnp} and an unscented Kalman filter.
+
+\subsubsection{Gap and numbers reused}
+\begin{openpoint}[Gap]
+No mission has flown the complete loop \emph{detect, track, ablate, verify} on a small target. The step from ground ablation physics to an in-orbit, onboard-guided shot with a measured \(\Delta V\) is the gap ARGUS fills.
+\end{openpoint}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Numbers taken from the literature and reused in the design.}\label{tab:lit_numbers}
+\begin{tabularx}{\linewidth}{@{}L{4.4cm} l Y@{}}
+\toprule
+\hd{Quantity} & \hd{Value} & \hd{Used in / source}\\
+\midrule
+Coupling coefficient \(C_m\), Al, \LaserLambda, ns & \LaserCm{} & \(\Delta V\), thrust (\cref{sec:payload_laser}); RD1 \tbc{}\\
+Ablation threshold fluence & \SIrange{1}{2}{J/cm^2} & Maximum spot size; RD1\\
+Optimum coupling fluence & \SI{5}{J/cm^2} & Spot size \LaserSpot{}; RD1\\
+Laser power, industrial concept & \(<\)\,\SI{50}{W} & Laser power trade \reqid{T-08}; \citep{jsat_sdc8}\\
+Debris population \SIrange{1}{10}{cm} & \(1.2\times10^{6}\) & Need (\cref{sec:context}); \citep{esa_stats}\\
+\bottomrule
+\end{tabularx}
+\end{table}

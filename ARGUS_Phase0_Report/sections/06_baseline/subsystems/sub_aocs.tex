@@ -1,0 +1,15 @@
+% ---------------------------------------------------------------------
+%  6.2.3  Attitude and orbit control                       Owner: Adnane
+% ---------------------------------------------------------------------
+\subsubsection{Attitude and orbit control}\label{sec:sub_aocs}
+
+\paragraph{Driving needs}
+Detumbling after deployment; Sun pointing for power; body pointing of the payload boresight toward the released target; attitude knowledge to express all measurements in a common frame (\reqid{SYS-040}); and the coarse part of the laser pointing budget (\reqid{SYS-080}).
+
+\paragraph{Pointing allocation}
+The \tbc{\SI{0.32}{mrad}} requirement at \SI{10}{m} is split between body pointing (ADCS), the turret and the tracking loop. A typical split is a coarse ADCS stage at the degree level with the turret closing the loop on the LiDAR/UKF estimate at the sub-milliradian level \tbd. Disturbances during firing are small: photon pressure from \LaserPavg{} is \SI{3.3}{\micro\newton}, and the ablation reaction acts on the target, not on ARGUS. Turret slew torques must still be checked.
+
+\paragraph{Baseline}
+An integrated 6U ADCS unit (reaction wheels, magnetorquers, Sun sensors, star tracker) \tbd{}, with power of \SI{1.5}{W} in standby and \SI{5}{W} in fine pointing (estimates, RD2). No orbit control (\cref{sec:sub_propulsion}).
+
+\teamnote{ADCS is missing from the IDM-CIC model V2. Select a unit, add its mass and its power per mode, and produce a pointing budget table (knowledge, accuracy, stability) before the MDR.}

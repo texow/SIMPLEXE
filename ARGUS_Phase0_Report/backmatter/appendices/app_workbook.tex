@@ -1,0 +1,22 @@
+% ---------------------------------------------------------------------
+%  Appendix C -- K6 Budget workbook
+% ---------------------------------------------------------------------
+\section{Budget workbook (K6)}\label{app:workbook}
+
+The budget workbook (\nolinkurl{ARGUS_budgets_K6.xlsx}, \tbd) is the single calculation file of the project (RD1 risk ``unnoticed calculation errors''). It contains one tab per version (V0, V1, V2, baseline) for each budget, and must match the IDM-CIC model exports and \cref{sec:budgets}.
+
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l Y l@{}}
+\toprule
+\hd{Tab} & \hd{Content} & \hd{Body section}\\
+\midrule
+Mass & Equipment, quantity, mass, maturity margin, system margin, limit & \ref{sec:budgets}\\
+Power & Modes, equipment power, bus power, durations, daily energy, solar and battery sizing & \ref{sec:sub_power}\\
+Data & Frames, rates, volumes per campaign, per pass, per day & \ref{sec:dmp_budgets}\\
+Link & S-band and UHF link budgets (\tbd) & \ref{sec:sub_comms}\\
+Pointing & Allocation ADCS / turret / tracking (\tbd) & \ref{sec:sub_aocs}\\
+Laser & \(\Delta V\), displacement, energy, heat vs.\ firing duration and target mass & \ref{sec:payload_laser}\\
+Cost & HR, BOM, BOS, reserve by phase & \ref{sec:cost}\\
+Trend & Totals per version, chart & \ref{sec:budgets}\\
+\bottomrule
+\end{tabularx}}

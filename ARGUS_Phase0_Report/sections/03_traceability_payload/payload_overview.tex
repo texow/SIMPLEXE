@@ -1,0 +1,36 @@
+% ---------------------------------------------------------------------
+%  3.2  Payload: sensing principle and performance chain
+% ---------------------------------------------------------------------
+\subsection{Payload: principle and performance}\label{sec:payload}
+
+\paragraph{Architecture}
+The ARGUS payload has four elements (RD1, RD2) that work as one closed loop:
+\begin{description}[leftmargin=1.2em,style=nextline]
+  \item[Sense] A \CameraName{} camera with an onboard ML chain gives detection, keypoints and pose. A \LidarLambda{} micro-LiDAR gives range and shape.
+  \item[Act] A \LaserLambda{} pulsed ablation laser of \LaserPavg{} optical average power, with a scanning turret.
+  \item[Verify] A femtosat target, released by the spacecraft, reports its own position and orientation over an inter-satellite link (ISL).
+  \item[Decide] The Xiphos Q8S onboard computer and the CogniSAT-XE2 accelerator fuse the measurements and authorise or inhibit firing.
+\end{description}
+All optical apertures face the same side of the spacecraft with parallel boresights, so the camera and the LiDAR measure the target along the laser axis (RD2, \cref{sec:model}).
+
+\paragraph{Performance chain}
+\Cref{fig:perf_chain} shows how the measurement need from the matrix becomes demands on the platform. When the platform cannot deliver, the loop goes back to the measurement need. That is how iteration V2 reduced the target mass and how the next iteration will revisit the firing duration (\cref{sec:iterations}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=#1,fill=#1!10,rounded corners=2pt,align=left,font=\sffamily\scriptsize,
+              text width=3.3cm,minimum height=2.4cm,inner sep=4pt},
+  arr/.style={-{Stealth[length=5pt]},thick,argusblue}]
+\node[box=partwhy] (n) {\textbf{Measurement need}\\[2pt]Detect \TargetSize{} at \OpRange{}\\Pose \NavPos{} / \NavAtt{}\\\(\Delta V\) \DvTarget{}\\Independent check};
+\node[box=argusteal,right=0.35cm of n] (p) {\textbf{Sensing / acting principle}\\[2pt]Passive visible imaging + ML\\Direct ToF LiDAR \LidarLambda{}\\ns ablation \LaserLambda{}\\Target telemetry (ISL)};
+\node[box=parthow,right=0.35cm of p] (k) {\textbf{Performance parameters}\\[2pt]IFOV \CameraIFOV{}, FOV \SI{35}{\degree}\\Range precision \tbc{\SI{3}{cm}}\\Fluence \SI{5}{J/cm^2}, \LaserThrust\\Rate 2~Hz / 20~Hz};
+\node[box=partcan,right=0.35cm of k] (d) {\textbf{Platform demands}\\[2pt]\PowerFire{} for the burst\\Heat \LaserHeat{} during firing\\Pointing \tbc{\SI{0.32}{mrad}}\\Time sync \(\le\)\,\SI{1}{ms}\\\SI{126}{Mbit/s} camera link};
+\draw[arr] (n) -- (p); \draw[arr] (p) -- (k); \draw[arr] (k) -- (d);
+\draw[arr,dashed,partcan] (d.south) -- ++(0,-0.45) -| node[pos=0.25,below,font=\sffamily\scriptsize,text=partcan]{platform cannot deliver \(\Rightarrow\) iterate on the need (\cref{sec:iterations})} (n.south);
+\end{tikzpicture}
+\caption{Payload performance chain, from measurement need to platform demands.}\label{fig:perf_chain}
+\end{figure}
+
+\argusfig[0.8\linewidth]{payload_cad_v1}{Payload CAD views and internal layout, V1 (CAD about \SI{50}{\percent} complete, RD2).}{fig:payload_cad}
+\teamnote{Drop the payload CAD views into \textsf{figures/payload\_cad\_v1.png} (the slot ``Graphe~3'' of RD2).}

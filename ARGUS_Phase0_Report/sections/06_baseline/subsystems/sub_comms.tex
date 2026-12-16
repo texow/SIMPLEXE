@@ -1,0 +1,16 @@
+% ---------------------------------------------------------------------
+%  6.2.5  Communications (TT&C and inter-satellite link)     Owner: Brian
+% ---------------------------------------------------------------------
+\subsubsection{Communications}\label{sec:sub_comms}
+
+\paragraph{Downlink}
+ISISPACE TXS2 S-band transmitter, up to \DownlinkRate{} useful rate at CCSDS TM transfer-frame level, with channel coding performed by the transmitter. It receives payload data over LVDS and housekeeping over I2C \citep{isis_txs2}. It draws \SI{13}{W} in transmission (RD2). One zenith pass carries at most \DownlinkPass{}, and \SI{0.5}{h} of transmission per day carries \DownlinkDay{} (\cref{sec:dmp_budgets}).
+
+\paragraph{Uplink}
+The energy study assumes a \SI{0.4}{W} receiver, and the IDM-CIC model carries a crossed-dipole UHF antenna. The receiver equipment and band are \tbd.
+
+\paragraph{Inter-satellite link}
+The link to the femtosat (physical layer, protocol, range, rate) is \tbd{} (\cref{sec:payload_target}).
+
+\paragraph{Open points}
+The S-band patch antenna is not in the model; a link budget with the selected ground station is needed; frequency filing and coordination for S-band, UHF and the ISL must start in Phase~A, as they are on the critical path of the launch campaign.

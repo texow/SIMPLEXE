@@ -1,0 +1,61 @@
+% ---------------------------------------------------------------------
+%  2.2  Low-TRL equipment review (TRL < 6 and critical items)
+%  Each TRL must rest on a source you verified (ISO 16290).
+% ---------------------------------------------------------------------
+\subsection{Technology readiness review}\label{sec:low_trl}
+
+\Cref{tab:trl} reviews every critical equipment item on the ISO~16290 scale \citep{iso16290}. Items below TRL~6 each have a raising plan and a higher-TRL fallback. The assessment is deliberately conservative: the TRL is the one that applies \emph{to our use}, in our environment and at our performance level, not the TRL of the product family.
+
+{\tabfont
+\begin{longtable}{@{}L{2.5cm} L{3.4cm} C{1.1cm} L{3.7cm} L{3.6cm}@{}}
+\caption{Technology readiness of the critical equipment.}\label{tab:trl}\\
+\toprule
+\hd{Equipment} & \hd{Status and evidence} & \hd{TRL} & \hd{Raising plan (Phase A--C)} & \hd{Fallback and its cost}\\
+\midrule\endfirsthead
+\toprule
+\hd{Equipment} & \hd{Status and evidence} & \hd{TRL} & \hd{Raising plan (Phase A--C)} & \hd{Fallback and its cost}\\
+\midrule\endhead
+\bottomrule\endfoot
+Ablation laser, \LaserPavg{}, \LaserEp{}, \LaserTau{}, \LaserRep{} &
+Laboratory Nd:YAG sources reach these parameters on the ground. No space-compatible source of this average power fits in a 6U volume. &
+\textbf{2--3} &
+Supplier survey and quotation; vacuum ablation tests on Al coupons (measure \(C_m\)); thermal breadboard at reduced duty cycle. &
+\SI{100}{W}-class ns source (DS-3): \(\Delta V\) per second of firing divided by 10; electrical power, heat and battery current divided by 10.\\
+Micro-LiDAR \LidarLambda, InGaAs SPAD, MEMS scanner &
+Components exist (InGaAs SPAD, resonant MEMS mirrors); no integrated space micro-LiDAR of this type identified. &
+3--4 &
+Link budget on a \SI{1}{cm} Al target; breadboard ranging test at \OpRange{}; vibration test of the MEMS with launch lock. &
+COTS laser rangefinder (range only) or flash LiDAR (RemoveDEBRIS heritage); loses the shape descriptor.\\
+Vision chain (SSD-MobileNetV2, HRNet-W32, SQPnP, UKF) &
+Algorithms are mature on the ground; the onboard chain on Q8S + XE2 has not been integrated yet. &
+3 &
+Compile both networks on the XE2 early; hardware-in-the-loop test on a synthetic and a real target; FP16 vs.\ FP32 check. &
+Classical model-based edge tracking (RemoveDEBRIS heritage); lower robustness to tumbling.\\
+Femtosat target with ISL and release mechanism &
+Femtosats have flown (chip-scale satellites); the relative position and attitude sensing on board a \TargetMass{} object is undefined. &
+2--3 &
+Choose the sensing principle (\eg UWB ranging + IMU); breadboard ISL; clean-room release test (planned, RD2). &
+Passive target with retro-reflectors; verification by LiDAR only, which removes the independent reference (O4 at threshold only).\\
+Battery \BatteryConf{} at \BatteryCurrent{} &
+Cell family used in space; high-rate discharge in vacuum at this current not demonstrated by us. &
+5 &
+Pulse-discharge test of a 4S1P string; request LEO cycling data from the supplier. &
+8S3P pack (\SI{111}{A}) at \SI{3.2}{kg}, see trade \reqid{T-02}.\\
+\CameraName{} &
+Off-the-shelf product derived from the Auriga star tracker; qualification announced for end 2023 \citep{auricam}. &
+\tbc{7--8} &
+Confirm flight heritage with the supplier; focus validation over \OpRange{}. &
+Not needed.\\
+Xiphos Q8S + CogniSAT-XE2 &
+Commercial CubeSat avionics with flight heritage in their product families. &
+\tbc{7--8} &
+Confirm heritage of the exact models; check the residency of both networks at once. &
+Q8S only (CPU inference, slower update).\\
+Deployable solar wings, S-band transmitter &
+COTS products with flight heritage (EnduroSat or GomSpace; ISISPACE TXS2). &
+\tbc{9} &
+Datasheet review. &
+Not needed.\\
+\end{longtable}}
+
+\teamnote{Every TRL marked TBC needs a cited source (datasheet, flight record). Add the reference next to the value.}

@@ -1,0 +1,51 @@
+% ---------------------------------------------------------------------
+%  2.3  Innovation and risk retirement
+%  Innovation must be demonstrated by the design and the trades, not only claimed.
+% ---------------------------------------------------------------------
+\subsection{Innovation and risk retirement}\label{sec:innovation}
+
+\paragraph{What is new}
+ARGUS innovates on five axes at once (\cref{tab:innovation_canvas}). It is compared with the missions and concepts closest to it in \cref{tab:innovation_compare}.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Innovation canvas: state of the art vs.\ ARGUS.}\label{tab:innovation_canvas}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm} Y Y@{}}
+\toprule
+\hd{Axis} & \hd{State of the art} & \hd{ARGUS proposal}\\
+\midrule
+Technology & Ablation lasers on the ground; tens-of-watts class concepts for \(\sim\)\SI{150}{kg} servicers. & Pulsed ablation laser on a 6U platform, co-aligned with a \LidarLambda{} LiDAR and a camera.\\
+Science & \(C_m\) measured in vacuum chambers. & \(C_m\) measured in orbit, on a free-flying target, in microgravity (S1).\\
+Mission design & Released targets used for observation only (RemoveDEBRIS). & Self-supplied target that is acted on and that reports its own motion: a closed, verifiable experiment.\\
+Data & VBN validated by ground processing of flight images. & Onboard real-time fusion; open dataset of close-range imagery with ground truth.\\
+Organisation / finance & Agency or industrial missions. & Student-led NewSpace project using mostly European COTS suppliers.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Comparison with existing and planned missions (values to be checked in primary sources).}\label{tab:innovation_compare}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm} Y Y Y Y@{}}
+\toprule
+& \hd{RemoveDEBRIS (2018)} & \hd{ADRAS-J (2024)} & \hd{JSAT / RIKEN concept} & \hd{ARGUS}\\
+\midrule
+Platform & \(\sim\)\SI{100}{kg} \tbc{}, ISS-deployed & \(\sim\)\SI{150}{kg} \tbc{} & \(\sim\)\SI{150}{kg} & \Platform{}, ISS-deployed\\
+Target & 2U CubeSat it released & H-IIA upper stage & Defunct satellites & \TargetMass{} femtosat it releases\\
+Sensing & 2 cameras + flash LiDAR & Cameras, LiDAR \tbc{} & \tbd & Camera + ML, micro-LiDAR\\
+Processing & On the ground & Onboard \tbc{} & \tbd & Onboard, real time\\
+Action on target & Net, harpoon (separate experiments) & None (inspection) & Laser ablation, \(<\)\,\SI{50}{W} & Laser ablation, \LaserPavg{}\\
+Independent check & GPS on target & -- & -- & Femtosat telemetry (ISL)\\
+\bottomrule
+\end{tabularx}
+\source{\citep{removedebris_vbn,jsat_sdc8,orbitallasers}; ADRAS-J values to be sourced.}
+\end{table}
+
+\paragraph{How we retire the risk it brings}
+Novelty shows up as low TRL, which in turn shows up as risk, schedule and cost. We retire it in four ways:
+\begin{enumerate}
+  \item \textbf{Heritage wherever the innovation is not}: camera, onboard computer, radio, solar wings and battery cells are COTS (\cref{sec:low_trl}).
+  \item \textbf{Early tests on the critical item}: vacuum ablation tests on aluminium coupons in Phase~A give \(C_m\) and the fluence window before any flight design.
+  \item \textbf{A fallback that keeps the threshold}: a \SI{100}{W}-class laser still produces a measurable \(\Delta V\) (\cref{sec:payload_perf,sec:descopes}).
+  \item \textbf{A verifiable experiment}: the instrumented target makes the result measurable even if the onboard estimate is degraded.
+\end{enumerate}

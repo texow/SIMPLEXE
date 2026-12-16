@@ -1,0 +1,13 @@
+% ---------------------------------------------------------------------
+%  6.2.6  Thermal control                                   Owner: Adnane
+% ---------------------------------------------------------------------
+\subsubsection{Thermal control}\label{sec:sub_thermal}
+
+\paragraph{Driving needs}
+(1) Absorb the laser waste heat: \LaserHeat{} while firing, i.e.\ \SI{1.9}{kJ} per second of firing (\SI{22}{kJ} for the RD2 \SI{12}{s} shot); (2) keep the battery above \SI{0}{\celsius} for charging; (3) keep the camera mounting base within \SIrange{-35}{55}{\celsius} \citep{auricam}; (4) cool the SPAD detector to hold the dark count near \SI{10}{kHz}.
+
+\paragraph{Sizing}
+A \SI{12}{s} shot raises \SI{1}{kg} of aluminium by \(\approx\)\,\SI{25}{K}, which conduction can handle for a single shot. With bursts of \SIrange{0.1}{1}{s} (\reqid{D-15}), the rise falls to \SIrange{0.2}{2}{K} per burst. The heat is then rejected by radiation during the six recharge orbits.
+
+\paragraph{Open points}
+Thermal model of the laser head and of its interface with the chassis; SPAD cooler power (TEC) \tbd; heater power for the battery in eclipse \tbd. All are absent from the IDM-CIC model V2.

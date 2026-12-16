@@ -1,0 +1,35 @@
+% ---------------------------------------------------------------------
+%  5.4  System model per version (IDM-CIC)
+%  One model file per version: ARGUS_IDMCIC_V1, _V2, _V3 ...
+% ---------------------------------------------------------------------
+\subsection{System model per version (IDM-CIC)}\label{sec:model}
+
+The mission is modelled in IDM-CIC (CNES), and the model is saved at each global version. The files are listed in \cref{app:model}.
+
+\subsubsection{Model V1 (PS/OR)}
+The two main payloads sit at the front of the structure: the target (purple) at the bottom of the payload stack and the Class~4 laser (blue) directly above it, aperture towards the target. The LiDAR (blue) and the camera (green) are stacked above them, side by side, with lines of sight aligned with the laser axis. A stack of thin boards at the back hosts the onboard computer and the other subsystems. The battery (red) sits at the bottom, close to the most power-demanding payloads, and the antenna (grey) is on top (RD1, \cref{fig:model_v1}).
+
+\argusfig[0.5\linewidth]{idmcic_model_v1}{IDM-CIC system model V1 (PS/OR).}{fig:model_v1}
+
+\subsubsection{Model V2 (PDR)}
+The chassis is modelled on an envelope of about \(200\times100\times300\)~mm: an open front face, two side panels, four corner rods, top, bottom and rear plates, and two intermediate plates that define three levels (RD2, \cref{fig:model_v2}).
+\begin{itemize}
+  \item \textbf{Upper level}: \CameraName{} (green), lens and baffle protruding, and the two battery modules (magenta, \(70\times70\times20\)~mm each).
+  \item \textbf{Middle level}: the ablation laser (dark blue, output tube and housing, \(140\times50\times46\)~mm), next to the Xiphos Q8 and the CogniSAT-XE2 (\(85\times85\times11\)~mm boards).
+  \item \textbf{Lower level}: the micro-LiDAR (light blue, \(100\times100\times50\)~mm) and its circular aperture.
+  \item \textbf{Outside}: two deployable solar wings (\(101\times318\)~mm each, shown stowed) on the sides; a crossed-dipole UHF antenna on top (\(98\times98\)~mm stowed, \(\approx\)\,\SI{324}{mm} span); the femtosat (\SI{10}{g}) on two rails at the bottom, held by an actuated latch.
+\end{itemize}
+
+\argusfig[0.55\linewidth]{idmcic_model_v2}{IDM-CIC system model V2 (PDR).}{fig:model_v2}
+
+\subsubsection{What changed between V1 and V2, and what V3 must fix}
+V2 reorganised the payload into three levels with all apertures on one face and added the solar wings, the UHF antenna and the release mechanism. Five system modes were defined (\cref{tab:modes}). The V2 model is incomplete, and V3 must correct it before its budgets can be quoted:
+\begin{enumerate}
+  \item \textbf{Masses}: the battery is modelled at \(2\times\SI{0.3}{kg}\) against \SI{2.6}{kg} for the selected pack; the LiDAR mass is missing; the structure and wings are first estimates.
+  \item \textbf{Powers}: the laser (\LaserPel{} when firing) and the LiDAR (\LidarPower) are at \SI{0}{W}.
+  \item \textbf{Missing subsystems}: ADCS, EPS (power conditioning), S-band transmitter, thermal control.
+  \item \textbf{Geometry}: the positions of the laser sub-assemblies are needed for the centre of mass and the inertia; the chassis must move to the CDS 6U envelope \EnvelopeCDS.
+  \item \textbf{Modes}: implement the twelve consolidated modes of \cref{tab:modes}.
+\end{enumerate}
+
+\teamnote{When V3 exists, add its figure and a short ``what changed'' paragraph here. Export its budgets to the K6 workbook and check that they match \cref{sec:budgets}.}

@@ -1,0 +1,81 @@
+% ---------------------------------------------------------------------
+%  3.1  Technology Traceability Matrix (tech-demo twin of the STM)
+%  Full matrix also delivered as foldout K5 (appendix).
+% ---------------------------------------------------------------------
+\subsection{Technology traceability matrix}\label{sec:stm}
+
+ARGUS is a technology demonstration, so its spine is a \emph{technology} traceability matrix (TTM). It follows the same chain as a science matrix: from demonstration objective, to the performance to prove, to its measurement, to the instrument and finally to the mission requirements (\cref{fig:ttm_chain}). Each cell answers the question ``why?'' asked by the cell to its right. The full matrix is given in \cref{tab:ttm} and delivered as foldout K5 (\cref{app:stm}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=argusblue,fill=argussky,rounded corners=2pt,align=center,
+              font=\sffamily\scriptsize,text width=2.15cm,minimum height=1.25cm,inner sep=3pt},
+  hd/.style={font=\sffamily\scriptsize\bfseries,text=argusblue},
+  arr/.style={-{Stealth[length=5pt]},argusblue,thick}]
+\node[box] (a) {Detect, track and deflect a small debris};
+\node[box,right=0.25cm of a] (b) {Impart \(\Delta V\) \DvTarget{} to a \TargetSize{} target};
+\node[box,right=0.25cm of b] (c) {\(\Delta V\) from pre- and post-firing states, checked by femtosat};
+\node[box,right=0.25cm of c] (d) {Ablation laser + camera/ML + LiDAR + femtosat};
+\node[box,right=0.25cm of d] (e) {Fluence \(\ge\)\,\SI{5}{J/cm^2}, pointing \(\le\)\,\tbc{\SI{0.32}{mrad}}};
+\node[box,right=0.25cm of e] (f) {Release at \EjectSpeed, fire within \OpRange, power \PowerFire};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+\node[hd,above=1pt of a] {Goal / objective};
+\node[hd,above=1pt of b] {Performance};
+\node[hd,above=1pt of c] {Measurement};
+\node[hd,above=1pt of d] {Instruments};
+\node[hd,above=1pt of e] {Instrument req.};
+\node[hd,above=1pt of f] {Mission req.};
+\end{tikzpicture}
+\caption{Traceability chain for objective O3 (one row of \cref{tab:ttm}).}\label{fig:ttm_chain}
+\end{figure}
+
+\begin{landscape}
+{\tabfont
+\begin{longtable}{@{}L{3.2cm} L{3.4cm} L{3.4cm} L{3.4cm} L{4.1cm} L{4.4cm}@{}}
+\caption{ARGUS technology traceability matrix (TTM). Baseline values; threshold values in \cref{tab:success}.}\label{tab:ttm}\\
+\toprule
+\hd{Demonstration objective} & \hd{Performance to prove} & \hd{Success measurement} & \hd{Instrument / test set-up} & \hd{Instrument requirement (projected performance)} & \hd{Mission requirement (top level)}\\
+\midrule\endfirsthead
+\toprule
+\hd{Demonstration objective} & \hd{Performance to prove} & \hd{Success measurement} & \hd{Instrument / test set-up} & \hd{Instrument requirement (projected performance)} & \hd{Mission requirement (top level)}\\
+\midrule\endhead
+\bottomrule\endfoot
+\textbf{O1} Detect and acquire the target &
+Detection of a \TargetSize{} Al object at \OpRange{} &
+Detection score and bounding box in successive frames; first LiDAR return; time to lock &
+\CameraName{} + SSD-MobileNetV2 on CogniSAT-XE2; micro-LiDAR &
+IFOV \CameraIFOV{}: \(\ge\)\,4.5~px on \SI{1}{cm} at \SI{10}{m} (\cref{sec:payload_camera}); 2~Hz; LiDAR field \LidarFOV{} &
+Release at \EjectSpeed{} along the boresight (window \Window); target lit for the camera (\reqid{T-05}); release outside the ISS approach ellipsoid\\
+\textbf{O2} Track and estimate the relative state &
+Relative position, velocity, attitude and angular rate in real time &
+UKF state and covariance vs.\ femtosat telemetry &
+HRNet-W32 + SQPnP + adaptive UKF on Q8S; LiDAR ranges &
+Position \(\le\) \NavPos{}, attitude \(\le\) \NavAtt{} (95th pct.); age \(<\) \NavAge; LiDAR \tbc{\SI{3}{cm}} per return &
+Common time reference, resolution \(\le\) \SI{1}{ms} over the mission; spacecraft attitude knowledge \tbd\\
+\textbf{O3} Deflect the target by laser ablation &
+\(\Delta V = C_m E_{\text{opt}} / m\) \DvTarget{} &
+Velocity difference between pre- and post-firing states, same time base &
+Ablation laser \LaserLambda, \LaserEp, \LaserTau, \LaserRep{} &
+Fluence \(\ge\)\,\SI{5}{J/cm^2} (spot \(\le\) \LaserSpot); pointing \(\le\) \tbc{\SI{0.32}{mrad}} at \SI{10}{m}; thrust \LaserThrust{} &
+\PowerFire{} on battery for a burst of \tbc{\(\le\)\,\SI{1}{s}}; firing outside the ISS ellipsoid and after a delay \tbd; illumination strategy \reqid{T-05}\\
+\textbf{O4} Verify independently &
+Target position and attitude measured by the target itself &
+Femtosat data vs.\ onboard estimate and \(\Delta V\) &
+Femtosat sensors \tbd{} + inter-satellite link &
+Rate \tbd{} Hz; accuracy \tbd; link range \(\ge\) \tbd{} m &
+Femtosat autonomy \(\ge\) campaign duration; data stored with a common time stamp\\
+\textbf{O5} Return and share the data &
+Complete campaign dataset on the ground &
+Volume received and archived &
+S-band ISISPACE TXS2; ground station \tbd &
+\DownlinkRate{} useful rate &
+\(\ge\) \DownlinkDay{} per day; \(\ge\) \tbd{} passes per day\\
+\textbf{S1} Measure \(C_m\) in orbit &
+\(C_m = m\,\Delta V / E_{\text{opt}}\) to \tbc{\SI{20}{\percent}} &
+\(\Delta V\) (O3), number of pulses and energy per pulse &
+Laser energy monitor + O2/O4 chain &
+Pulse energy measured to \tbd{}\,\% &
+Target mass measured before flight to \tbd{}\,\%\\
+\end{longtable}}
+\end{landscape}

@@ -1,0 +1,36 @@
+% =====================================================================
+%  frontmatter/executive_summary.tex -- K2 Executive summary (1-2 pages)
+%  Written LAST. Describe the MISSION, not the report.
+% =====================================================================
+\clearpage
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary (K2)}
+
+\paragraph{The need}
+Low Earth orbit now holds an estimated 1.2 million debris objects between \SI{1}{cm} and \SI{10}{cm} \citep{esa_stats}. They are too small to be tracked routinely and large enough to destroy a spacecraft. Every active removal concept, whether it uses a net, a harpoon, a robotic arm or a laser, depends on the same capability that has never been closed end to end in orbit: find a small object at close range, know where it is to a few centimetres, act on it, and prove the effect. ARGUS is a technology demonstration mission built to close that loop at the smallest possible scale.
+
+\paragraph{The mission}
+ARGUS (\MissionLongName) is a \Platform{} deployed from the International Space Station at \OrbitAlt{} and \OrbitInc. It carries its own target: a femtosatellite of \TargetMass{} with an aluminium surface, released at \EjectSpeed. Within the \OpRange{} window that follows the release, the spacecraft detects the target with a \CameraName{} camera and an onboard neural-network chain, measures its range with a \LidarLambda{} micro-LiDAR, fuses both into a relative state at \SI{20}{Hz}, and fires a \LaserLambda{} pulsed laser (\LaserEp, \LaserTau, \LaserRep). Each pulse vaporises a thin layer of aluminium; the plasma recoil pushes the target. The camera and LiDAR then measure the new trajectory, while the femtosat reports its own position and attitude over an inter-satellite link, giving an independent check of the deflection. All data are downlinked in S-band and released as an open dataset.
+
+\paragraph{What is new}
+Laser-ablation propulsion is well established on the ground \citep{phipps2010}, and close-range vision-based navigation on a released target was flown by RemoveDEBRIS in 2018 with ground processing \citep{removedebris_vbn}. A commercial laser-ablation removal service is under development at a much larger spacecraft scale \citep{orbitallasers}. ARGUS combines the three pieces on a 6U platform for the first time to our knowledge \tbc{}: onboard ML pose estimation, a co-aligned LiDAR, and an ablation laser acting on a target that measures the result itself. This instrumented target is the key design choice. It turns a hard measurement problem into a verifiable experiment.
+
+\paragraph{Why we believe it can be done}
+The physics closes on three numbers. With a momentum coupling coefficient of \LaserCm{} and \LaserPavg{} of optical power, the laser exerts \LaserThrust{}: a \SI{50}{g} target gains \SI{0.6}{m/s} per second of firing, so a sub-second burst produces a \(\Delta V\) several times larger than our first-order velocity measurement uncertainty of about \SI{0.01}{m/s}. At \SI{10}{m}, one camera pixel covers \SI{2.2}{mm}, enough to see a centimetre object. A complete firing campaign discharges the \BatteryCap{} battery by \DoDFire{} at most.
+
+\paragraph{Where we are tight}
+We state our weak points plainly. First, \textbf{mass}: once the battery pack is set to its real \BatteryMass{} and all margins are applied, the recorded equipment reaches \MassSystem{}, leaving only \MassLeft{} under the \MassLimit{} 6U limit for items not yet in the model (LiDAR, attitude control, power conditioning, radio, thermal hardware, harness). Second, \textbf{the laser}: \LaserPavg{} optical means \LaserPel{} electrical, \BatteryCurrent{} on the battery bus and \LaserHeat{} of heat for the duration of the shot. This is roughly twenty times the laser power envisaged by the industrial concept cited above \citep{orbitallasers}. Our own analysis shows that the threshold mission survives a tenfold reduction of laser power (descope \reqid{DS-3}). The first Phase~A trade (\reqid{T-08}) is therefore the laser power class, and we expect it to move the baseline.
+
+\paragraph{Safety, operations and end of life}
+ARGUS will not fire near the station. The laser is electrically inhibited until separation, and firing is authorised only outside the ISS approach ellipsoid, after a delay to be agreed with the ISS safety authority, and only with the target locked by the tracking chain. Both ARGUS and the femtosat have no propulsion and re-enter naturally, ARGUS after \Lifetime{} and the much lighter target sooner \tbc{}.
+
+\paragraph{Programme}
+Phase~0 closes with this report. The launch campaign spans \LaunchCampaign{} from slot request to launch. The cost estimate is built bottom-up (human resources, bill of materials, bill of services, reserve \Reserve); the space-qualified laser source is the dominant unknown and the first quotation to obtain. The top risks, which are laser power and heat, mass closure, ISS safety acceptance, the post-firing measurement window and pointing, all have named owners and mitigations.
+
+\begin{panelask}
+\begin{enumerate}[leftmargin=1.2em]
+\item Concurrence that the ARGUS concept (6U, ISS deployment, self-supplied instrumented target) is mature enough to enter Phase~A, \textbf{conditional on} closing trade \reqid{T-08} (laser power class) and the mass budget at the Phase~A kick-off.
+\item Guidance on the ISS payload safety pathway for a Class~4 laser and a \BatteryCap{} lithium-ion battery on a deployed CubeSat.
+\item Acknowledgement of the descope ladder (\cref{sec:descopes}), which protects the threshold mission.
+\end{enumerate}
+\end{panelask}

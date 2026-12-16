@@ -1,0 +1,43 @@
+% =====================================================================
+%  frontmatter/titlepage.tex
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[argusblue] (current page.north west) rectangle ([yshift=-5.2cm]current page.north east);
+  \fill[argusteal] ([yshift=-5.2cm]current page.north west) rectangle ([yshift=-5.45cm]current page.north east);
+  \node[anchor=north west,text=white,font=\sffamily\small\bfseries,align=left]
+    at ([xshift=2.2cm,yshift=-1.3cm]current page.north west)
+    {\ReviewName\\[2pt]\mdseries Presented to the \Audience};
+  \node[anchor=north east,text=white,font=\sffamily\small,align=right]
+    at ([xshift=-2.2cm,yshift=-1.3cm]current page.north east)
+    {\DocRef\\\DocIssue\\\DocDate};
+  \node[anchor=south west,text=white,font=\sffamily\fontsize{46}{46}\selectfont\bfseries]
+    at ([xshift=2.1cm,yshift=-4.6cm]current page.north west) {\MissionName};
+  \fill[partcan] (current page.south west) rectangle ([yshift=0.5cm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{4.6cm}
+{\sffamily\Large\color{argusteal}\MissionLongName\par}
+\vspace{0.5cm}
+{\sffamily\huge\bfseries\color{argusblue} Phase~0 Mission Report\par}
+\vspace{0.3cm}
+{\sffamily\large\color{argusblue}\MissionTagline\par}
+\vspace{0.8cm}
+
+\begin{center}
+  \argusimg[0.62\linewidth]{idmcic_model_v2}\\[2pt]
+  {\sffamily\scriptsize\color{gray}ARGUS spacecraft, system model V2 (IDM-CIC)}
+\end{center}
+\vfill
+
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{argusblue}}l X@{}}
+Prepared by   & The \MissionName{} project team -- \TeamOrg \\
+Project manager & \ProjectManager \\
+Principal investigator & \PrincipalInvestigator \\
+Review        & \ReviewName \\
+Status        & Phase~0 baseline proposed for MDR closure -- values marked \tbd{} or \tbc{} are open \\
+AI use        & Declared in \cref{app:ai} (K10)\\
+\end{tabularx}}
+\end{titlepage}

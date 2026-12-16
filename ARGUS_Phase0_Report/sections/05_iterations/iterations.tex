@@ -1,0 +1,44 @@
+% =====================================================================
+%  5  ITERATIONS, TRADES AND DECISIONS -- THE HEART OF THE REPORT
+%  Owner: systems engineer + whole team -- from the first week
+% =====================================================================
+\section{Design iterations, trade-offs and decisions}\label{sec:iterations}
+
+\begin{keymessage}
+The design has changed three times, and each change was forced by a number. V0 aimed at \SI{73}{m/s} on a \SI{1}{kg} object, which would have needed 40 minutes of continuous firing. V1 fixed the payload and the vision chain. V2 moved the mission to the ISS orbit, shrank the target to a self-supplied femtosat and resized the battery for current, not energy. The baseline we propose adds two changes driven by this report's own analysis: short firing bursts and an explicit illumination strategy.
+\end{keymessage}
+
+\subsection*{Version comparison}
+\addcontentsline{toc}{subsection}{Version comparison}
+\Cref{tab:versions} is updated at every iteration and feeds the budgets (\cref{sec:budgets}) and the oral defence. Rejected options stay in the report because they show what was explored.
+
+{\tabfont
+\begin{longtable}{@{}L{2.2cm} L{3.0cm} L{3.2cm} L{3.2cm} L{3.2cm}@{}}
+\caption{Version comparison V0 \(\to\) V1 \(\to\) V2 \(\to\) baseline.}\label{tab:versions}\\
+\toprule
+& \hd{V0 -- initial concept \tbc{Oct.~2026}} & \hd{V1 -- PS/OR (Nov.~2026, RD1)} & \hd{V2 -- PDR deliverables (Dec.~2026, RD2)} & \hd{Baseline proposed for MDR}\\
+\midrule\endfirsthead
+\toprule
+& \hd{V0} & \hd{V1} & \hd{V2} & \hd{Baseline}\\
+\midrule\endhead
+\bottomrule\endfoot
+Configuration & 6U; laser + LiDAR (VCSEL source) + camera & 6U; payload stack at the front, boards at the back, battery at the bottom, antenna on top (IDM-CIC V1) & 6U, three levels; co-aligned boresights; 2 solar wings; UHF crossed dipoles (IDM-CIC V2) & V2 + ADCS, EPS, radio and thermal in the model; chassis at CDS 6U dimensions\\
+Target & Debris \(<\)\,\SI{1}{kg}, shape open & Debris \(<\)\,\SI{1}{kg}, Al surface & Self-ejected femtosat \(<\)\,\SI{50}{g} (\SI{10}{g} in model), ISL & Femtosat \TargetMass, point design \TargetMassModel\\
+\(\Delta V\) objective & \SI{73}{m/s} & ``Small \(\Delta V\)'' & \SI{73}{m/s} on a \SI{5}{g} coupon (energy sizing) & \DvTarget{} measured\\
+Firing profile & Continuous & -- & \SI{12}{s} shot, once a week & Bursts of \tbc{\SIrange{0.1}{1}{s}}\\
+Orbit & Open & Open (TO DO in RD1) & ISS, \OrbitAlt, \OrbitInc & Same\\
+Mass incl.\ margins & -- & -- & \SI{3.24}{kg} recorded (incomplete) & \MassCorrected{} recorded + \MassLeft{} available\\
+Power (avg / peak) & -- & Vision \SI{22}{W} bus & \PowerAvg{} / \PowerFire & Same; energy per burst \(\div\)12 to \(\div\)120\\
+Data per day & -- & DMP V1 (3 phases) & DMP V2 (4 phases), \DownlinkDay & Same + ROI-first downlink\\
+Cost & -- & -- & Top-down example (150~kEUR) & Bottom-up \tbd\\
+Driver of the change & Idea & 73~m/s on 1~kg infeasible (\SI{2433}{s} of firing) & Launch cost; independent verification; \SI{220}{A} battery current & Post-firing window; eclipse vs.\ camera\\
+Feedback received & -- & PS/OR review \tbd & PDR review \tbd & MDR \tbd\\
+\end{longtable}}
+
+\teamnote{Log the real feedback of the PS/OR and PDR reviews in the last row, with the date. The panel checks that the feedback drove the next version.}
+
+\input{sections/05_iterations/concept_iterations}   % 5.1
+\input{sections/05_iterations/tradeoffs}            % 5.2
+\input{sections/05_iterations/decision_log}         % 5.3
+\input{sections/05_iterations/system_model}         % 5.4
+\input{sections/05_iterations/ai_tools}             % 5.5

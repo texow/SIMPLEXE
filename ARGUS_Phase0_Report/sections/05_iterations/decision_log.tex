@@ -1,0 +1,36 @@
+% ---------------------------------------------------------------------
+%  5.3  Design decision log (updated after each team meeting)
+% ---------------------------------------------------------------------
+\subsection{Design decision log}\label{sec:decision_log}
+
+Every main design choice is logged in \cref{tab:decision_log} with its justification and evidence. Open decisions carry the milestone at which they will close.
+
+{\tabfont
+\begin{longtable}{@{}l L{2.5cm} L{2.4cm} L{2.4cm} L{4.0cm} C{0.8cm} C{1.3cm}@{}}
+\caption{Design decision log.}\label{tab:decision_log}\\
+\toprule
+\hd{ID} & \hd{Decision} & \hd{Options} & \hd{Choice} & \hd{Why (evidence)} & \hd{Ver.} & \hd{Status}\\
+\midrule\endfirsthead
+\toprule
+\hd{ID} & \hd{Decision} & \hd{Options} & \hd{Choice} & \hd{Why (evidence)} & \hd{Ver.} & \hd{Status}\\
+\midrule\endhead
+\bottomrule\endfoot
+\reqid{D-01} & Platform & 6U, 12U & 6U & Cost, deployer availability; reopened by \reqid{T-07} & V0 & Watch\\
+\reqid{D-02} & Laser regime & CW, pulsed & Pulsed ns & Ablation thrust vs.\ melting (\reqid{T-01}) & V1 & Closed\\
+\reqid{D-03} & Laser wavelength & 1064, other & \LaserLambda & Absorption by aluminium (\cref{sec:payload_laser}) & V1 & Closed\\
+\reqid{D-04} & LiDAR wavelength & Near-IR below \SI{1.1}{\micro\metre}, 1550~nm & \LidarLambda & No dazzle by the \LaserLambda{} laser (\cref{sec:payload_lidar}) & V1 & Closed\\
+\reqid{D-05} & LiDAR source & VCSEL, InGaAs diode & InGaAs pulsed diode & \SI{3}{ns}, \SI{10}{\micro J} pulses; compactness (RD1) & V1 & Closed\\
+\reqid{D-06} & Target & Real debris, own target & Own instrumented femtosat & No rendezvous needed; independent reference (\cref{sec:payload_target}) & V2 & Closed\\
+\reqid{D-06b} & Target mass & \SI{10}{g}--\SI{1}{kg} & \TargetMass{} envelope & \(\Delta V\) per second vs.\ measurability (\cref{tab:laser_dv}) & Base & Open, Phase~A KO\\
+\reqid{D-07} & Orbit / launch & ISS, SSO rideshare & ISS deployment & Launch cost, natural decay (\reqid{T-04}) & V2 & Closed\\
+\reqid{D-08} & Battery & xtd, HD 4S5P, HD 8S3P & HD 4S5P & \SI{222}{A} firing current (\reqid{T-02}) & V2 & Watch\\
+\reqid{D-09} & Solar generation & Body-mounted, deployable & Deployable wings, triple-junction & 6U faces too small and occupied by optics (\cref{sec:sub_power}) & V2 & Closed\\
+\reqid{D-10} & Downlink & S-band, X-band & S-band ISISPACE TXS2 & \DownlinkRate{} enough for \DownlinkDay{}/day (\cref{sec:dmp_budgets}) & V2 & Closed\\
+\reqid{D-11} & Onboard processing & OBC only, OBC + accelerator & Xiphos Q8S + CogniSAT-XE2 & Two networks at 2~Hz (RD1) & V1 & Closed\\
+\reqid{D-12} & Propulsion & None, cold gas & None & Natural decay in \Lifetime{}; mass & V2 & Closed\\
+\reqid{D-13} & Camera & Auricam D35, D80, other & \CameraName & \SI{35}{\degree} FOV for \OpRange{}; heritage (\cref{sec:payload_camera}) & V1 & Closed\\
+\reqid{D-14} & Camera pixel format & 16-bit, 12-bit packed & 12-bit packed & \SI{168}{Mbit/s} exceeds the \SI{160}{Mbit/s} SpaceWire link & V2 & Closed\\
+\reqid{D-15} & Firing profile & \SI{12}{s} shot, short bursts & Bursts \tbc{\SIrange{0.1}{1}{s}} & Stays in the measurement window (\cref{sec:payload_perf}) & Base & Proposed\\
+\reqid{D-16} & Campaign illumination & Eclipse, sunlit, mixed & \tbd & Camera vs.\ LiDAR (\reqid{T-05}) & -- & Open, Phase~A\\
+\reqid{D-17} & Timestamp format & 32-bit ms, CCSDS CUC & CCSDS CUC \tbc{} & 32-bit ms wraps after 49.7~days (\cref{sec:dmp_products}) & Base & Proposed\\
+\end{longtable}}

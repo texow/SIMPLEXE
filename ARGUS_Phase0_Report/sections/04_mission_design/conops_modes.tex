@@ -1,0 +1,66 @@
+% ---------------------------------------------------------------------
+%  4.3  Concept of operations and mission modes
+%  Modes must match the IDM-CIC model (5.4) and the power budget (6.3).
+% ---------------------------------------------------------------------
+\subsection{Concept of operations and mission modes}\label{sec:conops}
+
+\subsubsection{Mission storyboard}
+\Cref{fig:conops} tells the life of the mission. The nominal campaign follows four meta-phases (RD2): (1) release of the target, then detection and acquisition; (2) fusion and tracking; (3) laser ablation and measurement of the deviation; (4) transmission to the ground and scientific analysis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  ph/.style={draw=#1,fill=#1!12,rounded corners=2pt,font=\sffamily\scriptsize,align=center,
+             minimum height=1.1cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=4pt]},argusblue}]
+\node[ph=argusline,text width=1.95cm] (l) {\textbf{Launch}\\Dragon to ISS};
+\node[ph=argusline,text width=1.95cm,right=0.18cm of l] (s) {\textbf{ISS stay}\\\IssStay};
+\node[ph=partwhy,text width=1.95cm,right=0.18cm of s] (d) {\textbf{Deploy \& LEOP}\\hours--days};
+\node[ph=partwhy,text width=1.95cm,right=0.18cm of d] (c) {\textbf{Commissioning}\\weeks \tbd};
+\node[ph=partcan,text width=3.3cm,right=0.18cm of c] (n) {\textbf{Campaign(s)}\\release \(\to\) acquire \(\to\) track\\\(\to\) fire \(\to\) measure \(\to\) downlink};
+\node[ph=argusline,text width=1.95cm,right=0.18cm of n] (e) {\textbf{End of life}\\decay \Lifetime};
+\foreach \a/\b in {l/s,s/d,d/c,c/n,n/e} \draw[arr] (\a) -- (\b);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},argusblue] ([yshift=-3pt]n.south west) -- ([yshift=-3pt]n.south east)
+  node[midway,below=5pt,font=\sffamily\scriptsize,text width=4.2cm,align=center]{window \Window{} after release;\\then \(\approx\)\,6 orbits of recharge};
+\end{tikzpicture}
+\caption{ARGUS mission storyboard.}\label{fig:conops}
+\end{figure}
+
+\subsubsection{Mission modes}
+The IDM-CIC model V2 defines five system modes (OFF, DEPLOYMENT, RELEASE, LOOK, ABLATION). The energy study defines four (standby, mission, downlink, firing). \Cref{tab:modes} merges them into one consolidated list of twelve modes that the next model version must implement. Power values are bus powers (equipment power divided by 0.90); the source of each value is given.
+
+{\tabfont
+\begin{longtable}{@{}L{2.3cm} L{3.0cm} L{3.6cm} C{1.3cm} L{2.0cm} L{2.6cm}@{}}
+\caption{Consolidated mission modes (proposal for IDM-CIC model V3).}\label{tab:modes}\\
+\toprule
+\hd{Mode} & \hd{Function} & \hd{Equipment ON} & \hd{Power (W)} & \hd{Duration / frequency} & \hd{Entry \(\to\) exit}\\
+\midrule\endfirsthead
+\toprule
+\hd{Mode} & \hd{Function} & \hd{Equipment ON} & \hd{Power (W)} & \hd{Duration / frequency} & \hd{Entry \(\to\) exit}\\
+\midrule\endhead
+\bottomrule\endfoot
+M0 OFF / launch & Survive launch and ISS stay; all inhibits closed & None (battery maintenance \tbd) & 0 & Until deployment & Deployer switches \(\to\) M1\\
+M1 LEOP & Boot, detumble, beacon after delay & OBC, ADCS, RX & \tbd & Hours & Deployment \(\to\) M2\\
+M2 DEPLOYMENT & Deploy antenna and solar wings & OBC 5, antenna 2.3, wings \(2\times13\) & 33.3\textsuperscript{a} & Minutes, once & Timer \(\to\) M4\\
+M3 SAFE & Survive; power-positive; Sun pointing & OBC (survival), RX, ADCS coarse & 5.1\textsuperscript{a} & Until cleared & Any fault \(\to\) ground TC\\
+M4 STANDBY & Recharge, housekeeping & OBC 1.0, RX 0.4, ADCS 1.5, ML idle 0.5, thermal 1.0 & 4.9\textsuperscript{b} & \SI{21.1}{h/day} & Default\\
+M5 COMMISSIONING & Check platform then payload step by step & Per step & \tbd & Weeks & Ground TC\\
+M6 RELEASE & Eject the target, start imaging & OBC, XE2, camera, latch, antenna & 14.0\textsuperscript{a} & Seconds & Campaign start \(\to\) M7\\
+M7 ACQUIRE / TRACK (LOOK) & Detect, fuse, track; compute aiming & OBC, XE2 5, camera 2, LiDAR 12, ADCS fine 5, RX, thermal 2 & 30.4\textsuperscript{b} & \(\le\)\,1 orbit per campaign & M6 \(\to\) M8 on lock\\
+M8 FIRE (ABLATION) & Laser bursts on locked target & M7 + laser \LaserPel & 3205\textsuperscript{b} & \tbc{\SIrange{0.1}{1}{s}} bursts & Lock + authorisation \(\to\) M9\\
+M9 POST-FIRE MEASURE & Measure new trajectory, compute \(\Delta V\) & As M7 & 30.4\textsuperscript{b} & \(\ge\)\,\SI{5}{s} per burst & After burst \(\to\) M8 or M4\\
+M10 DOWNLINK & Transmit buffer to ground & S-band TX 13, OBC 1, ADCS 3, ML 0.5, RX 0.4, thermal 1 & 21.0\textsuperscript{b} & \SI{0.5}{h/day} & Station in view\\
+M11 END OF LIFE & Passivate: battery disconnect, RF off & -- & 0 & Final & Ground TC\\
+\end{longtable}}
+{\sffamily\scriptsize \textsuperscript{a}\,IDM-CIC model V2 (RD2, table~2), equipment power without margin. \textsuperscript{b}\,Energy study (RD2, table~4), bus power. The IDM-CIC values of LOOK (\SI{12}{W}) and ABLATION (\SI{10}{W}) omit the LiDAR, the ADCS and the laser and are superseded.}
+
+\subsubsection{A campaign day}
+\begin{enumerate}
+  \item \textbf{Before}: STANDBY until the battery is full; ground uplinks the campaign plan and checks that ARGUS is outside the ISS ellipsoid.
+  \item \textbf{Campaign} (one orbit at most): RELEASE \(\to\) ACQUIRE/TRACK \(\to\) FIRE bursts \(\leftrightarrow\) POST-FIRE MEASURE, inside the \Window{} window. A mission-mode orbit consumes \SI{47}{Wh} for \SI{12.7}{Wh} produced (RD2).
+  \item \textbf{After}: about 6 orbits (\SI{9}{h}) of STANDBY to recharge; DOWNLINK on each pass.
+\end{enumerate}
+
+\begin{openpoint}[Number of campaigns]
+The energy study assumes one firing per week over two years. With a single target and no propulsion, there is only \emph{one} close-range campaign: the target leaves the window within \Window. Either ARGUS carries several targets (trade \reqid{T-06}), or the weekly-firing assumption is simply conservative for the power sizing. This must be decided before the mode list and the battery cycling analysis are frozen.
+\end{openpoint}

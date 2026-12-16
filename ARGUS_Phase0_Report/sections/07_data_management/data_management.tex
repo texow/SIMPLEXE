@@ -1,0 +1,16 @@
+% =====================================================================
+%  7  DATA MANAGEMENT PLAN               Owner: data / ground lead -- after ConOps
+%  Links: <- 3.1 products, 3.2 data rate, 4.2 contacts, 4.3 ConOps | -> 8.3 cost
+% =====================================================================
+\section{Data management plan}\label{sec:dmp}
+
+\begin{keymessage}
+ARGUS separates two data chains: a \emph{measurement} chain (camera, LiDAR, fusion, firing) and a \emph{reference} chain (femtosat telemetry) that is never fused, so the result can be checked against an independent source. A full campaign produces at most \SI{960}{MiB} of raw images, one day of S-band contacts. Downlinking regions of interest first reduces the imagery volume by a factor of 64. The data will be opened to the community with their ground truth.
+\end{keymessage}
+
+\input{sections/07_data_management/data_flow}        % 7.1 architecture of the flows
+\input{sections/07_data_management/data_products}    % 7.2 frames, formats, processing levels
+\input{sections/07_data_management/data_budgets}     % 7.3 memory, storage, downlink
+\input{sections/07_data_management/interfaces_time}  % 7.4 interfaces, protocols, time
+\input{sections/07_data_management/reliability}      % 7.5 integrity, degraded modes
+\input{sections/07_data_management/archive}          % 7.6 ground processing, archive, access

@@ -1,0 +1,59 @@
+% ---------------------------------------------------------------------
+%  8.1  Organisation and roles
+% ---------------------------------------------------------------------
+\subsection{Organisation and roles}\label{sec:organisation}
+
+\paragraph{Project organisation}
+\Cref{fig:orgchart} shows the organisation. The project manager owns cost, schedule and risk. The PI owns the objectives and success criteria. The systems engineer owns the requirements, budgets and the IDM-CIC model and coordinates the subsystem leads. Ownership follows the WBS established for the PS/OR (\cref{fig:wbs}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  r/.style={draw=#1,fill=#1!10,rounded corners=2pt,font=\sffamily\scriptsize,align=center,text width=2.4cm,minimum height=1.0cm,inner sep=2pt},
+  e/.style={-,argusline,thick}]
+\node[r=argusblue] (pm) at (0,0) {\textbf{Project manager}\\\ProjectManager};
+\node[r=argusblue] (pi) at (-4.2,0) {\textbf{PI -- science lead}\\\PrincipalInvestigator};
+\node[r=argusline] (ext) at (4.2,0) {\textbf{Partners \& suppliers}\\launch, ISS, COTS};
+\node[r=parthow] (se) at (0,-1.6) {\textbf{Systems engineer}\\budgets, IDM-CIC model};
+\node[r=partwhy] (pl) at (-5.8,-3.3) {\textbf{Laser \& LiDAR}\\\MemberA};
+\node[r=partwhy] (ml) at (-2.9,-3.3) {\textbf{Camera \& ML}\\\MemberT};
+\node[r=partwhy] (tg) at (0,-3.3) {\textbf{Target, OBC, data}\\\MemberTh};
+\node[r=parthow] (tt) at (2.9,-3.3) {\textbf{TT\&C}\\\MemberB};
+\node[r=parthow] (pf) at (5.8,-3.3) {\textbf{Platform, host, safety}\\\MemberAd};
+\draw[e] (pi) -- (pm); \draw[e] (pm) -- (ext); \draw[e] (pm) -- (se);
+\draw[e] (se.south) -- ++(0,-0.35) coordinate (b);
+\foreach \n in {pl,ml,tg,tt,pf} \draw[e] (b -| \n.north) -- (\n.north);
+\draw[e] (b -| pl.north) -- (b -| pf.north);
+\draw[e,dashed] (pi.south) |- node[pos=0.25,left,font=\sffamily\tiny]{science req.} ([yshift=3pt]se.west);
+\end{tikzpicture}
+\caption{ARGUS project organisation. Names from the WBS (RD1); PM, PI and systems engineer \tbd.}\label{fig:orgchart}
+\end{figure}
+
+\argusfig[\linewidth]{wbs}{Work breakdown structure (PS/OR, RD1).}{fig:wbs}
+
+\paragraph{Decision process}
+Changes are proposed at the weekly team meeting, assessed by the systems engineer for their impact on requirements and budgets, approved by the project manager (or by the PI for objectives and success criteria), and logged in the decision log (\cref{sec:decision_log}). Tools: JIRA (tasks), Miro (diagrams), a shared drive (documents and the single calculation file) and an instant-messaging group (RD1).
+
+\paragraph{Critical partners and suppliers} The partners below are on the critical path of the project.
+
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{3.4cm}@{}}
+\toprule
+\hd{Partner / supplier} & \hd{Role} & \hd{Why critical}\\
+\midrule
+Laser supplier \tbd & Space-compatible pulsed ns source & TRL 2--3, long lead, cost driver\\
+Sodern & \CameraName{} & Payload sensor\\
+Xiphos, Ubotica & Q8S onboard computer, CogniSAT-XE2 & Vision chain hardware\\
+Saft & MP\,176065\,HD cells & \BatteryCurrent{} capability\\
+EnduroSat or GomSpace; Azur Space & Solar wings, cells & Power generation\\
+ISISPACE & TXS2 S-band transmitter & Downlink\\
+Launch provider (SpaceX) and ISS deployer operator \tbd & Cargo flight and deployment & Schedule, safety approval\\
+NASA / ESA ISS safety & Phased safety reviews & Class~4 laser, Li-ion battery\\
+CNES & STELA, VTS, IDM-CIC; French Space Operations Act authorisation & End-of-life compliance\\
+\bottomrule
+\end{tabularx}}
+
+\paragraph{Experts}
+Vincent Robert (IPSA, space mechanics) was contacted for a feasibility opinion; his availability is limited (RD1). Further expert support is sought for laser safety and laser--matter interaction \tbd.
+
+\teamnote{Who wrote and who checked each section goes in the roles annex (\cref{app:roles}), not here.}

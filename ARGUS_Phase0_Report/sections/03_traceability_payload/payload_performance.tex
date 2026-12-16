@@ -1,0 +1,45 @@
+% ---------------------------------------------------------------------
+%  3.2.5  Performance closure: does the payload budget close?
+% ---------------------------------------------------------------------
+\subsubsection{Performance closure}\label{sec:payload_perf}
+
+\paragraph{Measurement window}
+ARGUS has no propulsion. After release, the target drifts away freely. In first approximation (rectilinear relative motion over a few tens of seconds), at \EjectSpeed{} it stays inside the \OpRange{} camera domain for \Window, \ie 32 to 160 images at \SI{2}{Hz}. Detection, tracking, firing \emph{and} post-firing measurement must all fit inside this window unless the LiDAR range extends it.
+
+\paragraph{\texorpdfstring{\(\Delta V\)}{Delta V} measurability}
+For a target tracked with a position error \(\sigma_x\) at frequency \(f\) over a time \(T\) (\(N = fT\) points), a straight-line fit gives a velocity uncertainty
+\begin{equation}
+  \sigma_v = \frac{\sigma_x}{\Delta t\,\sqrt{N(N^2-1)/12}}, \qquad \Delta t = 1/f .
+  \label{eq:sigmav}
+\end{equation}
+With \(\sigma_x = \SI{5}{cm}\) (1\(\sigma\), from the \NavPos{} 95th-percentile target) and \(f = \SI{2}{Hz}\), we get \(\sigma_v \approx \SI{0.045}{m/s}\) over \SI{2}{s}, \SI{0.011}{m/s} over \SI{5}{s} and \SI{0.004}{m/s} over \SI{10}{s}. A \SI{0.1}{s} burst on a \SI{50}{g} target (\SI{0.06}{m/s}) is therefore detectable at more than \(5\sigma\) after \SI{5}{s} of post-firing tracking. A \SI{1}{s} burst (\SI{0.6}{m/s}) is detectable at more than \(50\sigma\). The UKF and the LiDAR ranges, at \SI{20}{kHz}, will do better than this fit, so the estimate is conservative.
+
+\paragraph{Firing profile}
+These two results point to a firing profile different from RD2: \textbf{short bursts of \SIrange{0.1}{1}{s}} instead of a \SI{12}{s} shot. Short bursts keep the target inside the window (displacement \(\le\) \SI{0.3}{m} on \SI{50}{g}), divide the battery energy per shot by 12 to 120, divide the heat load by the same factor, and allow several bursts per campaign. We propose this profile for the baseline \tbc{} (decision \reqid{D-15}). It does not change the peak power demand of \PowerFire{}, which still sizes the battery current.
+
+\paragraph{Summary}
+\Cref{tab:payload_closure} lists the parameters the panel will check.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Payload performance closure.}\label{tab:payload_closure}
+\begin{tabularx}{\linewidth}{@{}L{3.1cm} L{3.1cm} Y C{1.4cm}@{}}
+\toprule
+\hd{Parameter} & \hd{Value} & \hd{Driven by / check} & \hd{Closes?}\\
+\midrule
+Spatial sampling & \SI{2.2}{mm}/px at \SI{10}{m} & IFOV \(\times\) range; \SI{1}{cm} \(\to\) 4.5 px & \cmark\\
+Field of view & \SI{4.5}{m} at \SI{10}{m} & Covers release dispersion \tbc{} & \cmark\\
+Pose accuracy & \NavPos{} / \NavAtt{} (95th) & ML + UKF; to verify on hardware & \tbc{}\\
+Range precision & \SI{3}{cm} single return & SPAD jitter \SI{200}{ps} & \cmark\\
+LiDAR maximum range & \tbd & Link budget on a \SI{1}{cm} Al target & \tbd\\
+Fluence on target & \SI{5}{J/cm^2} & Spot \LaserSpot{} with \LaserEp{} & \cmark\\
+Pointing & \tbc{\SI{0.32}{mrad}} at \SI{10}{m} & Target size \(-\) spot size & \tbd\\
+\(\Delta V\) per second & \SI{0.6}{m/s} (\SI{50}{g}) & \(C_m P/m\) & \cmark\\
+\(\Delta V\) measurability & \(\sigma_v \approx\) \SI{0.011}{m/s} in \SI{5}{s} & \cref{eq:sigmav} & \cmark\\
+Measurement window & \Window & Release velocity; no propulsion & \cmark{} for bursts \(\le\)\,\SI{1}{s}\\
+Illumination & Eclipse vs.\ sunlit & Camera passive; LiDAR solar dazzle & \xmark{} \reqid{T-05}\\
+Camera data rate & \SI{126}{Mbit/s} & 12-bit packed, 2~Hz, SpaceWire \SI{160}{Mbit/s} & \cmark\\
+Peak electrical power & \PowerFire{}, \BatteryCurrent{} & Laser \LaserPel{} + mission mode & \cmark{} (\cref{sec:sub_power})\\
+\bottomrule
+\end{tabularx}
+\end{table}

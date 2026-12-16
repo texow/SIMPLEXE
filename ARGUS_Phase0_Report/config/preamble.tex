@@ -1,0 +1,60 @@
+% =====================================================================
+%  config/preamble.tex -- packages only (no project content here)
+%  Compiles with pdfLaTeX + BibTeX (Overleaf default, TeX Live 2023+)
+% =====================================================================
+
+% ---- Encoding, language, fonts --------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{mathptmx}                 % Times-like body (NASA proposal practice)
+\usepackage[scaled=0.90]{helvet}      % Helvetica-like for headings, tables, boxes
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{textcomp}
+
+% ---- Page layout -----------------------------------------------------
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.2cm,
+            headheight=15pt,headsep=0.6cm,footskip=1.1cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[titles]{tocloft}
+\usepackage{enumitem}
+\usepackage{pdflscape}                % landscape pages (STM)
+\usepackage{afterpage}
+\usepackage{setspace}
+
+% ---- Colours, graphics, diagrams ------------------------------------
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc,
+                fit,calc,backgrounds,decorations.pathreplacing,matrix}
+\usepackage{pgfgantt}
+\usepackage[most]{tcolorbox}
+
+% ---- Tables ----------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+
+% ---- Units, symbols, captions ---------------------------------------
+\usepackage{siunitx}
+\sisetup{range-phrase = {--}, range-units = single, per-mode = symbol,
+         group-minimum-digits = 4}
+\usepackage{pifont}                   % check marks
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,sf},textfont=sf,skip=6pt}
+\usepackage{etoolbox}
+\usepackage{xspace}
+
+% ---- References & links (keep in this order) ------------------------
+\usepackage{xurl}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks,bookmarksnumbered,pdfusetitle]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\crefname{appendix}{Appendix}{Appendices}

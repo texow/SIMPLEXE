@@ -1,0 +1,32 @@
+% ---------------------------------------------------------------------
+%  9.1  Top risk register (full register from RD1 in appendix)
+%  Likelihood L and consequence C on 1-5; before -> after mitigation.
+% ---------------------------------------------------------------------
+\subsection{Top risks}\label{sec:risk_register}
+
+The register below consolidates the risk analysis carried out by subsystem for the PS/OR (laser, LiDAR, camera and ML, complete payload, human factors; full register in \cref{app:risks}) and adds the risks identified in this report. Ratings are on a \(5\times5\) scale \citep{ecss_m_80}; they are the project manager's initial proposal, to be confirmed by each owner.
+
+{\tabfont
+\begin{longtable}{@{}l L{2.4cm} L{3.1cm} C{0.95cm} L{4.0cm} C{0.95cm} L{1.5cm}@{}}
+\caption{Top risk register (L\(\times\)C before \(\to\) after mitigation).}\label{tab:risks}\\
+\toprule
+\hd{ID} & \hd{Risk} & \hd{Cause \(\to\) effect} & \hd{Before} & \hd{Mitigation} & \hd{After} & \hd{Owner}\\
+\midrule\endfirsthead
+\toprule
+\hd{ID} & \hd{Risk} & \hd{Cause \(\to\) effect} & \hd{Before} & \hd{Mitigation} & \hd{After} & \hd{Owner}\\
+\midrule\endhead
+\bottomrule\endfoot
+\reqid{R-01} & Laser power and heat too high for a 6U & \LaserPavg{} at \LaserEff{} \(\to\) \LaserPel{} el., \LaserHeat{} heat \(\to\) cannot power or cool & 4\(\times\)5 & Bursts of \SIrange{0.1}{1}{s}; power class trade \reqid{T-08}; thermal model & 2\(\times\)4 & \MemberA, \MemberAd\\
+\reqid{R-02} & Mass budget does not close & \MassSystem{} recorded with margins \(\to\) \MassLeft{} for unmodelled items & 4\(\times\)4 & Model V3; \reqid{T-08} (lighter battery); \reqid{T-07} (12U) & 2\(\times\)3 & Syst.\ eng.\\
+\reqid{R-03} & ISS safety acceptance refused or late & Class~4 laser, \BatteryCap{} Li-ion, \BatteryCurrent{} \(\to\) no slot & 3\(\times\)5 & Laser inhibited until separation; firing outside ellipsoid; phased safety reviews from Phase~A; battery safety tests & 2\(\times\)5 & \MemberAd\\
+\reqid{R-04} & Target leaves the measurement window & \SI{12}{s} shot \(\to\) \SI{43}{m} drift \(\to\) no post-firing measurement & 4\(\times\)4 & Bursts \(\le\)\,\SI{1}{s} (\reqid{D-15}); LiDAR range; femtosat data & 1\(\times\)3 & \MemberTh\\
+\reqid{R-05} & Pointing insufficient & \tbc{\SI{0.32}{mrad}} at \SI{10}{m} \(\to\) spot misses the target & 3\(\times\)4 & Turret fine pointing on LiDAR/UKF; fire at \(\le\)\,\SI{10}{m} & 2\(\times\)3 & \MemberA\\
+\reqid{R-06} & Target fragmentation & Fluence too high, tumbling target \(\to\) new debris & 2\(\times\)5 & Fluence control; monolithic Al target; stop on anomaly; low altitude, fast decay & 1\(\times\)4 & \MemberA\\
+\reqid{R-07} & Missed detection or loss of track & Small tumbling target; stars, reflections; LiDAR field \LidarFOV{} & 3\(\times\)4 & Reacquisition on full frame; firing inhibited until lock; multi-frame confirmation & 2\(\times\)3 & \MemberT\\
+\reqid{R-08} & Target unlit for the camera & Firing in eclipse (RD2) with a passive camera & 4\(\times\)4 & Trade \reqid{T-05}: illuminator, sunlit firing or mixed & 2\(\times\)3 & \MemberT\\
+\reqid{R-09} & Camera/LiDAR desynchronisation & Different time stamps, delays, frames \(\to\) inconsistent states & 3\(\times\)4 & Common clock, CUC time stamps, frame definition, end-to-end interface test & 1\(\times\)3 & \MemberTh\\
+\reqid{R-10} & Laser cost and procurement & Space-compatible \LaserPavg{} source beyond budget \(\to\) project blocked & 4\(\times\)5 & Quotations in Phase~A; lower-power demonstrator (\reqid{DS-3}) & 3\(\times\)3 & PM\\
+\reqid{R-11} & Training images not representative & Mostly simulated images \(\to\) poor flight performance & 3\(\times\)4 & Real images of the flight target, varied lighting and rotation, held-out test set & 2\(\times\)3 & \MemberT\\
+\reqid{R-12} & Injury during laser tests & Class~4 at \LaserLambda, high voltage & 2\(\times\)5 & Goggles, closed room, laser safety officer, written protocol, work in pairs, emergency stop & 1\(\times\)5 & \MemberTh\\
+\reqid{R-13} & Team overload, duplicated work & Other courses, exams, internships; overlapping tasks & 4\(\times\)3 & Tasks assigned through the WBS; fixed milestones; early planning & 2\(\times\)2 & PM\\
+\end{longtable}}

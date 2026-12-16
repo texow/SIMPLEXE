@@ -1,0 +1,28 @@
+% ---------------------------------------------------------------------
+%  3.2.2  Micro-LiDAR for detection and guidance       Owner: Ahmadou
+% ---------------------------------------------------------------------
+\subsubsection{Micro-LiDAR}\label{sec:payload_lidar}
+
+\paragraph{Principle and choice}
+A micro-LiDAR was preferred to a conventional LiDAR, which would be too heavy and power-hungry for a 6U. It measures the time of flight of short pulses to give range, relative position and velocity, and a contour of the target. It also guides the fine pointing of the laser. The \LidarLambda{} wavelength keeps it spectrally separated from the \LaserLambda{} ablation laser, so the ablation pulse does not blind it (RD1). \Cref{tab:lidar} lists the parameters.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Micro-LiDAR parameters (RD1, RD2).}\label{tab:lidar}
+\begin{tabularx}{\linewidth}{@{}L{2.3cm} Y Y@{}}
+\toprule
+\hd{Element} & \hd{Parameters} & \hd{Purpose}\\
+\midrule
+Source & Pulsed InGaAs laser diode, \LidarLambda, \SI{3}{ns}, \SI{20}{kHz}, \SI{10}{\micro J}; \(\approx\) \LidarPower{} & Compact, robust, harmless to the target\\
+Detector & InGaAs/InP SPAD, efficiency \(\approx\)\,\SI{20}{\percent}, jitter \(\approx\)\,\SI{200}{ps}, dark count \(\approx\)\,\SI{10}{kHz} (cooled), gated & Single-photon detection; centimetre resolution\\
+Scanner & Resonant MEMS micro-mirror, diameter \SI{1}{mm}, \LidarFOV{} optical, \(\approx\)\,\SI{1}{kHz}, \(<\)\,\SI{1}{W} & Scanning with no heavy mechanism; real-time tracking\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Performance}
+The range resolution of a single return is set by the timing jitter: \(\delta r = c\,\sigma_t/2 = \SI{3}{cm}\) for \SI{200}{ps}. Averaging \(N\) returns improves it by \(\sqrt{N}\). Millimetre-level claims (RD1) must therefore be stated as \emph{averaged} performance. At \SI{10}{m}, the \LidarFOV{} scan covers \(\pm\)\SI{1.76}{m}; at \SI{2}{m}, \(\pm\)\SI{0.35}{m}. The contour of the target is described by a 31-coefficient Fourier series of the distance to its centroid (\cref{sec:dmp_products}).
+
+\begin{openpoint}[Link budget]
+The return signal from a \SI{1}{cm} specular aluminium target, with a \SI{20}{\percent} efficient SPAD, has not yet been computed. This is the first LiDAR action of Phase~A. It sets the maximum range, and therefore whether the post-firing measurement can extend beyond \SI{10}{m} (\cref{sec:payload_perf}).
+\end{openpoint}

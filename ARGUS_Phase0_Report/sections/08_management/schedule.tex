@@ -1,0 +1,74 @@
+% ---------------------------------------------------------------------
+%  8.2  Mission schedule, Phase 0 to end of life (macro view)
+%  Durations are illustrative (TBC); each phase after Phase 0 gets its own task plan.
+% ---------------------------------------------------------------------
+\subsection{Mission schedule from Phase~0 to end of life}\label{sec:schedule}
+
+\Cref{fig:gantt} gives the macro schedule. The \LaunchCampaign{} launch campaign of \cref{sec:mission_analysis} sets the downstream milestones. Durations after Phase~0 are \tbc{}: they will be consolidated in Phase~A with supplier lead times, in particular for the laser.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{ganttchart}[
+  hgrid={*1{draw=argusline!40,dotted}}, vgrid={*1{draw=argusline!40,dotted}},
+  x unit=0.52cm, y unit chart=0.46cm, y unit title=0.5cm,
+  title/.style={fill=argusblue,draw=white},
+  title label font=\sffamily\scriptsize\color{white}\bfseries,
+  bar/.style={fill=partwhy,draw=none}, bar height=0.6,
+  bar label font=\sffamily\scriptsize, group label font=\sffamily\scriptsize\bfseries,
+  group/.style={fill=argusblue,draw=none}, group height=0.25, group peaks height=0.15,
+  milestone/.style={fill=partcan,draw=none}, milestone label font=\sffamily\scriptsize\color{partcan},
+  inline=false, time slot format=simple]{1}{24}
+\gantttitle{2026}{2}\gantttitle{2027}{4}\gantttitle{2028}{4}\gantttitle{2029}{4}\gantttitle{2030}{4}\gantttitle{2031}{4}\gantttitle{2032}{2}\\
+\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\gantttitle{Q3}{1}\gantttitle{Q4}{1}%
+\gantttitle{Q1}{1}\gantttitle{Q2}{1}\\
+\ganttgroup{Phases}{1}{23}\\
+\ganttbar{0 -- Mission analysis}{1}{2}\\
+\ganttbar{A -- Feasibility}{3}{4}\\
+\ganttbar{B -- Preliminary definition}{5}{7}\\
+\ganttbar{C -- Detailed definition}{8}{10}\\
+\ganttbar{D -- Production, AIT, launch}{11}{16}\\
+\ganttbar{E -- Operations}{17}{22}\\
+\ganttbar{F -- Disposal (decay, re-entry)}{22}{23}\\
+\ganttgroup{Work streams}{3}{23}\\
+\ganttbar[bar/.append style={fill=partcan}]{Laser (long lead): BB, EM, FM}{3}{13}\\
+\ganttbar[bar/.append style={fill=parthow}]{LiDAR development}{3}{11}\\
+\ganttbar[bar/.append style={fill=parthow}]{Vision chain: training, HIL tests}{4}{12}\\
+\ganttbar[bar/.append style={fill=parthow}]{Femtosat and release mechanism}{5}{12}\\
+\ganttbar[bar/.append style={fill=parthow}]{Platform procurement (COTS)}{8}{12}\\
+\ganttbar[bar/.append style={fill=parthow}]{Frequency filing and coordination}{3}{10}\\
+\ganttbar[bar/.append style={fill=partcan}]{Launch campaign (\LaunchCampaign)}{11}{16}\\
+\ganttbar[bar/.append style={fill=parthow}]{AIT and environmental tests}{12}{15}\\
+\ganttbar[bar/.append style={fill=argusline}]{Schedule margin}{15}{15}\\
+\ganttbar[bar/.append style={fill=parthow}]{ISS stay, deployment, commissioning}{16}{17}\\
+\ganttbar[bar/.append style={fill=parthow}]{Data processing and archive}{17}{23}\\
+\ganttnewline
+\ganttbar[bar/.style={draw=none,fill=none},bar label font=\sffamily\scriptsize\bfseries]{Reviews}{1}{1}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{MDR}{2}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{SRR}{4}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{PDR}{7}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{CDR}{10}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{QR}{14}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{FRR, launch}{16}
+\ganttmilestone[inline,milestone inline label node/.append style={above=1pt,anchor=south,font=\sffamily\tiny\color{partcan}}]{EOL}{23}\\
+\ganttmilestone[milestone/.append style={fill=partwhy}]{ISS safety reviews 0 / I / II / III}{4}
+\ganttmilestone[milestone/.append style={fill=partwhy}]{}{8}
+\ganttmilestone[milestone/.append style={fill=partwhy}]{}{11}
+\ganttmilestone[milestone/.append style={fill=partwhy}]{}{14}
+\end{ganttchart}}
+\caption{Macro schedule, Phase~0 to end of life (durations after Phase~0 \tbc{}). Orange: critical path.}\label{fig:gantt}
+\end{figure}
+
+\paragraph{Critical path}
+Laser development (breadboard, engineering model, flight model) \(\to\) payload integration \(\to\) AIT \(\to\) launch campaign. The ISS phased safety reviews and the frequency coordination run in parallel and can stop the campaign. They start in Phase~A.
+
+\paragraph{Schedule margin}
+One quarter before the flight readiness review \tbc{}. It must be sized against the laser lead time once quotations are received.
+
+\paragraph{Detailed plans}
+Each phase after Phase~0 will have its own task-level plan (owners, dependencies, milestones) in JIRA. The Phase~A plan is the first deliverable of the Phase~A kick-off.

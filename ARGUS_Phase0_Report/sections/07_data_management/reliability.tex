@@ -1,0 +1,12 @@
+% ---------------------------------------------------------------------
+%  7.5  Reliability, data integrity and degraded modes
+% ---------------------------------------------------------------------
+\subsection{Reliability, integrity and degraded modes}\label{sec:dmp_reliability}
+
+\begin{itemize}
+  \item \textbf{Hardware protection}: LPDDR4 with EDAC, FPGA and memory error protection, watchdog on the Q8S.
+  \item \textbf{Navigation quality}: every output carries a time stamp, the estimated state, its covariance and quality flags; unreliable keypoints are rejected or down-weighted. On loss of track, detection restarts on the full image (reacquisition \(<\) \Reacq), and firing stays inhibited until lock is confirmed.
+  \item \textbf{Firing safety}: firing is inhibited by default and authorised only on a locked target; a safe autonomous sequence applies outside contact windows; firing stops immediately on any anomaly (fragmentation risk).
+  \item \textbf{Downlink}: forward error correction is performed by the S-band transmitter.
+  \item \textbf{To be defined}: onboard frame integrity check (CRC), policy on memory saturation, retransmission after an interrupted pass.
+\end{itemize}

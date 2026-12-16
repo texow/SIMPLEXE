@@ -1,0 +1,111 @@
+% =====================================================================
+%  config/parameters.tex -- SINGLE SOURCE OF TRUTH
+%  Every key number used in the fact sheet, the executive summary and
+%  the body is defined ONCE here. Change it here, it changes everywhere.
+%  Origin of each value is given in the comment (RD1 = PS/OR report,
+%  RD2 = PDR dossier PDR-DOC-001 v1.0, RD3 = IDM-CIC model V2).
+% =====================================================================
+
+% ---- Document identity ----------------------------------------------
+\newcommand{\MissionName}{ARGUS}
+\newcommand{\MissionLongName}{Autonomous Ranging Guidance for Uncontrolled Spacecraft}
+\newcommand{\MissionTagline}{Close-range detection, tracking and laser-ablation deflection of a small debris from a 6U CubeSat}
+\newcommand{\DocRef}{ARGUS-P0-MR-001}
+\newcommand{\DocIssue}{Issue 1.0}
+\newcommand{\DocDate}{16 December 2026}
+\newcommand{\DocDistribution}{Review panel only}
+\newcommand{\ReviewName}{Phase~0 Mission Definition Review (MDR)}
+\newcommand{\Audience}{NASA review panel}
+\newcommand{\TeamOrg}{M2 NewSpace -- Universit\'e Paris-Saclay / UVSQ -- UE5}
+\newcommand{\ProjectManager}{[Project manager name]}
+\newcommand{\PrincipalInvestigator}{[PI name]}
+\newcommand{\SystemsEngineer}{[Systems engineer name]}
+
+% ---- Team (from WBS, RD1 fig. 2) ------------------------------------
+\newcommand{\MemberA}{Ahmadou}   % laser, LiDAR
+\newcommand{\MemberT}{Taha}      % camera, vision / ML
+\newcommand{\MemberTh}{Thomas}   % target (femtosat), OBC/C\&DH, data analysis, human risks
+\newcommand{\MemberB}{Brian}     % TT\&C / comms
+\newcommand{\MemberAd}{Adnane}   % EPS, TCS, structure, ADCS, host mission, safety
+
+% ---- Orbit & mission (RD2 sect. 2.1) --------------------------------
+\newcommand{\OrbitAlt}{\SI{400}{km}}
+\newcommand{\OrbitInc}{\SI{51.6}{\degree}}
+\newcommand{\OrbitPeriod}{\SI{92.6}{min}}
+\newcommand{\EclipseMax}{\SI{36.1}{min}}          % beta = 0 at 400 km
+\newcommand{\BetaNoEclipse}{\SI{70.2}{\degree}}    % |beta| above which no eclipse at 400 km
+\newcommand{\BetaMax}{\SI{75}{\degree}}            % i + 23.44 deg
+\newcommand{\PassMax}{\SI{6.2}{min}}               % zenith pass, 10 deg elevation
+\newcommand{\PassMean}{\SI{4}{min}}
+\newcommand{\Lifetime}{\(\approx\)\,1.5~years}     % natural decay, to confirm with STELA
+\newcommand{\IssStay}{\(\approx\)\,1~month}
+\newcommand{\LaunchCampaign}{18~months}
+\newcommand{\LaunchDate}{\tbd}
+\newcommand{\Host}{ISS cargo resupply (SpaceX Dragon) + deployment from the ISS}
+
+% ---- Spacecraft (RD2, RD3) ------------------------------------------
+\newcommand{\Platform}{6U CubeSat}
+\newcommand{\EnvelopeCDS}{\(226.3 \times 100 \times 366\)~mm}
+\newcommand{\MassLimit}{\SI{12}{kg}}
+\newcommand{\MassRecorded}{\SI{5.11}{kg}}          % all rows of RD2 table 1 (structure & wings estimated)
+\newcommand{\MassRecordedMargin}{\SI{5.88}{kg}}
+\newcommand{\MassCorrected}{\SI{8.28}{kg}}          % with 2.6 kg battery pack, maturity margins
+\newcommand{\MassSystem}{\SI{9.94}{kg}}             % + 20 % system margin
+\newcommand{\MassLeft}{\SI{2.06}{kg}}               % left for unrecorded equipment
+\newcommand{\PowerAvg}{\SI{7.8}{W}}
+\newcommand{\EnergyDay}{\SI{188}{Wh}}
+\newcommand{\PowerMission}{\SI{30.4}{W}}
+\newcommand{\PowerFire}{\SI{3.2}{kW}}
+\newcommand{\SolarEOL}{\SI{26.8}{W}}
+\newcommand{\SolarArea}{\SI{0.10}{\square\metre}}
+\newcommand{\BatteryCap}{\SI{260}{Wh}}
+\newcommand{\BatteryMass}{\SI{2.6}{kg}}
+\newcommand{\BatteryConf}{4S5P Saft MP\,176065\,HD}
+\newcommand{\BatteryCurrent}{\SI{222}{A}}
+\newcommand{\DoDFire}{\SI{15}{\percent}}
+
+% ---- Payload (RD1 sect. 2, RD2 sect. 3) -----------------------------
+\newcommand{\LaserLambda}{\SI{1064}{nm}}
+\newcommand{\LaserEp}{\SI{0.5}{J}}
+\newcommand{\LaserTau}{\SI{5}{ns}}
+\newcommand{\LaserRep}{\SI{2}{kHz}}
+\newcommand{\LaserPavg}{\SI{1}{kW}}
+\newcommand{\LaserPeak}{\SI{100}{MW}}
+\newcommand{\LaserEff}{\SI{35}{\percent}}
+\newcommand{\LaserPel}{\SI{2.86}{kW}}
+\newcommand{\LaserHeat}{\SI{1.86}{kW}}
+\newcommand{\LaserCm}{\SI{30}{\micro\newton\second\per\joule}}
+\newcommand{\LaserThrust}{\SI{30}{mN}}
+\newcommand{\LaserSpot}{\SI{3.6}{mm}}               % 5 J/cm2 with 0.5 J
+\newcommand{\LidarLambda}{\SI{1550}{nm}}
+\newcommand{\LidarPower}{\SI{12}{W}}
+\newcommand{\LidarFOV}{\(\pm\)\SI{10}{\degree}}
+\newcommand{\CameraName}{Sodern Auricam~D35}
+\newcommand{\CameraIFOV}{\SI{220}{\micro\radian}}
+\newcommand{\NavPos}{\SI{10}{cm}}
+\newcommand{\NavAtt}{\SI{3}{\degree}}
+\newcommand{\NavAge}{\SI{0.8}{s}}
+\newcommand{\Reacq}{\SI{5}{s}}
+
+% ---- Target (femtosat) ----------------------------------------------
+%  RD1: < 1 kg ; RD2 sect. 1.1: < 0.05 kg ; RD2 sect. 3.4: 100 g ; RD3: 10 g
+%  Project position for this report: envelope <= 50 g (TBC), point design 10 g.
+\newcommand{\TargetMass}{\tbc{\(\le\)\,\SI{50}{g}}}
+\newcommand{\TargetMassModel}{\SI{10}{g}}
+\newcommand{\TargetSize}{\SIrange{1}{10}{cm}}
+\newcommand{\EjectSpeed}{\SIrange{0.1}{0.5}{m/s}}
+\newcommand{\OpRange}{\SIrange{2}{10}{m}}
+\newcommand{\Window}{\SIrange{16}{80}{s}}
+\newcommand{\DvTarget}{\tbc{\(\ge\)\,\SI{0.1}{m/s}}}       % baseline success
+\newcommand{\DvThreshold}{\tbc{\(\ge 3\sigma_v\)}}          % threshold success
+
+% ---- Data (RD2 sect. 4) ---------------------------------------------
+\newcommand{\DownlinkRate}{\SI{4.3}{Mbit/s}}
+\newcommand{\DownlinkDay}{\(\approx\)\,\SI{920}{MiB}}
+\newcommand{\DownlinkPass}{\(\approx\)\,\SI{190}{MiB}}
+\newcommand{\CampaignVolume}{\SIrange{192}{960}{MiB}}
+
+% ---- Programmatics ---------------------------------------------------
+\newcommand{\CostTotal}{\tbd}
+\newcommand{\CostCap}{\tbd}
+\newcommand{\Reserve}{\tbc{\SI{20}{\percent}}}

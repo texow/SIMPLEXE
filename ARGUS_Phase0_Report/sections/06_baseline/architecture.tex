@@ -1,0 +1,73 @@
+% ---------------------------------------------------------------------
+%  6.1  Baseline architecture (block diagram, heritage vs new)
+% ---------------------------------------------------------------------
+\subsection{Baseline architecture}\label{sec:architecture}
+
+\Cref{fig:architecture} shows the functional architecture of the space and ground segments with their main interfaces. Solid boxes are commercial units with flight heritage. Dashed orange boxes are new developments or items still to be selected.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  her/.style={draw=argusblue,fill=argussky,rounded corners=2pt,font=\sffamily\scriptsize,align=center,minimum height=0.95cm,text width=2.25cm,inner sep=2pt},
+  new/.style={draw=partcan,dashed,fill=partcan!8,rounded corners=2pt,font=\sffamily\scriptsize,align=center,minimum height=0.95cm,text width=2.25cm,inner sep=2pt},
+  lbl/.style={font=\sffamily\tiny,text=argusteal,fill=white,inner sep=1pt},
+  arr/.style={-{Stealth[length=4pt]},argusline,thick},
+  grp/.style={draw=#1,thick,rounded corners=4pt,inner sep=7pt}]
+% ---- payload column
+\node[new] (laser) at (0,0) {Ablation laser\\+ turret, \LaserLambda};
+\node[new] (lidar) at (0,-1.5) {Micro-LiDAR\\\LidarLambda, SPAD, MEMS};
+\node[her] (cam) at (0,-3.0) {Camera\\Auricam D35 (Sodern)};
+\node[new] (fem) at (0,-4.5) {Femtosat target\\+ release latch};
+% ---- avionics column
+\node[new] (adcs) at (3.7,0) {ADCS\\unit \tbd};
+\node[her,minimum height=2.4cm] (q8) at (3.7,-2.25) {OBC\\Xiphos Q8S\\[2pt]fusion, UKF,\\firing logic};
+\node[new] (pcdu) at (3.7,-4.5) {EPS / PCDU\\high-current path};
+% ---- comms / power column
+\node[new] (uhf) at (7.4,0) {UHF receiver\\crossed dipoles};
+\node[her] (txs) at (7.4,-1.5) {S-band TX\\ISISPACE TXS2};
+\node[her] (xe2) at (7.4,-3.0) {ML accelerator\\CogniSAT-XE2};
+\node[her] (bat) at (7.4,-4.5) {Battery\\\BatteryConf};
+% ---- thermal / structure / solar column
+\node[new] (tcs) at (11.1,-1.5) {Thermal control\\laser heat sink};
+\node[her] (str) at (11.1,-3.0) {Structure\\6U Al chassis};
+\node[her] (sa) at (11.1,-4.5) {Solar wings\\triple junction};
+% ---- ground column
+\node[new] (gs) at (14.7,0) {Ground station\\\tbd};
+\node[her] (mcc) at (14.7,-1.5) {Mission control\\TM/TC, planning};
+\node[her] (proc) at (14.7,-3.0) {Processing\\L0 \(\to\) L2};
+\node[her] (arch) at (14.7,-4.5) {Open archive\\users};
+% ---- data links
+\draw[arr] (lidar.east) -- node[lbl,above]{bus \tbd} (lidar.east -| q8.west);
+\draw[arr] (cam.east) -- node[lbl,above]{SpaceWire} (cam.east -| q8.west);
+\draw[arr] (q8.north west) -- node[lbl,above,sloped]{aim / fire} (laser.south east);
+\draw[arr,dashed] (fem.east) -- node[lbl,below,sloped]{ISL} (q8.south west);
+\draw[arr,<->] (adcs.south) -- (q8.north);
+\draw[arr] (q8.east |- txs.west) -- node[lbl,above]{LVDS / I2C} (txs.west);
+\draw[arr,<->] (q8.east |- xe2.west) -- node[lbl,above]{Ethernet} (xe2.west);
+\draw[arr] (uhf.west) -- ++(-0.45,0) |- node[lbl,pos=0.75,above]{TC} ([yshift=1.0cm]q8.east);
+% ---- power
+\draw[arr] (sa.west) -- (bat.east);
+\draw[arr] (bat.west) -- (pcdu.east);
+\draw[arr,partcan] (pcdu.south) -- ++(0,-0.6) -| node[lbl,pos=0.25,below]{\PowerFire{} firing power} (-1.8,0) -- (laser.west);
+% ---- ground links
+\draw[arr] (txs.east) -- ++(0.5,0) |- node[lbl,pos=0.75,above]{S-band TM} (gs.west);
+\draw[arr,dashed] (gs.north) -- ++(0,0.75) -| node[lbl,pos=0.25,above]{UHF TC} (uhf.north);
+\draw[arr] (gs) -- (mcc); \draw[arr] (mcc) -- (proc); \draw[arr] (proc) -- (arch);
+% ---- groups
+\begin{scope}[on background layer]
+\node[grp=partwhy,fit=(laser)(fem),label={[anchor=south west,font=\sffamily\scriptsize\bfseries,text=partwhy]north west:Payload}] {};
+\node[grp=parthow,fit=(adcs)(q8)(pcdu)(uhf)(bat)(tcs)(sa),label={[anchor=south west,font=\sffamily\scriptsize\bfseries,text=parthow]north west:Platform}] {};
+\node[grp=partcan,fit=(gs)(arch),label={[anchor=south west,font=\sffamily\scriptsize\bfseries,text=partcan]north west:Ground}] {};
+\end{scope}
+\end{tikzpicture}}
+\caption{ARGUS functional architecture (platform functional diagram V2). Solid: heritage COTS; dashed: new or to be selected.}\label{fig:architecture}
+\end{figure}
+
+\paragraph{Main interfaces}
+Camera \(\to\) Q8S over SpaceWire at \SI{160}{Mbit/s}; Q8S \(\leftrightarrow\) XE2 over Ethernet; Q8S \(\to\) S-band transmitter over LVDS (payload data) and I2C (housekeeping). The LiDAR, laser and femtosat interfaces are still to be defined (\cref{sec:dmp_interfaces}). The laser power path is separate from the standard bus because of the \BatteryCurrent{} firing current (\cref{sec:sub_power}).
+
+\paragraph{Configuration}
+All apertures face one side with parallel boresights; the target sits on rails below the payload stack (\cref{fig:model_v2}). Stowed and deployed views will be added when the CAD is complete.
+
+\argusfig[0.7\linewidth]{config_stowed_deployed}{Configuration, stowed and deployed (to be produced from the CAD).}{fig:config}

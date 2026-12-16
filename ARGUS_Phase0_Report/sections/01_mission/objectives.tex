@@ -1,0 +1,28 @@
+% ---------------------------------------------------------------------
+%  1.3  Goal and measurable objectives  (-> feed the STM, section 3.1)
+% ---------------------------------------------------------------------
+\subsection{Goal and objectives}\label{sec:objectives}
+
+\paragraph{Mission goal (G1)}
+\emph{Demonstrate in orbit that a 6U CubeSat can autonomously detect and track a small debris at close range, change its trajectory by laser ablation, and measure that change independently.}
+
+The goal flows down to five primary and two secondary objectives (\cref{tab:objectives}). Each objective is measurable and traces to the matrix in \cref{sec:stm}.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Mission objectives.}\label{tab:objectives}
+\begin{tabularx}{\linewidth}{@{}l Y L{4.6cm}@{}}
+\toprule
+\hd{ID} & \hd{Objective} & \hd{Measured by}\\
+\midrule
+\reqid{O1} & Detect and acquire a released \TargetSize{} aluminium target within the \OpRange{} range. & Detection rate, time to first lock.\\
+\reqid{O2} & Track the target and estimate its relative position, velocity and attitude onboard, in real time. & Position error \(\le\) \NavPos{}, attitude error \(\le\) \NavAtt{} (95th percentile); output age \(<\) \NavAge.\\
+\reqid{O3} & Impart a measurable velocity change to the target by pulsed laser ablation. & \(\Delta V\) estimated from pre- and post-firing states.\\
+\reqid{O4} & Verify detection, tracking and \(\Delta V\) against an independent reference. & Femtosat telemetry over the inter-satellite link.\\
+\reqid{O5} & Return the data to the ground and release them to the community. & Volume downlinked; dataset published.\\
+\midrule
+\reqid{S1} & Measure the in-orbit momentum coupling coefficient \(C_m\) of aluminium at \LaserLambda{}, ns pulses. & \(C_m = m\,\Delta V / E_{\text{optical}}\).\\
+\reqid{S2} & Characterise onboard neural-network pose estimation on flight hardware against ground truth. & Error statistics vs.\ femtosat data; FP16 vs.\ FP32 degradation.\\
+\bottomrule
+\end{tabularx}
+\end{table}

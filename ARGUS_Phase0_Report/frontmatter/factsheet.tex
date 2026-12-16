@@ -1,0 +1,83 @@
+% =====================================================================
+%  frontmatter/factsheet.tex -- K1 Mission fact sheet (one page)
+%  Written LAST. Every number comes from config/parameters.tex.
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Mission fact sheet (K1)}
+\thispagestyle{fancy}
+
+\newtcolorbox{facttile}[2][]{enhanced,colback=white,colframe=#2,boxrule=0.6pt,
+  arc=1pt,left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\sffamily\scriptsize,
+  title={\sffamily\bfseries\footnotesize #1},colbacktitle=#2,coltitle=white,
+  toptitle=1pt,bottomtitle=1pt}
+
+\begin{tcolorbox}[enhanced,colback=argusblue,colframe=argusblue,arc=0pt,boxrule=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt]
+{\sffamily\color{white}{\Large\bfseries \MissionName{}}\quad{\small\MissionLongName}\hfill{\scriptsize MISSION FACT SHEET -- K1}\par\vspace{3pt}
+\small\itshape A 6U CubeSat that finds, tracks and pushes a centimetre-size debris with a laser\,---\,and proves the push with an independent reference carried by the target itself.}
+\end{tcolorbox}
+
+\begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=4pt,raster row skip=4pt]
+\begin{facttile}[Objective]{partwhy}
+Demonstrate, in orbit, the full close-range chain for small-debris removal: \textbf{detect} a released \TargetSize{} target, \textbf{track} its relative state, \textbf{deflect} it by laser ablation and \textbf{measure} the \(\Delta V\) against the target's own telemetry.\\[2pt]
+Baseline: \(\Delta V\) \DvTarget{} measured. Threshold: \(\Delta V\) \DvThreshold.
+\end{facttile}
+\begin{facttile}[Payload]{partwhy}
+\textbf{Ablation laser} \LaserLambda, \LaserEp{} / \LaserTau{} pulses at \LaserRep{} (\LaserPavg{} optical).\\
+\textbf{Micro-LiDAR} \LidarLambda, InGaAs SPAD, MEMS scan \LidarFOV.\\
+\textbf{Camera} \CameraName{} + onboard ML (Xiphos Q8S + CogniSAT-XE2).\\
+\textbf{Target} femtosat \TargetMass, Al surface, inter-satellite link.
+\end{facttile}
+\begin{facttile}[Orbit \& launch]{partwhy}
+ISS orbit, \OrbitAlt, \OrbitInc, period \OrbitPeriod.\\
+Cargo resupply to the ISS, \IssStay{} on board, then deployment.\\
+Eclipse \(\le\) \EclipseMax; ground pass \(\le\) \PassMax.\\
+Natural decay, re-entry after \Lifetime{} -- no propulsion.
+\end{facttile}
+\begin{facttile}[Spacecraft]{parthow}
+\Platform{}, Al chassis, co-aligned optical boresights.\\
+Mass: \MassCorrected{} incl. maturity margins (incomplete), limit \MassLimit.\\
+Power: \PowerAvg{} orbit average; \PowerFire{} on battery during firing.\\
+Battery \BatteryCap{} (\BatteryConf); solar wings \SolarEOL{} EOL.
+\end{facttile}
+\begin{facttile}[Data]{parthow}
+Camera 2048\(\times\)2048, 12-bit, 2~Hz; UKF state at 20~Hz.\\
+Campaign volume \CampaignVolume{} raw imagery.\\
+S-band downlink \DownlinkRate{} -- \DownlinkDay{} per day.\\
+Open archive of images + target ground truth.
+\end{facttile}
+\begin{facttile}[Schedule \& cost]{partcan}
+Phase~0 closes \DocDate.\\
+Launch campaign: \LaunchCampaign{} from slot request.\\
+Launch: \LaunchDate. Operations \Lifetime.\\
+Cost at completion: \CostTotal{} (reserve \Reserve) vs cap \CostCap.
+\end{facttile}
+\end{tcbraster}
+
+\vspace{4pt}
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=4pt]
+\begin{facttile}[Three numbers that make it feasible]{argusteal}
+\textbf{\SI{0.6}{m/s} per second of firing} on a \SI{50}{g} target (\LaserThrust{} thrust): a sub-second burst gives a measurable \(\Delta V\).\\
+\textbf{\SI{2.2}{mm} per pixel at \SI{10}{m}}: a \SI{1}{cm} target spans \(\approx\)\,5 pixels at the far edge of the window.\\
+\textbf{\DoDFire{} depth of discharge} for a full firing campaign on the \BatteryCap{} pack.
+\end{facttile}
+\begin{facttile}[Where we are tight -- and what we do about it]{partcan}
+\textbf{Mass}: \MassSystem{} with all margins for the recorded items, \MassLeft{} left under \MassLimit{} for LiDAR, ADCS, EPS, radio, thermal and harness.\\
+\textbf{Laser power and heat}: \LaserPel{} electrical, \LaserHeat{} of heat.\\
+Phase~A trade \reqid{T-08} (laser power class) and descope \reqid{DS-3} protect the threshold.
+\end{facttile}
+\end{tcbraster}
+
+\vspace{4pt}
+\begin{minipage}[c]{0.40\linewidth}
+\centering\argusimg[\linewidth]{idmcic_model_v2}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}
+\begin{facttile}[Innovation]{argusblue}
+First end-to-end in-orbit loop \emph{detect -- track -- ablate -- verify} at CubeSat scale, with a self-supplied, instrumented target that gives an independent measurement of the deflection \tbc{}. Onboard ML pose estimation fused with a \LidarLambda{} micro-LiDAR, co-aligned with a \LaserLambda{} ablation laser.
+\end{facttile}
+\begin{facttile}[Team]{argusblue}
+\MemberA{} (laser, LiDAR) -- \MemberT{} (camera, ML) -- \MemberTh{} (target, OBC, data) -- \MemberB{} (TT\&C) -- \MemberAd{} (platform, host mission, safety).
+\end{facttile}
+\end{minipage}

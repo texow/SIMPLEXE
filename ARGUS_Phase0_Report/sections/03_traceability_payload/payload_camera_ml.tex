@@ -1,0 +1,39 @@
+% ---------------------------------------------------------------------
+%  3.2.1  Camera and machine-learning vision chain      Owner: Taha
+% ---------------------------------------------------------------------
+\subsubsection{Camera and onboard vision chain}\label{sec:payload_camera}
+
+\paragraph{Principle}
+The \CameraName{} acquires monochrome images of the target: 2048\(\times\)2048 pixels at \SI{5.5}{\micro\metre} pitch, 12-bit, global shutter, \SI{25}{mm} focal length and \SI{35}{\degree} diagonal field of view \citep{auricam}. Acquisition runs at \SI{2}{Hz}. Images reach the Q8S carrier over SpaceWire at \SI{160}{Mbit/s}. The Q8S buffers and pre-processes them and estimates the pose; the CogniSAT-XE2 runs the neural networks over Ethernet (RD1). The chain is:
+\begin{enumerate}
+  \item \textbf{Detection}: SSD-MobileNetV2 (\(320\times320\) input) finds the target at acquisition, during periodic checks and after loss of track.
+  \item \textbf{Keypoints}: HRNet-W32 locates 2D keypoints in a \(256\times256\) crop of the \emph{native} image, so the resolution is not lost by down-sampling.
+  \item \textbf{Pose initialisation}: SQPnP from 2D--3D correspondences with a metric model of the target.
+  \item \textbf{Tracking}: an adaptive UKF propagates at \SI{20}{Hz} and corrects at \SI{2}{Hz}. It outputs relative position, velocity, attitude and angular rate, with covariance and quality flags. The predicted pose sets the next crop.
+\end{enumerate}
+The networks are trained on the ground and deployed in FP16.
+
+\paragraph{Geometric performance}
+The instantaneous field of view is \(p/f = \SI{5.5}{\micro\metre}/\SI{25}{mm} = \) \CameraIFOV{}. \Cref{tab:camera_geom} gives the resulting footprint. At the far end of the window (\SI{10}{m}), a \SI{1}{cm} target spans 4.5 native pixels, the minimum for detection, and keypoints are only meaningful on the larger targets. Once the full frame is resized to \(320\times320\) for the detector, the same target covers 0.7 pixel. This is why keypoints are taken from native-resolution crops, and why a restricted search window may be needed at long range (RD1).
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Camera geometry over the operating range.}\label{tab:camera_geom}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+\hd{Quantity} & \hd{at \SI{2}{m}} & \hd{at \SI{10}{m}}\\
+\midrule
+Pixel footprint (\(\text{IFOV}\times d\)) & \SI{0.44}{mm} & \SI{2.2}{mm}\\
+\SI{1}{cm} target, native pixels & 23 & 4.5\\
+\SI{10}{cm} target, native pixels & 227 & 45\\
+Field width (\SI{25.4}{\degree} per side) & \SI{0.90}{m} & \SI{4.5}{m}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Timing, accuracy and power}
+The verification targets are: position error \(\le\) \NavPos{} and attitude error \(\le\) \NavAtt{} at the 95th percentile over \OpRange{}; image-to-output age \(<\) \NavAge{} (99th percentile); reacquisition \(<\) \Reacq{}; and less than \SI{10}{\percent} degradation after FP32-to-FP16 conversion (RD1). The vision subsystem is allocated \SI{15}{W} at equipment level, or \SI{22}{W} on the bus including \SI{90}{\percent} conversion efficiency and a \SI{30}{\percent} margin, as well as \SI{1}{kg} and 2U of volume (RD1).
+
+\begin{openpoint}[Illumination]
+The camera is passive and works in the visible. A target in eclipse is not lit and cannot be seen. RD2 sizes the battery for a firing campaign in eclipse, chosen to avoid dazzling the LiDAR with the Sun. Both cannot hold at once without an illuminator. This is trade \reqid{T-05} (\cref{sec:trades}).
+\end{openpoint}

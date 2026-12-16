@@ -1,0 +1,25 @@
+% ---------------------------------------------------------------------
+%  1.4  Success criteria: baseline (full success) vs threshold (minimum)
+% ---------------------------------------------------------------------
+\subsection{Success criteria}\label{sec:success}
+
+We define two levels of success (\cref{tab:success}). The \textbf{baseline} mission is full success. The \textbf{threshold} mission is the minimum result that still justifies flying. The project position is deliberate: \emph{the laser shot is part of the threshold}. Close-range detection and tracking alone were already demonstrated by RemoveDEBRIS \citep{removedebris_vbn}, so a mission that does not fire would not add enough to justify its cost. Descopes therefore act on the laser's \emph{power}, never on its \emph{presence} (\cref{sec:descopes}).
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Baseline and threshold success criteria.}\label{tab:success}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+\hd{Obj.} & \hd{Baseline (full success)} & \hd{Threshold (minimum worth flying)}\\
+\midrule
+O1 & Target acquired after release in every campaign; reacquisition \(<\) \Reacq{} after loss. & Target acquired at least once.\\
+O2 & Position \(\le\) \NavPos{} and attitude \(\le\) \NavAtt{} (95th pct.) over \OpRange{}; output age \(<\) \NavAge{}. & Relative position \(\le\) \tbc{\SI{30}{cm}} over \OpRange{}, attitude not required.\\
+O3 & \(\Delta V\) \DvTarget{} on the target, with the firing direction controlled. & \(\Delta V\) \DvThreshold{} above the velocity measurement noise (\cref{sec:payload_perf}).\\
+O4 & Femtosat data confirm the O2 accuracy and the O3 \(\Delta V\) within the stated uncertainty. & Femtosat data confirm that the \(\Delta V\) occurred.\\
+O5 & All state vectors, deviation results and selected images downlinked and archived openly. & State vectors and deviation results downlinked.\\
+S1--S2 & \(C_m\) measured to \tbc{\SI{20}{\percent}}; ML statistics published. & Not required.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\teamnote{The threshold values for O2 (\SI{30}{cm}) and O3 (\(3\sigma_v\)) are proposals by the project manager; the PI must confirm them. Keep this table identical to the success line of the fact sheet.}

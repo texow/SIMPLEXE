@@ -1,0 +1,68 @@
+% ---------------------------------------------------------------------
+%  4.2  Mission analysis                              Owner: Adnane (host mission)
+%  UE5 simplification: ride with an existing mission; ours starts at separation.
+% ---------------------------------------------------------------------
+\subsection{Mission analysis}\label{sec:mission_analysis}
+
+\subsubsection{Host mission and what we inherit}
+ARGUS rides to the ISS on a cargo resupply flight (SpaceX Dragon). It stays on board for \IssStay{}, then is deployed from the station. This route was chosen for its low launch cost and because LEO at \OrbitAlt{} is relevant to debris detection. It also keeps an operational margin before deployment, for battery recharge or a supervised intervention (RD2). The same route was used by RemoveDEBRIS in 2018 \citep{removedebris_vbn}.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Inherited orbit and mission parameters.}\label{tab:orbit}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} L{2.6cm} Y@{}}
+\toprule
+\hd{Parameter} & \hd{Value} & \hd{Remark}\\
+\midrule
+Altitude & \(\approx\) \OrbitAlt & ISS orbit, \SIrange{400}{420}{km} depending on reboosts\\
+Inclination & \OrbitInc & Imposed by the ISS; not Sun-synchronous; ground track \(\pm\)\SI{51.6}{\degree}\\
+Eccentricity & \(\approx 0\) & Near-circular\\
+Period & \OrbitPeriod & Keplerian, \(h = \) \OrbitAlt\\
+Maximum eclipse & \EclipseMax & \(\beta = 0\); no eclipse when \(|\beta| > \) \BetaNoEclipse\\
+\(\beta\) angle range & \(\pm\) \BetaMax & \(i + \SI{23.44}{\degree}\): short eclipse-free seasons\\
+Ground pass (\(\ge\)\,\SI{10}{\degree} elev.) & \(\approx\) \PassMean{} mean, \PassMax{} max & Depends on the station \tbd\\
+Orbital lifetime & \Lifetime & Natural decay, depends on solar activity; to confirm with STELA\\
+Target release velocity & \EjectSpeed & Relative trajectory to simulate (risk of return toward ARGUS)\\
+Camera operating range & \OpRange & Validation domain of the vision chain\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Launch campaign}
+The campaign spans \LaunchCampaign{} (RD2):
+\begin{itemize}
+  \item \textbf{Months 1--2}: request a slot on a resupply flight to the ISS.
+  \item \textbf{Months 1--11}: approvals by the stakeholders, in particular the launch provider (Dragon), the ESA/NASA ISS partners and the bodies responsible for safety and compliance with the French Space Operations Act.
+  \item \textbf{Following months until launch}: functional and safety tests, flight documentation (flight plans, emergency procedures), vibration tests, optical calibration, communication tests representative of the ISS environment and a clean-room ejection test of the femtosat.
+\end{itemize}
+
+\subsubsection{Separation phase}
+Deployment uses a CubeSat deployer operated from the station (J-SSOD or NRCSD class \tbd). The sequence is:
+\begin{enumerate}
+  \item \textbf{Ejection} by the deployer spring at \tbd{}~m/s; tip-off rates \tbd.
+  \item \textbf{Inhibit period}: no appendage deployment and no RF emission before the delay set by the deployer ICD \tbd.
+  \item \textbf{Detumbling} and deployment of the solar wings (\(2\times\SI{13}{W}\)) and the UHF antenna (\SI{2.3}{W}), mode DEPLOYMENT (\SI{33.3}{W}, \cref{tab:modes}).
+  \item \textbf{First contact} and commissioning.
+\end{enumerate}
+
+\paragraph{ISS proximity rules}
+A NASA paper on ISS jettison practice sets the rules any released object must meet. It must clear the \SI{200}{m} keep-out sphere within one orbit with a positive departing rate. Its nominal return to the vicinity of the station must take no less than 30~days \citep{nasa_jettison_2024}. The approach ellipsoid around the station is \(4\times2\times2\)~km \citep{nasa_ellipsoid}. ARGUS therefore releases its target and fires only after it has drifted well away from the station. This is requirement \reqid{MIS-040}, and the delay will be fixed with the ISS safety authority. A re-contact analysis for both ARGUS and the femtosat is a Phase~A deliverable.
+
+\subsubsection{Coverage and ground contact}
+The ground track covers latitudes up to \(\pm\)\SI{51.6}{\degree}, so a ground station in mainland France \tbd{} sees several passes per day. A pass above \SI{10}{\degree} lasts \(\approx\)\,\PassMean{} on average and at most \PassMax. The energy study allows \SI{0.5}{h} of transmission per day (\cref{tab:modes}).
+
+\subsubsection{Lifetime and end of life}
+With no propulsion, ARGUS decays naturally and re-enters destructively after \Lifetime{} (RD2). The femtosat has a much higher area-to-mass ratio and is expected to re-enter sooner \tbc{}. Both values must be computed with STELA. The 1.5-year lifetime is compatible with the mission (a campaign lasts days) and comfortably below the disposal limits.
+
+\subsubsection{Modelling levels}
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l L{3.4cm} Y L{2.2cm}@{}}
+\toprule
+\hd{Level} & \hd{Tool} & \hd{Output} & \hd{Status}\\
+\midrule
+L0 & Hand formulas, spreadsheet & Period, eclipse, \(\beta\) range, pass duration (\cref{app:calc}) & Done\\
+L1 & Vecteur.space & First mission sizing, tagged numbers & \tbd\\
+L2 & GMAT, VTS (CNES) & Propagation, contacts with the chosen station, relative motion ARGUS--target--ISS & \tbd{} Phase~A\\
+L3 & STELA (CNES) & Lifetime of ARGUS and of the femtosat; compliance & \tbd{} Phase~A\\
+\bottomrule
+\end{tabularx}}

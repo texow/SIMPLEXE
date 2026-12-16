@@ -1,0 +1,26 @@
+% ---------------------------------------------------------------------
+%  7.1  Architecture of the data flows (diagram V2)
+% ---------------------------------------------------------------------
+\subsection{Architecture of the data flows}\label{sec:dmp_flow}
+
+The data flow diagram V2 (\cref{fig:dmp_v2}) distinguishes two chains.
+\begin{itemize}
+  \item \textbf{Measurement chain}: the camera and the LiDAR observe the target; the Q8S and the XE2 process their measurements and fuse them into a target state vector, which is used to compute the laser aiming commands.
+  \item \textbf{Reference chain}: the femtosat sends its relative position and orientation over the ISL. These data are time-stamped and stored by the onboard computer but do \emph{not} enter the fusion. They remain an independent reference to check the tracking and the measured deviation.
+\end{itemize}
+The two chains meet only in the deviation computation and in the data sent to the ground.
+
+\argusfig[\linewidth]{dmp_v2}{Data management plan, data flow architecture V2 (RD2).}{fig:dmp_v2}
+
+\paragraph{Four phases, tied to the system modes}
+\begin{enumerate}
+  \item \textbf{Detection and acquisition} (RELEASE then LOOK). After release, the camera acquires at \SI{2}{Hz} over SpaceWire. The Q8S pre-processes each image and sends the XE2, over Ethernet, the reduced image for detection and then the crop for keypoints. In parallel, the LiDAR measures range and shape. Detections stay in RAM for real-time fusion; a copy is archived in non-volatile memory.
+  \item \textbf{Fusion and tracking} (LOOK). SQPnP initialises the pose; the UKF combines keypoints and LiDAR measurements into a time-stamped state vector with covariance and quality flags, used for aiming. The femtosat data are received and stored in parallel.
+  \item \textbf{Ablation and deviation measurement} (ABLATION). Firing is authorised only if tracking is confirmed. After the burst, camera and LiDAR measure the target again; the deviation computation compares the post-firing state with the pre-firing state on the same time base and gives \(\Delta v\) and \(\Delta\)orbit. The femtosat data over the same period give an independent value. The result may trigger a new burst. Results go to the flight data buffer.
+  \item \textbf{Transmission and ground analysis}. The buffer is downlinked by the S-band transmitter as CCSDS telemetry frames. On the ground, after reception, demodulation and decoding, the mission control centre performs calibration, scientific processing, analysis and orbit verification, then the mission report and archiving.
+\end{enumerate}
+
+\paragraph{What changed since V1}
+The V1 diagram presented at the PS/OR (\cref{fig:dmp_v1}) had three phases: search for the debris, computation after ablation and ground analysis. V2 adds a dedicated sensor-fusion phase, the inter-satellite link with the femtosat and a flight data buffer before downlink.
+
+\argusfig[0.85\linewidth]{dmp_v1}{Data management plan, functional diagram V1 (PS/OR, RD1).}{fig:dmp_v1}

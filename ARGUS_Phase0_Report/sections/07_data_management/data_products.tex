@@ -1,0 +1,53 @@
+% ---------------------------------------------------------------------
+%  7.2  Data frames, formats and processing levels
+% ---------------------------------------------------------------------
+\subsection{Data frames, formats and products}\label{sec:dmp_products}
+
+\paragraph{Frame content}
+\Cref{tab:frames} defines the content of the frames produced by each source (RD2). The camera column is the output of the optical navigation chain: velocity is estimated by the UKF, not measured. The target attitude (vision chain), the femtosat orientation and the spacecraft attitude, needed to express all measurements in a common frame, must appear in the frames; their coding is \tbd. The spacecraft position source is \tbd: no GNSS receiver is listed yet.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Data budget in bits per quantity and per source (RD2).}\label{tab:frames}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\hd{Quantity} & \hd{Camera (nav.\ output)} & \hd{LiDAR} & \hd{Femtosat (ISL)} & \hd{Spacecraft}\\
+\midrule
+Position X, Y, Z & \(3\times16\) & \(3\times16\) & \(3\times16\) & \(3\times16\)\\
+Velocity Vx, Vy, Vz & \(3\times16\) & \(3\times16\) & \(3\times16\) & --\\
+Range & -- & 16 & 16 & --\\
+Attitude / orientation & 16 & -- & 16 & 16\\
+Time stamp & 32 & 32 & 32 & 32\\
+Shape & -- & * & -- & --\\
+\midrule
+\textbf{Total (bits / bytes)} & 144 / 18 & 144 / 18 (+\,496 / 62*) & 160 / 20 & 96 / 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coding conventions}
+The unit and resolution of each 16-bit field are \tbd; they set the covered range. A signed 16-bit integer at \SI{1}{mm} resolution covers \(\pm\)\SI{32.8}{m}, which includes the operating range. For the spacecraft position, 16 bits cannot cover the orbital radius (\(\approx\)\,\SI{6778}{km}) better than \(\approx\)\,\SI{207}{m}; that field needs a longer coding.
+
+\paragraph{Time stamp}
+Camera images are time-stamped to better than \SI{1}{ms}, so the counter resolution must be \SI{1}{ms} or finer. A 32-bit millisecond counter wraps after 49.7~days, whereas the mission lasts \Lifetime{}: at least 36~bits are needed at this resolution. The proposed format is CCSDS Unsegmented Time Code (CUC), which codes seconds and fractions of a second from a reference epoch with a configurable number of octets \citep{ccsds301} (decision \reqid{D-17}).
+
+\paragraph{Shape descriptor}
+The LiDAR shape is described by the distance to the centroid as a function of angle, expanded as a Fourier series
+\begin{equation}
+  r(\theta) \approx a_0 + \sum_{n=1}^{15} \left(a_n \cos n\theta + b_n \sin n\theta\right),
+\end{equation}
+i.e.\ 31 coefficients, or 496~bits at 16~bits each \tbc{}. This centroid-distance function is a classical Fourier descriptor of a closed 2D contour \citep{zhang2003}. The extraction of the contour from the LiDAR points (projection plane, reference centre) and the transmission rate are \tbd.
+
+\paragraph{Processing levels} Ground processing follows the usual level structure.
+
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}l Y L{3.0cm} L{2.6cm}@{}}
+\toprule
+\hd{Level} & \hd{Content} & \hd{Produced by} & \hd{Format}\\
+\midrule
+L0 & Raw frames as received: images, LiDAR returns, femtosat packets, housekeeping, time-ordered and de-duplicated & Ground station / MCC & CCSDS packets\\
+L1 & Calibrated images (dark, flat, distortion), calibrated LiDAR ranges, all data on a common time base and frame & Ground processing & \tbd{} (\eg FITS / HDF5)\\
+L2 & Target trajectory before/after each burst, \(\Delta V\) with uncertainty, \(C_m\) estimate, comparison with femtosat & Science team & HDF5 + CSV \tbc{}\\
+L3 & Validated campaign dataset and mission report & Science team & Open archive\\
+\bottomrule
+\end{tabularx}}

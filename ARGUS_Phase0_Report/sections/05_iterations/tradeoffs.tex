@@ -1,0 +1,71 @@
+% ---------------------------------------------------------------------
+%  5.2  Trade-off studies (system level; subsystem trades in 6.2)
+%  Criteria from requirements; each score justified; sensitivity check.
+% ---------------------------------------------------------------------
+\subsection{Trade-off studies}\label{sec:trades}
+
+\Cref{tab:trade_list} lists the system-level trades. Closed trades are documented below; open trades carry an owner and a closure milestone.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{System-level trades.}\label{tab:trade_list}
+\begin{tabularx}{\linewidth}{@{}l L{3.6cm} L{3.4cm} Y l@{}}
+\toprule
+\hd{ID} & \hd{Trade} & \hd{Options} & \hd{Result / status} & \hd{Owner}\\
+\midrule
+\reqid{T-01} & Laser regime & Continuous vs.\ pulsed ns & Pulsed (closed, V1) & \MemberA\\
+\reqid{T-02} & Battery pack & xtd 4S16P, HD 4S5P, HD 8S3P & HD 4S5P (closed, V2); 8S3P reopened by current & \MemberAd\\
+\reqid{T-03} & Solar wings & EnduroSat 6U double vs.\ 2\(\times\)GomSpace DSP & Both close; choice \tbd{} on mass and cost & \MemberAd\\
+\reqid{T-04} & Orbit and launch & ISS deployment vs.\ SSO rideshare & ISS (closed, V2) & \MemberAd\\
+\reqid{T-05} & Illumination for the campaign & Eclipse + illuminator; sunlit + LiDAR filtering; acquire sunlit, fire at eclipse entry & \textbf{Open}, Phase~A start & \MemberT\\
+\reqid{T-06} & Number of targets & 1 vs.\ 2--3 & \textbf{Open}; mass-limited & \MemberTh\\
+\reqid{T-07} & Platform size & 6U vs.\ 12U & \textbf{Open}; triggered by mass & PM\\
+\reqid{T-08} & Laser power class & \SI{1}{kW} vs.\ \SI{100}{W} vs.\ tens of W & \textbf{Open}; first Phase~A trade & \MemberA\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{T-01 -- Laser regime (closed)}
+The decisive criterion is physical. At this power level, a continuous beam heats and melts the surface, gives almost no thrust and risks fragmenting the target. A nanosecond pulse reaches \LaserPeak{} peak and produces directed ablation thrust (RD1, table~1). No weighting is needed: the continuous option fails the objective O3.
+
+\paragraph{T-02 -- Battery pack (closed in V2, watch item)}
+The pack is sized by current, not energy (\cref{tab:trade_battery}). The 4S5P HD pack is the lightest option that covers the \SI{222}{A} firing current below its \SI{325}{A} peak rating. Sensitivity: if the laser power class drops to \SI{100}{W} (\reqid{T-08}), the current falls to \(\approx\)\,\SI{22}{A}, and an energy cell pack of about \SI{100}{Wh} becomes sufficient. The trade must then be rerun.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Battery pack trade (Saft MP\,176065 cells, RD2).}\label{tab:trade_battery}
+\begin{tabular}{@{}l c c c l@{}}
+\toprule
+\hd{Pack} & \hd{Current rating} & \hd{Energy} & \hd{Cell mass} & \hd{Verdict}\\
+\midrule
+xtd 4S16P & \SI{224}{A} continuous & \SI{1587}{Wh} & \SI{9.6}{kg} & Too heavy\\
+\textbf{HD 4S5P} & \SI{225}{A} cont., \SI{325}{A} peak & \SI{260}{Wh} & \SI{2.6}{kg} & \textbf{Retained}\\
+HD 8S3P (\SI{28.8}{V}) & \SI{135}{A} cont., \SI{195}{A} peak & \SI{312}{Wh} & \SI{3.2}{kg} & Halves the current; \(+\)\SI{0.6}{kg}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{T-04 -- Orbit and launch} The ISS route was retained in V2 for its cost and its natural disposal. The weighted matrix below documents the choice.
+
+{\tabfont
+\begin{tabularx}{\linewidth}{@{}L{2.8cm} C{1.0cm} Y Y@{}}
+\toprule
+\hd{Criterion} & \hd{Weight} & \hd{ISS deployment (\OrbitAlt, \OrbitInc)} & \hd{SSO rideshare (\(\approx\)\,\SI{500}{km})}\\
+\midrule
+Launch cost & \tbd & Deployment service; no dedicated launch & Rideshare slot\\
+Safety constraints & \tbd & Crewed station: Class~4 laser and \SI{260}{Wh} battery under ISS safety review & Standard rideshare safety\\
+Lifetime / disposal & \tbd & \Lifetime{} natural decay & Several years \tbc{}\\
+Illumination & \tbd & \(\beta\) varies over \(\pm\)\BetaMax; eclipses most of the time & Stable local time; dawn--dusk has no eclipse\\
+Access frequency & \tbd & Regular resupply flights & Regular rideshares\\
+\midrule
+Score & & \tbd & \tbd\\
+\bottomrule
+\end{tabularx}}
+
+\teamnote{Fill in the weights (sum 100\,\%) and scores (1--5) and justify each score in one sentence with a number or a source. Add a sensitivity line: which weight change would flip the result?}
+
+\paragraph{T-05 -- Illumination strategy (open)}
+The camera needs a lit target; the LiDAR fears solar dazzle; the RD2 battery sizing assumed firing in eclipse. Three options will be compared on detection performance, power and mass: (a) firing in eclipse with an onboard visible illuminator; (b) firing in sunlight with \LidarLambda{} narrow-band filtering and gating; (c) acquisition and tracking in sunlight, firing right after eclipse entry using the LiDAR and UKF propagation.
+
+\paragraph{T-08 -- Laser power class (open, first Phase~A trade)}
+The \SI{1}{kW} class drives four of the top risks (power, heat, mass, cost). A \SI{100}{W} class still gives \SI{0.06}{m/s} per second of firing on \SI{50}{g}, which is detectable at \(5\sigma\) with a \SI{1}{s} burst (\cref{sec:payload_perf}). It divides the electrical power, the heat and the battery current by ten. The trade will be run on \(\Delta V\) margin, mass, heat, TRL and cost, using supplier quotations.

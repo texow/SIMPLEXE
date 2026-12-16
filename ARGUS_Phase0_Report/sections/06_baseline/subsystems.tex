@@ -1,0 +1,36 @@
+% ---------------------------------------------------------------------
+%  6.2  Subsystem design: how each choice was built
+%  One file per subsystem in sections/06_baseline/subsystems/
+% ---------------------------------------------------------------------
+\subsection{Subsystem design}\label{sec:subsystems}
+
+Each subsystem is presented the way an ESA Phase~0 study does it: driving need, options compared, sizing, choice and how it changed between versions. \Cref{tab:subsystem_sheet} summarises the choices. Only the drivers are sized; the rest is allocated.
+
+{\tabfont
+\begin{longtable}{@{}L{2.15cm} L{3.0cm} L{2.8cm} L{2.4cm} L{2.4cm} L{2.1cm}@{}}
+\caption{Subsystem choice sheet.}\label{tab:subsystem_sheet}\\
+\toprule
+\hd{Subsystem} & \hd{Driving need} & \hd{Options compared} & \hd{V2 choice} & \hd{Baseline} & \hd{Why it changed}\\
+\midrule\endfirsthead
+\toprule
+\hd{Subsystem} & \hd{Driving need} & \hd{Options compared} & \hd{V2 choice} & \hd{Baseline} & \hd{Why it changed}\\
+\midrule\endhead
+\bottomrule\endfoot
+Structure & Co-alignment of three boresights; launch loads (\reqid{SYS-010}) & -- & Al chassis, 3 levels & Same, at CDS 6U size & Envelope \(200\times100\times300\) too small\\
+Power & \PowerFire{}, \BatteryCurrent{} (\reqid{SYS-020}) & xtd 4S16P, HD 4S5P, HD 8S3P; 2 wing COTS & HD 4S5P; wings \SI{0.10}{m^2} & Same; 8S3P watch & Current, not energy\\
+AOCS & Pointing \tbc{\SI{0.32}{mrad}} (\reqid{SYS-080}) & Body pointing + turret split \tbd & Not modelled & Integrated 6U ADCS \tbd & Missing in V2\\
+Data handling & 2 networks at 2~Hz; \SI{126}{Mbit/s} input & OBC only; OBC + accelerator & Q8S + XE2 & Same & --\\
+Communications & \DownlinkDay{}/day (\reqid{MIS-050}) & S-band, X-band & S-band TXS2; UHF antenna & Same; UHF RX \tbd & --\\
+Thermal & \SI{1.9}{kJ} per second of firing (\reqid{SYS-060}) & Conductive sink, radiator, PCM \tbd & Conduction to \(\approx\)\SI{1}{kg} Al & \tbd & Bursts reduce the load\\
+Propulsion & None required & None, cold gas & None & None & --\\
+Mechanisms & Target release; deployables & Rails + latch & Rails + actuated latch & Same & --\\
+\end{longtable}}
+
+\input{sections/06_baseline/subsystems/sub_structure}
+\input{sections/06_baseline/subsystems/sub_power}
+\input{sections/06_baseline/subsystems/sub_aocs}
+\input{sections/06_baseline/subsystems/sub_cdh}
+\input{sections/06_baseline/subsystems/sub_comms}
+\input{sections/06_baseline/subsystems/sub_thermal}
+\input{sections/06_baseline/subsystems/sub_mechanisms}
+\input{sections/06_baseline/subsystems/sub_propulsion}

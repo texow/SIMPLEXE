@@ -1,0 +1,146 @@
+% =====================================================================
+%  config/style.tex -- visual identity and project macros
+% =====================================================================
+
+% ---- Palette ---------------------------------------------------------
+\definecolor{argusblue}{HTML}{0B3C5D}     % primary (headings)
+\definecolor{argusteal}{HTML}{1F7A8C}     % secondary
+\definecolor{argussky}{HTML}{DCEAF4}      % light fill
+\definecolor{argusgrey}{HTML}{F3F5F8}     % table / box fill
+\definecolor{argusline}{HTML}{9AA7B5}
+\definecolor{partwhy}{HTML}{0B5D8C}       % Part 1 -- Why
+\definecolor{parthow}{HTML}{1B7F5E}       % Part 2 -- How
+\definecolor{partcan}{HTML}{B5561C}       % Part 3 -- Can it be done
+\definecolor{tbdred}{HTML}{C0392B}
+\definecolor{tbcorange}{HTML}{D9822B}
+\definecolor{notefill}{HTML}{FFF6D6}
+\definecolor{noteline}{HTML}{E0B000}
+\definecolor{okgreen}{HTML}{2E8B57}
+\definecolor{riskL}{HTML}{CDEBC6}
+\definecolor{riskM}{HTML}{FCE8B2}
+\definecolor{riskH}{HTML}{F6C1B4}
+
+% ---- Headings --------------------------------------------------------
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{argusblue}}
+  {\thesection}{0.7em}{}[{\color{argusblue}\vspace{2pt}\titlerule[0.9pt]}]
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{argusblue}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{argusteal}}{\thesubsubsection}{0.5em}{}
+\titleformat{\paragraph}[runin]
+  {\sffamily\normalsize\bfseries\color{argusblue}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{16pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+% ---- Body text -------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt,leftmargin=1.4em}
+\setlist[description]{font=\sffamily\bfseries\color{argusblue}}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\hd}[1]{{\sffamily\bfseries\footnotesize #1}}  % table header cell
+\newcommand{\tabfont}{\sffamily\footnotesize}
+
+% ---- Headers / footers ----------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{argusblue}\textbf{\MissionName} -- Phase~0 Mission Report}
+\fancyhead[R]{\sffamily\footnotesize\color{argusblue}\DocRef\ \textbar\ \DocIssue}
+\fancyfoot[L]{\sffamily\scriptsize\color{gray}\DocDate}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\fancyfoot[R]{\sffamily\scriptsize\color{gray}\DocDistribution}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{argusline}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\footnotesize\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---- Table of contents look -----------------------------------------
+\renewcommand{\cftpartfont}{\sffamily\bfseries\color{argusblue}}
+\renewcommand{\cftpartpagefont}{\sffamily\bfseries\color{argusblue}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\renewcommand{\cftsubsecpagefont}{\sffamily}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforepartskip}{10pt}
+
+% ---- Part banner: \argusPart{num}{title}{subtitle}{colour} -----------
+\newcommand{\argusPart}[4]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{Part #1 \quad #2 -- #3}%
+  \begin{tcolorbox}[enhanced,colback=#4,colframe=#4,arc=0pt,outer arc=0pt,
+      left=12pt,right=12pt,top=10pt,bottom=10pt,boxrule=0pt]
+    {\sffamily\color{white}\small\bfseries PART #1\par\vspace{2pt}
+     {\LARGE\bfseries #2}\par\vspace{2pt}{\large #3}}
+  \end{tcolorbox}\vspace{4pt}}
+
+% ---- Status markers --------------------------------------------------
+%  \tbd           -> value still To Be Defined
+%  \tbc{value}    -> value proposed, To Be Confirmed
+\newcommand{\tbd}{\textcolor{tbdred}{\textsf{\textbf{[TBD]}}}\xspace}
+\newcommand{\tbc}[1]{#1\,\textcolor{tbcorange}{\textsf{\scriptsize\textbf{(TBC)}}}}
+\newcommand{\reqid}[1]{\textsf{\textbf{\small #1}}}
+\newcommand{\cmark}{\textcolor{okgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{tbdred}{\ding{55}}}
+
+% ---- Team notes (hidden with \showteamnotesfalse in main.tex) --------
+\newif\ifshowteamnotes
+\showteamnotestrue
+\newcommand{\teamnote}[1]{%
+  \ifshowteamnotes
+  \begin{tcolorbox}[colback=notefill,colframe=noteline,boxrule=0.5pt,arc=1pt,
+      left=5pt,right=5pt,top=3pt,bottom=3pt,fontupper=\sffamily\footnotesize]
+    \textbf{Team note -- delete before submission.} #1
+  \end{tcolorbox}\fi}
+
+% ---- Message boxes ---------------------------------------------------
+\newtcolorbox{keymessage}[1][Key message]{enhanced,breakable,
+  colback=argussky,colframe=argusblue,boxrule=0pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fontupper=\sffamily\small,
+  title={\sffamily\bfseries\small #1},coltitle=argusblue,
+  attach title to upper={\par\vspace{2pt}},colbacktitle=argussky}
+\newtcolorbox{panelask}[1][Request to the panel]{enhanced,breakable,
+  colback=white,colframe=partcan,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fontupper=\sffamily\small,
+  title={\sffamily\bfseries\small #1},colbacktitle=partcan,coltitle=white}
+\newtcolorbox{openpoint}[1][Open point]{enhanced,breakable,
+  colback=white,colframe=tbcorange,boxrule=0.6pt,leftrule=3pt,arc=0pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\sffamily\small,
+  title={\sffamily\bfseries\small #1},coltitle=tbcorange,colbacktitle=white,
+  attach title to upper={\ --\ }}
+
+% ---- Figures with automatic placeholder ------------------------------
+%  \argusfig[width]{file-without-extension}{caption}{label}
+%  Looks for figures/<file>.pdf, .png, .jpg, .jpeg (in that order).
+%  If none exists, draws a dashed placeholder with the expected name.
+\newcommand{\argusplaceholder}[2]{%
+  \begin{tikzpicture}
+    \draw[argusline,dashed,line width=0.8pt,fill=argusgrey]
+      (0,0) rectangle (#1,0.42*#1);
+    \node[align=center,font=\sffamily\small,text=argusblue] at (0.5*#1,0.21*#1)
+      {\textbf{Figure placeholder}\\[2pt]
+       drop~\textsf{figures/\detokenize{#2}.png} (or .pdf / .jpg)};
+  \end{tikzpicture}}
+\newcommand{\argusimg}[2][0.85\linewidth]{%
+  \IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{figures/#2.pdf}}{%
+  \IfFileExists{figures/#2.png}{\includegraphics[width=#1]{figures/#2.png}}{%
+  \IfFileExists{figures/#2.jpg}{\includegraphics[width=#1]{figures/#2.jpg}}{%
+  \IfFileExists{figures/#2.jpeg}{\includegraphics[width=#1]{figures/#2.jpeg}}{%
+  \argusplaceholder{#1}{#2}}}}}}
+\newcommand{\argusfig}[4][0.85\linewidth]{%
+  \begin{figure}[htbp]\centering\argusimg[#1]{#2}\caption{#3}\label{#4}\end{figure}}
+
+% ---- Small helpers ---------------------------------------------------
+\newcommand{\source}[1]{\par\vspace{-2pt}{\sffamily\scriptsize\color{gray}Source: #1}}
+\newcommand{\sectionlinks}[1]{{\sffamily\footnotesize\color{argusteal}\textbf{Links}\ \ #1}\par}
+\newcommand{\eg}{e.g.\@\xspace}
+\newcommand{\ie}{i.e.\@\xspace}

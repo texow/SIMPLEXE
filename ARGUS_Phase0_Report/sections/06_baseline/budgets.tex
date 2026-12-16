@@ -1,0 +1,100 @@
+% ---------------------------------------------------------------------
+%  6.3  Budgets and margins (mass, power, data, link, pointing)
+%  Margin policy: maturity 5 % (COTS) / 10 % (modified) / 20 % (new) + 20 % system
+% ---------------------------------------------------------------------
+\subsection{Budgets and margins}\label{sec:budgets}
+
+\paragraph{Margin policy}
+Following ESA Phase~0 practice, each equipment item carries a maturity margin (\SI{5}{\percent} off the shelf, \SI{10}{\percent} modified, \SI{20}{\percent} new), and the system carries a \SI{20}{\percent} margin on top. The IDM-CIC model V2 applies \SI{5}{\percent} to the laser and \SI{20}{\percent} to everything else. We keep these values, noting that the laser margin should rise to \SI{20}{\percent} given its TRL (\cref{sec:low_trl}).
+
+\subsubsection{Mass budget}
+\Cref{tab:mass} restates the IDM-CIC V2 mass table (RD2) and adds the two corrections this report makes: (1) all rows of RD2 are summed, including the structure and wings that RD2 listed but did not total; (2) the battery is set to the mass of the selected pack (\BatteryMass{} of cells instead of \(2\times\SI{0.3}{kg}\)).
+
+{\tabfont
+\begin{longtable}{@{}L{5.6cm} c r c r@{}}
+\caption{Mass budget, IDM-CIC model V2 with Phase~0 corrections.}\label{tab:mass}\\
+\toprule
+\hd{Equipment} & \hd{Qty} & \hd{Mass (kg)} & \hd{Margin} & \hd{With margin (kg)}\\
+\midrule\endfirsthead
+\toprule
+\hd{Equipment} & \hd{Qty} & \hd{Mass (kg)} & \hd{Margin} & \hd{With margin (kg)}\\
+\midrule\endhead
+\multicolumn{5}{@{}l}{\textit{Payload}}\\
+Laser -- source & 1 & 0.520 & 5\,\% & 0.546\\
+Laser -- optical chain & 1 & 0.340 & 5\,\% & 0.357\\
+Laser -- scanning turret & 1 & 0.440 & 5\,\% & 0.462\\
+Laser -- electronics & 1 & 0.300 & 5\,\% & 0.315\\
+Laser -- cables and structure & 1 & 0.050 & 5\,\% & 0.053\\
+\CameraName & 1 & 0.420 & 20\,\% & 0.504\\
+Micro-LiDAR & 1 & \tbd & 20\,\% & \tbd\\
+Femtosat & 1 & 0.010 & 20\,\% & 0.012\\
+Release latch & 1 & 0.001 & 20\,\% & 0.001\\
+\multicolumn{5}{@{}l}{\textit{Platform}}\\
+Battery (model V2: \(2\times0.300\)) & 2 & 0.600 & 20\,\% & 0.720\\
+Xiphos Q8 & 1 & 0.056 & 20\,\% & 0.067\\
+CogniSAT-XE2 & 1 & 0.080 & 20\,\% & 0.096\\
+UHF crossed-dipole antenna & 1 & 0.090 & 20\,\% & 0.108\\
+Solar wings (estimate) & 2 & 1.000 & 20\,\% & 1.200\\
+Structure (estimate) & 1 & 1.200 & 20\,\% & 1.440\\
+\midrule
+\textbf{Sum of all RD2 rows} & & \textbf{5.107} & & \textbf{5.881}\\
+Battery correction: pack \BatteryConf{} (cells) & & \(+\)2.000 & 20\,\% & \(+\)2.400\\
+\textbf{Recorded equipment, corrected} & & \textbf{7.107} & & \textbf{8.281}\\
+System margin & & & 20\,\% & \(+\)1.656\\
+\textbf{Total with all margins} & & & & \textbf{9.937}\\
+\midrule
+6U limit (\reqid{SYS-010}, deployer \tbc{}) & & & & 12.000\\
+\textbf{Available for unrecorded items} & & & & \textbf{2.063}\\
+\bottomrule
+\end{longtable}}
+
+The \MassLeft{} left must cover the LiDAR, the ADCS, the EPS and power conditioning, the S-band transmitter and its antenna, the UHF receiver, the thermal hardware (laser heat sink, battery heaters, SPAD cooler), the harness (including the \BatteryCurrent{} path) and the battery pack structure. With typical 6U values, this is not enough.
+
+\begin{openpoint}[Tightest margin -- mass]
+The mass budget does not close with confidence. The actions are, in order: (1) complete the model (V3) to quantify the gap; (2) run trade \reqid{T-08}: a \SI{100}{W}-class laser would cut the battery to an energy-sized pack of about \SI{100}{Wh} (\(\approx\)\,\SI{1}{kg}), freeing \(\approx\)\,\SI{1.9}{kg} with margin; (3) if still negative, trade \reqid{T-07} (12U). This is the number we expect to be asked first, and we treat it as our first Phase~A deliverable.
+\end{openpoint}
+
+\subsubsection{Power and energy budget}
+{\tabfont
+\begin{longtable}{@{}l r r r l@{}}
+\caption{Power per mode and daily energy (RD2, bus powers).}\label{tab:power}\\
+\toprule
+\hd{Mode} & \hd{Bus power (W)} & \hd{Duration per day} & \hd{Energy (Wh/day)} & \hd{Source}\\
+\midrule\endfirsthead
+\toprule
+\hd{Mode} & \hd{Bus power (W)} & \hd{Duration per day} & \hd{Energy (Wh/day)} & \hd{Source}\\
+\midrule\endhead
+Standby (M4) & 4.9 & \SI{21.1}{h} & 103.4 & RD2 table~4\\
+Mission: acquire / track (M7, M9) & 30.4 & \SI{2.4}{h} & 73.0 & RD2 table~4\\
+Downlink (M10) & 21.0 & \SI{0.5}{h} & 10.5 & RD2 table~4\\
+Fire (M8), \SI{12}{s} once a week & 3205 & \SI{1.7}{s} average & 1.5 & RD2 table~4\\
+\midrule
+\textbf{Total} & & & \textbf{188.4} & \PowerAvg{} average\\
+\bottomrule
+\end{longtable}}
+
+Generation: \SolarEOL{} needed at end of life against \SI{32}{W}--\SI{33}{W} for the COTS wings, about \SI{20}{\percent} margin (\cref{sec:sub_power}). Storage: \DoDFire{} worst-case depth of discharge. \textbf{The power budget closes.} The mission-mode duration of \SI{2.4}{h/day} assumes daily campaigns; with one campaign (\reqid{T-06}) the margin grows.
+
+\subsubsection{Data, link and pointing budgets}
+\begin{itemize}
+  \item \textbf{Data}: \CampaignVolume{} of raw imagery per campaign against \DownlinkDay{} of daily downlink: \textbf{closes} in one day of contacts (\cref{sec:dmp_budgets}).
+  \item \textbf{Link}: \tbd{}, pending the ground station selection (\cref{sec:sub_comms}).
+  \item \textbf{Pointing}: \tbd{}, allocation of \tbc{\SI{0.32}{mrad}} between ADCS, turret and tracking (\cref{sec:sub_aocs}).
+  \item \textbf{\(\Delta V\) (spacecraft)}: none, no propulsion.
+\end{itemize}
+
+\subsubsection{Trend across versions}
+{\tabfont
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+\hd{Budget} & \hd{V0} & \hd{V1} & \hd{V2} & \hd{Baseline}\\
+\midrule
+Mass with margins (kg) & -- & -- & 3.24 (partial) & \MassSystem{} (+ unrecorded)\\
+Average power (W) & -- & vision 22 & 7.8 & 7.8\\
+Peak power (kW) & -- & -- & 3.2 & 3.2 (\(\div 10\) if \reqid{T-08})\\
+Energy per shot (Wh) & -- & -- & 9.7 & 0.08--0.8\\
+Data per day (MiB) & -- & -- & 920 & 920\\
+\bottomrule
+\end{tabular}}
+
+\teamnote{Plot these totals for V0, V1, V2 and baseline in the K6 workbook and paste the chart here.}

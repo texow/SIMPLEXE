@@ -1,0 +1,24 @@
+% ---------------------------------------------------------------------
+%  5.5  AI tools in the design loop (consistent with K10 declaration)
+% ---------------------------------------------------------------------
+\subsection{AI tools in the design loop}\label{sec:ai_tools}
+
+For every use of an AI tool, \cref{tab:ai_trace} shows what the tool produced and what the team checked, kept or redid. Two kinds of AI must be kept apart. The neural networks \emph{in} the spacecraft (\cref{sec:payload_camera}) are part of the payload. The AI tools used \emph{to design} the mission are listed here and in the declaration of \cref{app:ai}.
+
+{\tabfont
+\begin{longtable}{@{}L{2.4cm} L{2.6cm} L{2.6cm} L{3.4cm} L{2.6cm} C{0.8cm}@{}}
+\caption{AI result traceability.}\label{tab:ai_trace}\\
+\toprule
+\hd{AI tool} & \hd{Used for} & \hd{Output shown} & \hd{Human check} & \hd{Outcome} & \hd{\S}\\
+\midrule\endfirsthead
+\toprule
+\hd{AI tool} & \hd{Used for} & \hd{Output shown} & \hd{Human check} & \hd{Outcome} & \hd{\S}\\
+\midrule\endhead
+\bottomrule\endfoot
+Vecteur.space & First mission sizing, orbit options \tbd & Tagged study \tbd & Orbit recomputed by hand (L0) and in GMAT \tbd & \tbd & \ref{sec:mission_analysis}\\
+Procureezy & COTS sourcing (LiDAR parts, laser sources) \tbd & Ranked supplier list \tbd & Datasheets compared \tbd & \tbd & \ref{sec:subsystems}\\
+Claude (Anthropic) & LaTeX template, report structure, first draft of the wording & Draft text and tables & Every number taken from RD1/RD2 or recomputed by the team (\cref{app:calc}) & \tbd & all\\
+Other assistant \tbd & \tbd & \tbd & \tbd & \tbd & \\
+\end{longtable}}
+
+\teamnote{Show a screenshot or export of each tool result next to your verified version (annex). Keep this table consistent with the K10 declaration. The team remains the author of every choice.}

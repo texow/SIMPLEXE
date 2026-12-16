@@ -1,0 +1,15 @@
+% ---------------------------------------------------------------------
+%  7.4  Hardware interfaces, protocols and time synchronisation
+% ---------------------------------------------------------------------
+\subsection{Interfaces, protocols and time synchronisation}\label{sec:dmp_interfaces}
+
+\begin{itemize}
+  \item \textbf{Camera \(\to\) Q8S}: SpaceWire at \SI{160}{Mbit/s}. At \SI{2}{Hz}, 12-bit packed images need \(\approx\)\,\SI{126}{Mbit/s} including SpaceWire overhead. 16-bit unpacked images (\(\approx\)\,\SI{168}{Mbit/s}) exceed the link, so 12-bit packing is mandatory (\reqid{D-14}).
+  \item \textbf{Q8S \(\leftrightarrow\) CogniSAT-XE2}: Ethernet. The carrier board supplies the regulated rails, including \SI{5}{V} for the camera and the XE2.
+  \item \textbf{LiDAR \(\to\) Q8S}: bus \tbd.
+  \item \textbf{Q8S \(\to\) laser}: interface \tbd.
+  \item \textbf{Femtosat \(\to\) Q8S}: ISL; physical layer, protocol and range \tbd.
+  \item \textbf{Q8S \(\to\) S-band transmitter}: payload data over LVDS, housekeeping over I2C; the TXS2 implements the CCSDS link-layer protocol and channel coding \citep{isis_txs2}.
+  \item \textbf{Uplink}: equipment and band \tbd; the energy study plans a \SI{0.4}{W} receiver, and the model carries a crossed-dipole UHF antenna.
+  \item \textbf{Time}: camera, LiDAR and attitude measurements must share a common clock and calibrated frames, which are essential to compare the states before and after firing. The reference time source (\eg GNSS PPS or a disciplined onboard oscillator) is \tbd.
+\end{itemize}

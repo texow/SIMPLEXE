@@ -1,0 +1,22 @@
+DOSSIER FIGURES - ARGUS Phase 0
+================================
+Depose ici tes images. Le nom (sans extension) doit correspondre a celui
+appele dans le .tex. Formats acceptes : .pdf, .png, .jpg, .jpeg (dans cet ordre).
+Si un fichier manque, le PDF affiche un cadre "Figure placeholder" avec le nom attendu.
+
+DEJA PRESENTES (extraites de vos PDF PS/OR et PDR - remplace-les par les originaux HD) :
+  idmcic_model_v1.png     modele IDM-CIC V1                  (5.4, PS/OR)
+  idmcic_model_v2.png     modele IDM-CIC V2                  (titre, fact sheet, 5.4)
+  dmp_v1.png              DMP diagramme V1                   (7.1)
+  dmp_v2.jpg              DMP diagramme V2                   (7.1)
+  wbs.png                 Work breakdown structure           (8.1)
+  ablation_shockwave.png  interaction laser-aluminium        (2.1) -> citer la source d'origine
+
+A FOURNIR :
+  payload_cad_v1          vues CAO charge utile V1           (3.2, "Graphe 3" du PDR)
+  config_stowed_deployed  configuration replie / deploye     (6.1)
+  cost_by_phase           graphique des couts par phase      (8.3)
+  ttm_foldout_a3          (optionnel) STM au format A3 PDF   (annexe B)
+
+Pour ajouter une figure n'importe ou :
+  \argusfig[0.8\linewidth]{nom_du_fichier}{Legende.}{fig:mon_label}

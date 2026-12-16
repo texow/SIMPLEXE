@@ -1,0 +1,48 @@
+% ---------------------------------------------------------------------
+%  Appendix A -- K4 Supporting calculations
+% ---------------------------------------------------------------------
+\section{Supporting calculations (K4)}\label{app:calc}
+
+All values below were recomputed for this report from the inputs of RD1 and RD2; constants \(\mu = \SI{3.986e14}{m^3/s^2}\), \(R_E = \SI{6378}{km}\), \(c = \SI{3e8}{m/s}\).
+
+\subsection{Orbit}
+\begin{itemize}
+  \item Period: \(T = 2\pi\sqrt{a^3/\mu}\), \(a = R_E + h\). At \SI{400}{km}: \SI{92.56}{min}; at \SI{450}{km}: \SI{93.59}{min}. Orbital velocity at \SI{400}{km}: \SI{7669}{m/s}.
+  \item Maximum eclipse (\(\beta = 0\)): \(T_e = \frac{T}{\pi}\arccos\!\left(\sqrt{h(2R_E+h)}/a\right)\): \SI{36.1}{min} at \SI{400}{km}, \SI{35.9}{min} at \SI{450}{km}.
+  \item No eclipse when \(\cos\beta < \sqrt{h(2R_E+h)}/a\), \ie \(|\beta| > \SI{70.2}{\degree}\) at \SI{400}{km}. With \(i = \SI{51.6}{\degree}\), \(|\beta| \le i + \SI{23.44}{\degree} = \SI{75.0}{\degree}\): short eclipse-free seasons exist.
+\end{itemize}
+
+\subsection{Laser}
+\begin{itemize}
+  \item Thrust \(F = C_m P = 30\times10^{-6}\times1000 = \SI{30}{mN}\); \(\Delta V = Ft/m\); \(d = \frac12 (F/m) t^2\) (\cref{tab:laser_dv}).
+  \item Energy for \SI{73}{m/s} on \SI{5}{g}: \(E = m\Delta V / C_m = \SI{12.2}{kJ}\) optical, \(\approx\)\,\SI{12.2}{s} at \SI{1}{kW} (RD2).
+  \item Electrical power \(P/\eta = 1000/0.35 = \SI{2857}{W}\); heat \SI{1857}{W}; \SI{0.79}{Wh} and \SI{1.86}{kJ} of heat per second of firing.
+  \item Spot for fluence \(\Phi\): \(d = 2\sqrt{E_p/(\pi\Phi)}\): \SI{3.57}{mm} at \SI{5}{J/cm^2}, \SI{5.64}{mm} at \SI{2}{J/cm^2}, \SI{7.98}{mm} at \SI{1}{J/cm^2}.
+  \item Pointing to keep the \SI{5}{J/cm^2} spot on a \SI{1}{cm} target: \((10-3.57)/2 = \SI{3.2}{mm}\) \(\Rightarrow\) \SI{0.32}{mrad} at \SI{10}{m}, \SI{1.6}{mrad} at \SI{2}{m}.
+  \item 1~kg aluminium heated by \SI{22.3}{kJ} (\SI{12}{s}): \(\Delta T = 22300/900 \approx \SI{25}{K}\).
+\end{itemize}
+
+\subsection{Camera and measurement}
+\begin{itemize}
+  \item IFOV \(= \SI{5.5}{\micro\metre}/\SI{25}{mm} = \SI{220}{\micro\radian}\); footprint \SI{0.44}{mm} at \SI{2}{m}, \SI{2.2}{mm} at \SI{10}{m}.
+  \item Field width per side \(2d\tan(\SI{12.7}{\degree})\): \SI{0.90}{m} at \SI{2}{m}, \SI{4.51}{m} at \SI{10}{m}.
+  \item Window: \(\SI{8}{m}/v\): \SI{80}{s} at \SI{0.1}{m/s}, \SI{16}{s} at \SI{0.5}{m/s}.
+  \item Velocity uncertainty of a linear fit (\cref{eq:sigmav}) with \(\sigma_x = \SI{5}{cm}\), \SI{2}{Hz}: \SI{0.045}{m/s} (\SI{2}{s}), \SI{0.011}{m/s} (\SI{5}{s}), \SI{0.0039}{m/s} (\SI{10}{s}).
+  \item LiDAR: \(c\sigma_t/2 = \SI{3.0}{cm}\) for \SI{200}{ps}; pulse length \(c\tau/2 = \SI{45}{cm}\) for \SI{3}{ns}; scan half-width \(d\tan\SI{10}{\degree}\): \SI{0.35}{m} at \SI{2}{m}, \SI{1.76}{m} at \SI{10}{m}.
+\end{itemize}
+
+\subsection{Power}
+\begin{itemize}
+  \item Daily energy: \(4.9\times21.1 + 30.4\times2.4 + 21.0\times0.5 + 3205\times12/3600/7 = \SI{188.4}{Wh}\) \(\Rightarrow\) \SI{7.85}{W}.
+  \item Battery current during firing: \(3205/14.4 = \SI{222.6}{A}\) (4S); \(3205/28.8 = \SI{111.3}{A}\) (8S).
+  \item \SI{100}{W}-class laser: \(P_{el} = \SI{286}{W}\); bus current \((286 + 30.4/0.9)/14.4 \approx \SI{22}{A}\).
+\end{itemize}
+
+\subsection{Data}
+\begin{itemize}
+  \item Full frame \(2048^2\times12 = \SI{50.3}{Mbit} = \SI{6}{MiB}\); \SI{100.7}{Mbit/s} raw at \SI{2}{Hz} (\SI{126}{Mbit/s} with SpaceWire overhead, RD1).
+  \item ROI \(256^2\times12 = \SI{96}{KiB}\), \(\times64\) smaller; 160 ROIs \(= \SI{15}{MiB}\).
+  \item Zenith pass: \(4.3\times10^6\times372/8 = \SI{191}{MiB}\); \SI{0.5}{h}: \SI{923}{MiB}.
+  \item Time counter: \(2^{32}\)~ms \(= 49.7\)~days; \(2^{36}\)~ms \(= 2.18\)~years.
+  \item 16-bit position over \(\pm\SI{6778}{km}\): resolution \SI{207}{m}.
+\end{itemize}

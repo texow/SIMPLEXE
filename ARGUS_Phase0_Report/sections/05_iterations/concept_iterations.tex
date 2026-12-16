@@ -1,0 +1,45 @@
+% ---------------------------------------------------------------------
+%  5.1  Concept options and iterations (V0 -> V1 -> V2 -> baseline)
+% ---------------------------------------------------------------------
+\subsection{Concept options and iterations}\label{sec:concept_iterations}
+
+\subsubsection{Alternatives explored}
+\begin{itemize}
+  \item \textbf{Target}: a real catalogued debris (needs propulsion and rendezvous; rejected) vs.\ a self-supplied target (retained, \reqid{D-06}).
+  \item \textbf{Platform}: 6U (retained) vs.\ 12U. 12U would relax mass, volume and heat. It is reopened as trade \reqid{T-07} because of the mass result in \cref{sec:budgets}.
+  \item \textbf{Orbit}: ISS deployment (retained, \reqid{D-07}) vs.\ rideshare to a Sun-synchronous orbit (\reqid{T-04}).
+  \item \textbf{Sensing}: camera only vs.\ camera + LiDAR (retained). The LiDAR brings direct range and works without illumination.
+  \item \textbf{Laser regime}: continuous vs.\ pulsed (retained, \reqid{T-01}).
+  \item \textbf{LiDAR source}: VCSEL array vs.\ pulsed InGaAs diode (retained in V1).
+\end{itemize}
+
+\subsubsection{Iteration path}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  v/.style={draw=#1,fill=#1!10,rounded corners=2pt,font=\sffamily\scriptsize,align=left,
+            text width=3.3cm,minimum height=2.6cm,inner sep=4pt,anchor=north},
+  arr/.style={-{Stealth[length=5pt]},thick,argusblue},
+  why/.style={font=\sffamily\scriptsize\itshape,text=partcan,align=center,text width=3.3cm}]
+\node[v=argusline] (v0) at (0,0) {\textbf{V0 -- first idea}\\[1pt]6U, laser \SI{1}{kW}\\Debris \(<\)\,\SI{1}{kg}\\\(\Delta V\) \SI{73}{m/s}\\VCSEL LiDAR, orbit open};
+\node[v=partwhy] (v1) at (4.1,0) {\textbf{V1 -- PS/OR}\\[1pt]Layout IDM-CIC V1\\InGaAs LiDAR, SPAD, MEMS\\Auricam + Q8S + XE2 (\SI{22}{W})\\DMP V1, risk analysis};
+\node[v=parthow] (v2) at (8.2,0) {\textbf{V2 -- PDR}\\[1pt]ISS orbit, 3-level layout\\Femtosat \(<\)\,\SI{50}{g} + ISL\\Battery 4S5P HD, \SI{260}{Wh}\\S-band TXS2, DMP V2};
+\node[v=partcan] (vb) at (12.3,0) {\textbf{Baseline -- MDR}\\[1pt]Bursts \SIrange{0.1}{1}{s}\\Illumination strategy\\Complete mass model\\Laser power class trade};
+\draw[arr] (v0) -- (v1); \draw[arr] (v1) -- (v2); \draw[arr] (v2) -- (vb);
+\node[why,below=2pt of v0] {\SI{73}{m/s} on \SI{1}{kg} = \SI{2433}{s} of firing, \SI{150}{m} drift per \SI{100}{s}};
+\node[why,below=2pt of v1] {orbit undefined; need an independent check of \(\Delta V\)};
+\node[why,below=2pt of v2] {\SI{220}{A} on the bus; \SI{12}{s} shot leaves the window};
+\node[why,below=2pt of vb] {mass margin \MassLeft{}; laser heat};
+\end{tikzpicture}
+\caption{Iteration path. Under each version: the driver that forced the next one.}\label{fig:iterations}
+\end{figure}
+
+\subsubsection{What each iteration taught us}
+\paragraph{V0 \texorpdfstring{\(\to\)}{->} V1}
+With \LaserThrust{} on \SI{1}{kg}, reaching \SI{73}{m/s} would require \SI{2433}{s} of continuous firing, while the target drifts \SI{150}{m} in \SI{100}{s} (RD1). The objective became ``a small, measurable \(\Delta V\)'' and the target was made lighter. The payload architecture and the vision chain were frozen at V1 (RD1).
+
+\paragraph{V1 \texorpdfstring{\(\to\)}{->} V2}
+Three drivers acted. \emph{Cost}: deployment from the ISS replaced an undefined launch. \emph{Verifiability}: the target became an instrumented femtosat whose telemetry is an independent reference, and the DMP gained a fusion phase, an inter-satellite link and a flight data buffer (\cref{sec:dmp_flow}). \emph{Current, not energy}: the firing campaign needs only \SI{28.9}{Wh}, but \BatteryCurrent{}. An energy-optimised cell (\SI{14}{A}) would need 64 cells and \SI{9.6}{kg}, so the high-power variant of the same cell was selected (\reqid{T-02}).
+
+\paragraph{V2 \texorpdfstring{\(\to\)}{->} baseline}
+This report found two inconsistencies in V2. First, a \SI{12}{s} shot pushes the target \SI{43}{m} away, beyond the measurement domain; short bursts solve this (\cref{sec:payload_perf}). Second, firing in eclipse leaves the target unlit for the camera (\reqid{T-05}). A third finding is that the mass margin is small once the battery is set to its real mass (\cref{sec:budgets}). These three findings define the baseline and the first Phase~A trades.

@@ -1,0 +1,89 @@
+% ---------------------------------------------------------------------
+%  4.1  Mission requirements and flow-down
+%  Each requirement: ID, "shall" text, rationale, parent, verification.
+%  Verification: A = analysis, T = test, I = inspection, R = review of design.
+% ---------------------------------------------------------------------
+\subsection{Requirements and flow-down}\label{sec:requirements}
+
+The objectives (\cref{sec:objectives}) and the matrix (\cref{sec:stm}) flow down into mission, system and payload requirements (\cref{fig:req_tree}). \Cref{tab:requirements} lists the current set. \emph{Shall} marks a requirement, \emph{should} a goal, and \textbf{C} a constraint imposed from outside the project (deployer, ISS, regulation, UE5 call). Drivers, the requirements that size the design, are marked \(\bigstar\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  lvl/.style={draw=#1,fill=#1!10,rounded corners=2pt,font=\sffamily\scriptsize,align=center,text width=2.45cm,minimum height=0.95cm,inner sep=2pt},
+  arr/.style={-{Stealth[length=4pt]},argusline,thick},
+  tag/.style={font=\sffamily\tiny\bfseries,text=#1,anchor=east}]
+% objectives
+\node[lvl=partwhy] (o2) at (-4.5,0) {\textbf{O2}\\Track and estimate state};
+\node[lvl=partwhy] (o3) at (0,0) {\textbf{O3}\\Deflect target by ablation};
+\node[lvl=partwhy] (o4) at (4.5,0) {\textbf{O4 / O5}\\Verify and return data};
+% mission
+\node[lvl=argusteal] (m1) at (-4.5,-1.6) {\textbf{MIS-010}\\Release at \EjectSpeed};
+\node[lvl=argusteal] (m2) at (0,-1.6) {\textbf{MIS-040} \(\bigstar\)\\Fire only outside ISS ellipsoid};
+\node[lvl=argusteal] (m3) at (4.5,-1.6) {\textbf{MIS-050}\\Downlink \(\ge\) \DownlinkDay/day};
+% system
+\node[lvl=parthow] (s1) at (-6.0,-3.2) {\textbf{SYS-040}\\Time sync \(\le\)\,\SI{1}{ms}};
+\node[lvl=parthow] (s2) at (-3.0,-3.2) {\textbf{SYS-080} \(\bigstar\)\\Pointing \(\le\)\,\tbc{\SI{0.32}{mrad}}};
+\node[lvl=parthow] (s3) at (0,-3.2) {\textbf{SYS-020} \(\bigstar\)\\\PowerFire{} for the burst};
+\node[lvl=parthow] (s4) at (3.0,-3.2) {\textbf{SYS-060} \(\bigstar\)\\Absorb firing heat};
+\node[lvl=parthow] (s5) at (6.0,-3.2) {\textbf{SYS-010} C \(\bigstar\)\\6U, \(\le\) \MassLimit};
+% payload
+\node[lvl=partcan] (p1) at (-6.0,-4.8) {\textbf{PL-010}\\Pose \NavPos{} / \NavAtt};
+\node[lvl=partcan] (p2) at (-3.0,-4.8) {\textbf{PL-030}\\Fluence \(\ge\)\,\SI{5}{J/cm^2}};
+\node[lvl=partcan] (p3) at (4.5,-4.8) {\textbf{PL-060}\\Femtosat ISL telemetry};
+% edges (parent south -> child north)
+\draw[arr] (o2.south) -- (m1.north);
+\draw[arr] (o3.south) -- (m2.north);
+\draw[arr] (o4.south) -- (m3.north);
+\draw[arr] (m1.south) -- (s1.north);
+\draw[arr] (m2.south) -- (s2.north);
+\draw[arr] (m2.south) -- (s3.north);
+\draw[arr] (m2.south) -- (s4.north);
+\draw[arr] (s1.south) -- (p1.north);
+\draw[arr] (s2.south) -- (p2.north);
+\draw[arr] (m3.south) -- (p3.north);
+\draw[arr,dashed] (s5.north) ++(0,0.35) node[right,font=\sffamily\tiny,text=gray]{call} -- (s5.north);
+% level tags
+\node[tag=partwhy] at (-7.4,0) {Objective};
+\node[tag=argusteal] at (-7.4,-1.6) {Mission};
+\node[tag=parthow] at (-7.4,-3.2) {System};
+\node[tag=partcan] at (-7.4,-4.8) {Payload};
+\end{tikzpicture}
+\caption{Requirements tree (extract). Colours: objectives, mission, system, payload. \(\bigstar\) = design driver.}\label{fig:req_tree}
+\end{figure}
+
+{\tabfont
+\begin{longtable}{@{}L{1.45cm} L{5.6cm} L{4.6cm} L{1.2cm} C{0.9cm}@{}}
+\caption{ARGUS requirements, Phase~0 issue.}\label{tab:requirements}\\
+\toprule
+\hd{ID} & \hd{Requirement} & \hd{Rationale} & \hd{Parent} & \hd{Verif.}\\
+\midrule\endfirsthead
+\toprule
+\hd{ID} & \hd{Requirement} & \hd{Rationale} & \hd{Parent} & \hd{Verif.}\\
+\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{5}{@{}l}{\textbf{Mission}}\\
+\reqid{MIS-010} & The mission shall release a target of \TargetSize, mass \TargetMass{}, aluminium surface, at a relative velocity of \EjectSpeed{} along the payload boresight. & Representative small debris; keeps the target inside the \OpRange{} window for \Window. & O1 & A, T\\
+\reqid{MIS-020} \textbf{C} & The mission shall operate from the orbit reached by deployment from the ISS (\(\approx\)\,\OrbitAlt, \OrbitInc). & Host mission imposed by the launch strategy (UE5 rule: ride with an existing mission). & Call & R\\
+\reqid{MIS-030} \textbf{C} & ARGUS and the target shall re-enter the atmosphere within \tbc{5~years} after end of mission. & Debris mitigation, French Space Operations Act technical regulation \tbc{}. & Reg. & A\\
+\reqid{MIS-040} \(\bigstar\) & The laser shall be inhibited until \tbd{} after deployment and whenever ARGUS is inside the ISS approach ellipsoid (\(4\times2\times2\)~km). & Crew and station safety; Class~4 laser. & ISS & A, T\\
+\reqid{MIS-050} & The mission shall downlink at least \DownlinkDay{} per day. & One full campaign of raw imagery in one day of contacts (\cref{sec:dmp_budgets}). & O5 & A\\
+\multicolumn{5}{@{}l}{\textbf{System}}\\
+\reqid{SYS-010} \textbf{C} \(\bigstar\) & The spacecraft shall fit the 6U envelope of the CubeSat Design Specification (\EnvelopeCDS) and weigh at most \MassLimit{} \tbc{} (deployer limit). & AD3, AD4. & Call & I, T\\
+\reqid{SYS-020} \(\bigstar\) & The power system shall deliver \PowerFire{} to the laser and payload for a burst of \tbc{\(\le\)\,\SI{1}{s}}, repeatable \tbd{} times per campaign, with a depth of discharge \(\le\) \DoDFire. & Laser \LaserPel{} electrical (\cref{sec:payload_laser}). & O3 & A, T\\
+\reqid{SYS-030} & The power system shall be energy-positive over one orbit in standby mode at end of life, with a margin \(\ge\) \SI{20}{\percent}. & Survival and recharge between campaigns. & -- & A\\
+\reqid{SYS-040} & Camera, LiDAR, attitude and femtosat data shall be time-tagged on a common reference with a resolution \(\le\) \SI{1}{ms} and no rollover over the mission (\(\ge\)\,36~bits at \SI{1}{ms}). & Pre/post-firing comparison on one time base; a 32-bit ms counter wraps after 49.7~days. & O2, O3 & A, T\\
+\reqid{SYS-060} \(\bigstar\) & The thermal control shall absorb the heat of one burst (\SI{1.9}{kJ} per second of firing) with a payload interface rise \(\le\) \tbd{}~K and reject it before the next campaign. & \LaserHeat{} of heat during firing. & O3 & A, T\\
+\reqid{SYS-070} & Firing shall be authorised only when the tracking-quality flag confirms target lock; firing shall stop on any anomaly. & Avoid unintended shots and fragmentation. & O3 & T\\
+\reqid{SYS-080} \(\bigstar\) & The laser boresight pointing error shall be \(\le\) \tbc{\SI{0.32}{mrad}} (\(3\sigma\)) at \SI{10}{m}, allocated between attitude control and the turret. & Keep a \LaserSpot{} spot on a \SI{1}{cm} target. & O3 & A, T\\
+\multicolumn{5}{@{}l}{\textbf{Payload}}\\
+\reqid{PL-010} & The navigation chain shall estimate the target position to \(\le\) \NavPos{} and attitude to \(\le\) \NavAtt{} (95th percentile) over \OpRange. & O2 baseline. & O2 & T\\
+\reqid{PL-020} & Image-to-output age shall be \(<\) \NavAge{} (99th percentile) and reacquisition \(<\) \Reacq{}. & Real-time pointing of the laser. & O2 & T\\
+\reqid{PL-030} & The laser shall deliver \LaserEp, \LaserTau{} pulses at \LaserRep{} and \LaserLambda{}, with a fluence on target \(\ge\) \SI{5}{J/cm^2} over \OpRange. & Optimum coupling. & O3 & T\\
+\reqid{PL-040} & The LiDAR shall measure range with a single-return precision \(\le\) \tbc{\SI{3}{cm}} up to \tbd{}~m on a \SI{1}{cm} aluminium target. & Fusion and post-firing measurement. & O2 & A, T\\
+\reqid{PL-050} & The camera link shall carry 12-bit packed full frames at \SI{2}{Hz} over SpaceWire at \SI{160}{Mbit/s}. & 16-bit frames (\SI{168}{Mbit/s}) exceed the link. & O1 & T\\
+\reqid{PL-060} & The femtosat shall transmit its relative position and orientation at \(\ge\) \tbd{}~Hz over \(\ge\) \tbd{}~m for \(\ge\) \tbd{}~h. & Independent reference. & O4 & T\\
+\reqid{PL-070} & The velocity change shall be measured with an uncertainty \(\le\) \tbc{\SI{0.01}{m/s}} (1\(\sigma\)). & \(3\sigma\) threshold on \SI{0.03}{m/s}. & O3 & A\\
+\end{longtable}}
+
+\teamnote{Every requirement needs one owner. Make sure each \tbd{} has a closure date in the decision log (\cref{sec:decision_log}).}

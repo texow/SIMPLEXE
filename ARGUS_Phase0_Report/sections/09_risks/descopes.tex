@@ -1,0 +1,26 @@
+% ---------------------------------------------------------------------
+%  9.3  Descope options -- protect the threshold mission (section 1.4)
+% ---------------------------------------------------------------------
+\subsection{Descope options}\label{sec:descopes}
+
+If resources shrink, we give up capability in the order of \cref{tab:descopes}. Each step is checked against the threshold mission (\cref{tab:success}).
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Descope ladder.}\label{tab:descopes}
+\begin{tabularx}{\linewidth}{@{}l L{3.3cm} Y Y C{1.4cm}@{}}
+\toprule
+\hd{ID} & \hd{Descope} & \hd{What we lose} & \hd{What we save} & \hd{Threshold kept?}\\
+\midrule
+\reqid{DS-1} & Downlink ROI crops and state vectors only & Full-frame imagery for the open dataset & Up to one day of contacts per campaign & \cmark\\
+\reqid{DS-2} & Drop the LiDAR shape descriptor & Target contour (31 Fourier coefficients) & LiDAR processing, interface complexity & \cmark\\
+\reqid{DS-3} & Laser power class \LaserPavg{} \(\to\) \SI{100}{W} & \(\Delta V\) per second \(\div\)10 (\SI{0.06}{m/s} per second on \SI{50}{g}); \(C_m\) at one power level only & Electrical power, heat and battery current \(\div\)10 (\(\approx\)\,\SI{22}{A}); \(\approx\)\,\SI{1.9}{kg} of battery; laser cost and TRL & \cmark{} (\(5\sigma\) with a \SI{1}{s} burst)\\
+\reqid{DS-4} & Replace the micro-LiDAR by a COTS rangefinder & Shape, scanning, part of the eclipse capability & Development risk (TRL 3--4) & \cmark{} if lit (\reqid{T-05})\\
+\reqid{DS-5} & Passive target (no ISL) & Independent reference (O4 baseline) & Femtosat development & O4 at threshold only\\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Not a descope}} & \multicolumn{3}{l}{Removing the laser: the mission falls below threshold (\cref{sec:success}).}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\reqid{DS-3} is both a descope and a candidate baseline. If trade \reqid{T-08} confirms it, it closes \reqid{R-01}, \reqid{R-02} and \reqid{R-10} at once and brings ARGUS in line with the power class envisaged by industry \citep{jsat_sdc8}.

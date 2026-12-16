@@ -1,0 +1,27 @@
+% ---------------------------------------------------------------------
+%  1.1  Problem statement and why now
+% ---------------------------------------------------------------------
+\subsection{The problem we address}\label{sec:context}
+
+ESA's statistical models estimate the population in Earth orbit at about \num{54000} objects larger than \SI{10}{cm}, 1.2~million between \SI{1}{cm} and \SI{10}{cm}, and 140~million between \SI{1}{mm} and \SI{1}{cm} \citep{esa_stats}. Only the first class is catalogued, with about \num{41700} objects regularly tracked by surveillance networks. Debris in the middle class are the most problematic: they are too small to be catalogued, so operators cannot avoid them, yet energetic enough at orbital velocity to disable or fragment a satellite. ESA's 2025 report also notes that fragmentation already adds debris faster than natural re-entry removes them \citep{esa_env_2025}. Mitigation alone will not stabilise the environment; removal is required.
+
+Removal concepts differ widely in how they act on the debris (capture, drag augmentation, contactless momentum transfer). They all rely on the same upstream capability:
+\begin{enumerate}
+  \item \textbf{detect} a small, non-cooperative object at close range;
+  \item \textbf{estimate} its relative position, velocity and attitude to a few centimetres and degrees, in real time and onboard;
+  \item \textbf{act} on it in a controlled way; and
+  \item \textbf{verify} the effect independently.
+\end{enumerate}
+Laser ablation is a contactless way to act. A short, intense pulse vaporises a thin surface layer, and the plasma jet gives the object a recoil impulse \citep{phipps2010}. It needs no docking, no capture mechanism and no propellant carried to the target. It has, however, never been demonstrated from a spacecraft on an object in orbit \tbc{}.
+
+\paragraph{Why now}
+Four enablers have matured together:
+\begin{itemize}
+  \item \textbf{Onboard AI accelerators} are now available for CubeSats, \eg the Myriad~X-based CogniSAT-XE2, so pose estimation by neural networks can run in flight instead of on the ground.
+  \item \textbf{Compact space cameras} are available off the shelf, \eg the \CameraName{}, which is derived from a star tracker in orbit since 2019 and targets space surveillance and in-orbit servicing \citep{auricam}.
+  \item \textbf{Low-cost access through the ISS}: cargo resupply and CubeSat deployment from the station remove the need for a dedicated launch.
+  \item \textbf{Regulation}: active debris removal is now explicitly called for by space agencies \citep{esa_env_2025}.
+\end{itemize}
+
+\paragraph{Why a CubeSat}
+A 6U demonstrator retires the critical technologies (close-range sensing, onboard fusion, laser--target interaction in orbit, autonomous firing logic) at a cost and on a schedule that a full-scale removal servicer cannot match. The risks it carries are bounded and documented in \cref{sec:risks}.

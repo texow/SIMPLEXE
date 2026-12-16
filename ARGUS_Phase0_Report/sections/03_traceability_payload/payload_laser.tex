@@ -1,0 +1,60 @@
+% ---------------------------------------------------------------------
+%  3.2.3  Ablation laser                                 Owner: Ahmadou
+% ---------------------------------------------------------------------
+\subsubsection{Ablation laser}\label{sec:payload_laser}
+
+\paragraph{Principle and choice of regime}
+A high-intensity pulse makes the surface layer of the target sublimate into an energetic plasma ejected at high speed. By conservation of momentum, the ejection pushes the target in the opposite direction \citep{phipps2010}. The sizing must respect a trade-off: the laser must vaporise a very thin layer to create thrust without heating the target to the point of fragmentation. A \emph{pulsed} laser was selected over a continuous one. At this power level, a continuous beam mainly melts the surface, gives almost no thrust and risks breaking the object. A pulsed beam reaches tens of megawatts peak and produces a directed impulse (RD1, trade \reqid{T-01}). The wavelength \LaserLambda{} is chosen for absorption by aluminium.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{Ablation laser parameters (RD1, RD2).}\label{tab:laser}
+\begin{tabular}{@{}l l@{\hspace{2.2em}}l l@{}}
+\toprule
+\hd{Parameter} & \hd{Value} & \hd{Parameter} & \hd{Value}\\
+\midrule
+Wavelength & \LaserLambda{} & Pulse energy & \LaserEp{}\\
+Mode & Pulsed, Class~4 & Peak power & \LaserPeak{}\\
+Pulse duration & \LaserTau{} & Average optical power & \LaserPavg{}\\
+Repetition rate & \LaserRep{} & Wall-plug efficiency & \LaserEff{}\\
+Ablation threshold fluence & \SIrange{1}{2}{J/cm^2} & Electrical power / heat & \LaserPel{} / \LaserHeat{}\\
+Optimum coupling fluence & \SI{5}{J/cm^2} & \(C_m\) (assumption) & \LaserCm{}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Spot size and pointing}
+With \LaserEp{} per pulse, the optimum fluence of \SI{5}{J/cm^2} requires a spot area of \SI{0.1}{cm^2}, or a diameter of \LaserSpot{}. The threshold fluence sets the largest usable spot: \SI{5.6}{mm} at \SI{2}{J/cm^2}. To keep the whole optimum spot on a \SI{1}{cm} target, the pointing error must stay below \((10-3.6)/2 = \SI{3.2}{mm}\). That is \tbc{\SI{0.32}{mrad}} at \SI{10}{m} and \SI{1.6}{mrad} at \SI{2}{m}. Firing inside the \OpRange{} window relaxes the pointing requirement by a factor of five compared with the \SI{60}{\micro\radian} assumed in RD1 for a \SI{50}{m} shot. The beam must also be refocused over the range (beam expander and focus stage on the scanning turret).
+
+\paragraph{Thrust, \texorpdfstring{\(\Delta V\)}{Delta V} and energy}
+The thrust is \(F = C_m P_{\text{opt}} = \) \LaserThrust{}. For a target of mass \(m\) fired for a time \(t\):
+\begin{equation}
+  \Delta V = \frac{C_m\,P_{\text{opt}}\,t}{m}, \qquad
+  d_{\text{firing}} = \tfrac12 \frac{F}{m}\,t^2, \qquad
+  E_{\text{el}} = \frac{P_{\text{opt}}\,t}{\eta}.
+  \label{eq:dv}
+\end{equation}
+\Cref{tab:laser_dv} applies \cref{eq:dv} to the three target masses found in the project documents. Two lessons follow. First, a \emph{sub-second} burst already gives a \(\Delta V\) of several centimetres per second, which is measurable (\cref{sec:payload_perf}). Second, the \SI{12}{s} shot of RD2, which reaches \SI{73}{m/s} on a \SI{5}{g} coupon, pushes a \SI{50}{g} target \SI{43}{m} away during the shot itself, far outside the instruments' range.
+
+\begin{table}[htbp]
+\centering\tabfont
+\caption{\(\Delta V\), displacement during the shot and electrical energy, at \LaserPavg{} optical, \(C_m = \) \LaserCm{}.}\label{tab:laser_dv}
+\begin{tabular}{@{}l ccc ccc ccc@{}}
+\toprule
+& \multicolumn{3}{c}{\hd{\SI{0.1}{s} burst}} & \multicolumn{3}{c}{\hd{\SI{1}{s} burst}} & \multicolumn{3}{c}{\hd{\SI{12}{s} shot (RD2)}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+\hd{Target} & \(\Delta V\) & \(d\) & \(E_{\text{el}}\) & \(\Delta V\) & \(d\) & \(E_{\text{el}}\) & \(\Delta V\) & \(d\) & \(E_{\text{el}}\)\\
+& \si{m/s} & \si{m} & \si{Wh} & \si{m/s} & \si{m} & \si{Wh} & \si{m/s} & \si{m} & \si{Wh}\\
+\midrule
+\SI{10}{g} (IDM-CIC V2) & 0.30 & 0.015 & 0.08 & 3.0 & 1.5 & 0.79 & 36 & 216 & 9.5\\
+\SI{50}{g} (envelope) & 0.06 & 0.003 & 0.08 & 0.60 & 0.30 & 0.79 & 7.2 & 43 & 9.5\\
+\SI{100}{g} (RD2 \S3.4) & 0.03 & 0.002 & 0.08 & 0.30 & 0.15 & 0.79 & 3.6 & 22 & 9.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Thermal load}
+At \LaserEff{} efficiency, \LaserHeat{} of the \LaserPel{} drawn becomes heat. A \SI{12}{s} shot dissipates \SI{22}{kJ}, which heats \SI{1}{kg} of aluminium by about \SI{25}{K}. That is manageable by conduction for a single shot, but it rules out continuous operation. A \SI{1}{s} burst dissipates \SI{1.9}{kJ} (\cref{sec:sub_thermal}).
+
+\paragraph{Safety}
+The laser is Class~4. It stays electrically inhibited until separation from the ISS, and firing is authorised only when the target is locked (\cref{sec:conops,sec:dmp_reliability}). Ground tests follow a written laser-safety protocol (\cref{sec:risks}).

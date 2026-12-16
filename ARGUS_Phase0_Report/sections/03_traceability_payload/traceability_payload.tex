@@ -1,0 +1,17 @@
+% =====================================================================
+%  3  TRACEABILITY AND PAYLOAD        Owner: PI + payload lead -- Early -> MDR
+%  Links: <- 1 objectives | -> 4.1 requirements | -> 4.2 orbit | -> 6.3 budgets | -> 7 data
+% =====================================================================
+\section{Traceability and payload}\label{sec:traceability_payload}
+
+\begin{keymessage}
+The payload is a closed loop of \emph{sense, act and verify} instruments: a camera with onboard ML and a micro-LiDAR to sense, a pulsed laser to act, and an instrumented femtosat as an independent reference. The performance chain closes at first order: the target is resolved at \SI{10}{m}, a sub-second burst gives a measurable \(\Delta V\), and the battery delivers the firing power. Two items do not close yet and drive the next iteration. The post-firing measurement window does not hold for long shots, and the target is not lit for the camera if we fire in eclipse.
+\end{keymessage}
+
+\input{sections/03_traceability_payload/stm}                  % 3.1 technology traceability matrix
+\input{sections/03_traceability_payload/payload_overview}     % 3.2 sensing principle & performance chain
+\input{sections/03_traceability_payload/payload_camera_ml}    % 3.2.1
+\input{sections/03_traceability_payload/payload_lidar}        % 3.2.2
+\input{sections/03_traceability_payload/payload_laser}        % 3.2.3
+\input{sections/03_traceability_payload/payload_femtosat}     % 3.2.4
+\input{sections/03_traceability_payload/payload_performance}  % 3.2.5 closure

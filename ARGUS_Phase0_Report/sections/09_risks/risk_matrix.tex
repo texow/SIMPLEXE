@@ -1,0 +1,48 @@
+% ---------------------------------------------------------------------
+%  9.2  Risk matrix, before and after mitigation
+%  Numbers in the cells are the R-xx identifiers of table "Top risk register".
+% ---------------------------------------------------------------------
+\subsection{Risk matrix}\label{sec:risk_matrix}
+
+\newcommand{\riskgrid}[1]{%
+  \foreach \l in {1,...,5}{\foreach \c in {1,...,5}{%
+    \pgfmathtruncatemacro{\s}{\l*\c}%
+    \ifnum\s<5 \def\col{riskL}\else\ifnum\s<12 \def\col{riskM}\else\def\col{riskH}\fi\fi
+    \fill[\col] (\c-1,\l-1) rectangle (\c,\l);
+    \draw[white,line width=1pt] (\c-1,\l-1) rectangle (\c,\l);}}
+  \foreach \i in {1,...,5}{
+    \node[font=\sffamily\tiny] at (\i-0.5,-0.25) {\i};
+    \node[font=\sffamily\tiny] at (-0.25,\i-0.5) {\i};}
+  \node[font=\sffamily\scriptsize] at (2.5,-0.6) {Consequence \(\rightarrow\)};
+  \node[font=\sffamily\scriptsize,rotate=90] at (-0.6,2.5) {Likelihood \(\rightarrow\)};
+  \node[font=\sffamily\small\bfseries,text=argusblue] at (2.5,5.35) {#1};}
+\newcommand{\rk}[3]{\node[font=\sffamily\tiny\bfseries,align=center,text=argusblue] at (#2-0.5,#1-0.5) {#3};}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.0cm]
+\begin{scope}
+\riskgrid{Before mitigation}
+\rk{4}{5}{01, 10}
+\rk{4}{4}{02, 04\\08}
+\rk{3}{5}{03}
+\rk{3}{4}{05, 07\\09, 11}
+\rk{2}{5}{06, 12}
+\rk{4}{3}{13}
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\riskgrid{After mitigation}
+\rk{2}{4}{01}
+\rk{2}{3}{02, 05, 07\\08, 11}
+\rk{2}{5}{03}
+\rk{1}{3}{04, 09}
+\rk{1}{4}{06}
+\rk{3}{3}{10}
+\rk{1}{5}{12}
+\rk{2}{2}{13}
+\end{scope}
+\end{tikzpicture}
+\caption{Risk matrix before and after mitigation (cell labels = risk numbers R-xx). Green \(L\times C<5\), yellow \(5\)--\(11\), red \(\ge 12\).}\label{fig:risk_matrix}
+\end{figure}
+
+After mitigation, two risks stay at the top of the consequence scale. \reqid{R-03} (ISS safety) cannot be reduced in consequence, only in likelihood, through early and continuous dialogue with the ISS safety authority. \reqid{R-12} (injury during tests) is managed by protocol. \reqid{R-10} (laser cost) remains medium until quotations are received.
